@@ -348,9 +348,11 @@
    "side": "국내",
    "source": "문장웹진",
    "title": "킨츠키 클래스",
-   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&act=view&list_no=100540",
+   "url": "https://munjang.or.kr/board.es?mid=a20103000000&bid=0003&list_no=100540&act=view",
    "author": "신주희",
-   "year": 2024
+   "year": 2024,
+   "checked": "2026-11-30",
+   "featured": "2026-11-30"
   },
   {
    "id": "munjang-100539",
@@ -632,7 +634,11 @@
    "source": "Electric Literature",
    "title": "The Soul Is Not a Smithy",
    "author": "David Foster Wallace",
-   "url": "https://electricliterature.com/the-soul-is-not-a-smithy/"
+   "url": "https://electricliterature.com/the-soul-is-not-a-smithy-david-foster-wallace/",
+   "year": 2014,
+   "originalLanguage": "영어",
+   "checked": "2026-11-30",
+   "featured": "2026-11-30"
   },
   {
    "id": "el-the-moon-in-its-flight",
