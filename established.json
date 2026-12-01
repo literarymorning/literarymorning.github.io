@@ -131,9 +131,11 @@
    "side": "국내",
    "source": "문장웹진",
    "title": "장정호",
-   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&act=view&list_no=111801",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=111801&mid=a21300000000",
    "author": "장희원",
-   "year": 2026
+   "year": 2026,
+   "checked": "2026-12-02",
+   "featured": "2026-12-02"
   },
   {
    "id": "munjang-111800",
@@ -960,7 +962,9 @@
    "author": "Yuri Herrera",
    "originalLanguage": "스페인어",
    "url": "https://wordswithoutborders.org/read/article/2012-02/the-hearts-secret-moves-herrera-bunstead/",
-   "year": 2012
+   "year": 2012,
+   "checked": "2026-12-02",
+   "featured": "2026-12-02"
   },
   {
    "id": "munjang-2301",

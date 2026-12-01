@@ -1035,7 +1035,8 @@
    },
    "requestedAt": "2026-11-24",
    "notBefore": "2026-12-02",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2026-12-02"
   },
   {
    "topic": "금서 열전 ⑤ 『닥터 지바고』",
