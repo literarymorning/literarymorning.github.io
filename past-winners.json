@@ -868,7 +868,9 @@
      "label": "심사평",
      "url": "https://www.busan.com/view/busan/view.php?code=2024122614512768012"
     }
-   ]
+   ],
+   "checked": "2026-12-04",
+   "featured": "2026-12-04"
   },
   {
    "id": "2025-불교신문-소설",
@@ -2550,7 +2552,9 @@
      "label": "당선작 읽기",
      "url": "http://www.gwangnam.co.kr/read.php3?aid=1483001301249868025&search=%BD%C5%C3%E1%B9%AE%BF%B9"
     }
-   ]
+   ],
+   "status": "dead",
+   "checked": "2026-12-04"
   },
   {
    "id": "2017-국제신문-단편소설",

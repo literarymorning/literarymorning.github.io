@@ -1246,7 +1246,8 @@
    },
    "requestedAt": "2026-11-24",
    "notBefore": "2026-12-04",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2026-12-04"
   },
   {
    "topic": "금서 열전 ⑥ 『악마의 시』와 마흐푸즈",
