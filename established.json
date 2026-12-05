@@ -113,7 +113,9 @@
    "title": "자꾸 아니라는 생각이 든다",
    "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&act=view&list_no=112383",
    "author": "김효나",
-   "year": 2026
+   "year": 2026,
+   "status": "dead",
+   "checked": "2026-12-06"
   },
   {
    "id": "munjang-111802",
@@ -487,7 +489,11 @@
    "side": "국내",
    "source": "문장웹진",
    "title": "내 이름 묻지 마세요",
-   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&act=view&list_no=2341"
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=2341&mid=a21300000000",
+   "author": "이지영",
+   "year": 2022,
+   "checked": "2026-12-06",
+   "featured": "2026-12-06"
   },
   {
    "id": "munjang-2081",
@@ -824,7 +830,10 @@
    "source": "Electric Literature",
    "title": "Pussy Hounds",
    "author": "Sarah Gerard",
-   "url": "https://electricliterature.com/do-you-want-to-be-her-or-do-you-want-to-fuck-her/"
+   "url": "https://electricliterature.com/do-you-want-to-be-her-or-do-you-want-to-fuck-her/",
+   "year": 2019,
+   "checked": "2026-12-06",
+   "featured": "2026-12-06"
   },
   {
    "id": "el-life-is-a-joke-and-death-is-the-punchline",
@@ -1042,6 +1051,27 @@
    "author": "Nara Vidal",
    "url": "https://www.asymptotejournal.com/fiction/nara-vidal-non-fiction/",
    "checked": "2026-12-04"
+  },
+  {
+   "id": "munjang-106044",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "모든 공원에는 이름이 있다",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=106044&mid=a21300000000"
+  },
+  {
+   "id": "munjang-104813",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "빅 웨이브",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=104813&mid=a21300000000"
+  },
+  {
+   "id": "munjang-105253",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "알고 싶습니다",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=105253&mid=a21300000000"
   }
  ]
 }

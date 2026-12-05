@@ -1455,7 +1455,8 @@
    },
    "requestedAt": "2026-11-24",
    "notBefore": "2026-12-06",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2026-12-06"
   },
   {
    "topic": "금서 열전 ⑦ 응구기 와 티옹오",
