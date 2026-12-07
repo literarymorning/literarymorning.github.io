@@ -1,0 +1,49 @@
+# 공간으로 읽는 소설: 낭독 목소리·쉼 견본 만들기(수동 실행). 견본은 저장소에 넣지 않고 작업 결과물(artifact)로만 올린다.
+name: 낭독 견본
+
+on:
+  workflow_dispatch:
+    inputs:
+      configs:
+        description: 'JSON 목록 [{name, voice, rate, pitch, pacing}] (비우면 기본 네 가지)'
+        required: false
+        default: ''
+      date:
+        description: '글 날짜'
+        required: false
+        default: '2026-12-07'
+      paras:
+        description: '앞에서 몇 문단'
+        required: false
+        default: '6'
+
+permissions:
+  contents: read
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 도구 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet "edge-tts>=7,<8"
+      - name: 한국어 목소리 목록
+        run: edge-tts --list-voices | grep -E "ko-KR|Multilingual" || true
+      - name: 견본 만들기
+        env:
+          CONFIGS: ${{ github.event.inputs.configs }}
+          DATE: ${{ github.event.inputs.date }}
+          PARAS: ${{ github.event.inputs.paras }}
+        run: python3 tools/voice_sample.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-samples
+          path: samples/
+          retention-days: 3

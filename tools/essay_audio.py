@@ -1,14 +1,19 @@
 # 공간으로 읽는 소설: essays/*.json 의 낭독용 원고(readAloud)로 mp3를 만든다. GitHub Actions(.github/workflows/essay-audio.yml)에서 실행한다.
-# - 목소리: Microsoft Edge 온라인 음성 합성(edge-tts)의 한국어 여성 음성. 문단마다 따로 합성하고 문단 사이에 쉼을 넣어 하나로 잇는다.
+# - 목소리: Microsoft Edge 온라인 음성 합성(edge-tts)의 한국어 음성.
+# - 쉼(PACING): 'v1'은 문단마다 합성하고 문단 사이에 PAUSE초를 넣는다. 'v2'는 문장마다 따로 합성해 앞뒤 무음을 걷어 내고,
+#   문장 길이와 문장부호에 따라 달라지는 쉼(문장 사이 0.6~2.1초, 문단 사이 2.2~3.1초)을 직접 넣는다. 사람이 읽듯 쉼이 고르지 않게 하려는 것.
 # - 만든 파일은 audio/YYYY-MM-DD.mp3 에 두고(사이트가 audio/mpeg로 내보내 휴대폰에서 바로 재생됨), 글 파일에 audio 정보를 적는다.
 # - 사이트 용량(1GB)을 넘지 않게 최근 KEEP편만 audio/에 두고, 그보다 오래된 파일은 저장소 릴리스(audio-archive)로 옮긴다.
-# - 원고가 바뀌면(hash가 달라지면) 다시 만든다. 실패한 글은 건너뛰고 /tmp/audio_failed 에 적는다.
-import asyncio, glob, hashlib, json, os, shutil, subprocess, sys, tempfile
+# - 원고나 설정이 바뀌면(hash가 달라지면) 다시 만든다. 실패한 글은 건너뛰고 /tmp/audio_failed 에 적는다.
+# - tools/voice_sample.py 가 이 파일의 build()로 목소리·쉼 견본을 만든다.
+import asyncio, glob, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile
 import edge_tts
 
 VOICE = 'ko-KR-SunHiNeural'
 RATE = '+0%'
-PAUSE = 0.7          # 문단 사이 쉼(초)
+PITCH = '+0Hz'
+PACING = 'v1'
+PAUSE = 0.7          # v1: 문단 사이 쉼(초)
 BITRATE = '32k'      # 말소리용 단일 채널. 15분에 약 3.6MB
 KEEP = 45            # audio/에 남겨 둘 최근 편수(약 석 달)
 TAG = 'audio-archive'
@@ -17,18 +22,21 @@ failed = []
 
 
 def text_hash(t):
-    return hashlib.sha1(f'{VOICE}|{RATE}|{PAUSE}|{BITRATE}\n{t}'.encode()).hexdigest()[:16]
+    key = f'{VOICE}|{RATE}|{PAUSE}|{BITRATE}'
+    if (PITCH, PACING) != ('+0Hz', 'v1'):
+        key += f'|{PITCH}|{PACING}'
+    return hashlib.sha1(f'{key}\n{t}'.encode()).hexdigest()[:16]
 
 
 def run(*a):
     subprocess.run(a, check=True)
 
 
-async def speak(text, path):
+async def speak(text, path, voice=None, rate=None, pitch=None):
     last = None
-    for attempt in range(4):
+    for attempt in range(5):
         try:
-            await edge_tts.Communicate(text, VOICE, rate=RATE).save(path)
+            await edge_tts.Communicate(text, voice or VOICE, rate=rate or RATE, pitch=pitch or PITCH).save(path)
             if os.path.exists(path) and os.path.getsize(path) > 0:
                 return
         except Exception as e:  # 일시 오류는 잠시 쉬었다 다시
@@ -37,18 +45,69 @@ async def speak(text, path):
     raise RuntimeError(f'음성 합성 실패: {last}')
 
 
-async def build(e, out):
+def sentences(p):
+    return [x.strip() for x in re.findall(r'[^.?!]+[.?!]+|[^.?!]+$', p) if x.strip()]
+
+
+def pause_after(s, para_end, rnd):
+    if para_end:
+        return round(2.6 + rnd.uniform(-0.4, 0.5), 2)
+    syl = len(re.findall(r'[가-힣0-9]', s))
+    base = 0.75 + 0.025 * min(syl, 40)
+    if s.endswith('?'):
+        base += 0.35
+    elif s.endswith('!'):
+        base += 0.2
+    return round(max(0.6, base + rnd.uniform(-0.2, 0.25)), 2)
+
+
+def silence(tmp, d, cache):
+    d = round(d, 2)
+    if d not in cache:
+        f = f'{tmp}/sil{len(cache):03d}.wav'
+        run('ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(d), '-c:a', 'pcm_s16le', f)
+        cache[d] = f
+    return cache[d]
+
+
+TRIM = ('silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,'
+        'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse')
+
+
+async def build(e, out, voice=None, rate=None, pitch=None, pacing=None):
+    pacing = pacing or PACING
     paras = [' '.join(p.split()) for p in e['readAloud'].split('\n\n') if p.strip()]
     tmp = tempfile.mkdtemp()
     try:
-        sil = f'{tmp}/sil.mp3'
-        run('ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(PAUSE),
-            '-c:a', 'libmp3lame', '-b:a', '48k', sil)
         parts = []
-        for i, p in enumerate(paras):
-            f = f'{tmp}/p{i:03d}.mp3'
-            await speak(p, f)
-            parts += [f, sil]
+        if pacing == 'v1':
+            sil = f'{tmp}/sil.mp3'
+            run('ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(PAUSE),
+                '-c:a', 'libmp3lame', '-b:a', '48k', sil)
+            for i, p in enumerate(paras):
+                f = f'{tmp}/p{i:03d}.mp3'
+                await speak(p, f, voice, rate, pitch)
+                parts += [f, sil]
+        else:
+            rnd = random.Random(e.get('date', ''))
+            items = []
+            for p in paras:
+                ss = sentences(p)
+                for j, x in enumerate(ss):
+                    items.append((x, pause_after(x, j == len(ss) - 1, rnd)))
+            sem = asyncio.Semaphore(4)
+
+            async def one(i, x):
+                async with sem:
+                    await speak(x, f'{tmp}/s{i:04d}.mp3', voice, rate, pitch)
+                run('ffmpeg', '-loglevel', 'error', '-i', f'{tmp}/s{i:04d}.mp3', '-af', TRIM, '-ac', '1', '-ar', '24000',
+                    '-c:a', 'pcm_s16le', f'{tmp}/s{i:04d}.wav')
+
+            await asyncio.gather(*(one(i, x) for i, (x, _) in enumerate(items)))
+            cache = {}
+            parts.append(silence(tmp, 0.6, cache))
+            for i, (_, d) in enumerate(items):
+                parts += [f'{tmp}/s{i:04d}.wav', silence(tmp, d if i < len(items) - 1 else 1.5, cache)]
         with open(f'{tmp}/list.txt', 'w') as fh:
             for f in parts:
                 fh.write(f"file '{f}'\n")
@@ -120,4 +179,5 @@ def main():
         open('/tmp/audio_failed', 'w').write('\n'.join(failed) + '\n')
 
 
-main()
+if __name__ == '__main__':
+    main()
