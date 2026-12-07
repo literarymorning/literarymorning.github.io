@@ -41,6 +41,12 @@
    "requestedAt": "2026-10-28",
    "status": "done",
    "publishedIn": "2026-11-05"
+  },
+  {
+   "name": "도로시 파커",
+   "hint": "Dorothy Parker. 미국 작가·시인·비평가, 『뉴요커』 단편과 풍자시, 앨곤퀸 라운드 테이블",
+   "requestedAt": "2026-12-07",
+   "status": "pending"
   }
  ],
  "featuresAbout": "'특집' 요청 대기열. 아침 발행 작업이 status가 pending이고 notBefore가 없거나 오늘 이하인 요청 가운데 requestedAt이 가장 이른 한 건을 그날 호 '특집' 꼭지(id feature)로 싣고 done으로 바꾼다. 처리 방법은 tools/feature-guide.md. prepared가 있으면 미리 써 둔 원고이므로 그대로 싣고 새 진전만 덧붙인다.",
