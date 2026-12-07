@@ -1,0 +1,125 @@
+# 공간으로 읽는 소설: /home/claude/essay 의 meta.json, body/1.txt~6.txt, read-aloud.txt 를 합쳐
+# essays/YYYY-MM-DD.json 을 만들고 essays.json 목록 맨 앞에 넣는다. 형식이 어긋나면 고칠 곳을 알려 주고 아무것도 쓰지 않는다.
+import json, os, re, sys
+R = os.environ.get('R', '/home/claude/site'); T = os.environ.get('T', '/home/claude/essay')
+errs, warns = [], []
+def need(ok, msg):
+    if not ok: errs.append(msg)
+def isdate(s): return isinstance(s, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', s) is not None
+def https(u): return isinstance(u, str) and u.startswith('https://')
+
+meta = json.load(open(f'{T}/meta.json', encoding='utf-8'))
+for k in ('date', 'generatedAt', 'title', 'dek', 'work', 'edition', 'points', 'references'):
+    need(meta.get(k), f'meta.json에 {k}가 없음')
+need(isdate(meta.get('date')), 'date는 YYYY-MM-DD')
+w = meta.get('work') or {}
+for k in ('title', 'author', 'side', 'language', 'form'):
+    need(w.get(k), f'work.{k}가 없음')
+need(w.get('side') in ('국내', '해외'), 'work.side는 "국내" 또는 "해외"')
+ed = meta.get('edition') or {}
+need(ed.get('name') and https(ed.get('url')), 'edition에 name과 https 주소(url)가 있어야 함')
+pts = meta.get('points') or []
+need(isinstance(pts, list) and 3 <= len(pts) <= 7 and all(isinstance(x, str) and x.strip() for x in pts), 'points는 문장 3~7개 목록')
+refs = meta.get('references') or []
+need(isinstance(refs, list) and all(isinstance(r, dict) and r.get('text') for r in refs), 'references 항목마다 text가 있어야 함')
+need(any(r.get('kind') == '판본' and https(r.get('url')) for r in refs if isinstance(r, dict)), 'references에 kind "판본"이고 https 주소가 있는 항목이 하나 이상 있어야 함')
+for r in refs:
+    if isinstance(r, dict) and r.get('url') and not https(r['url']): errs.append(f'참고문헌 주소가 https가 아님: {r["url"]}')
+q = meta.get('quote')
+if q:
+    need(isinstance(q, dict) and q.get('text') and len(q['text']) <= 150 and https(q.get('url')), 'quote는 {text(150자 이내), author, work, url(https)}')
+
+# 본문 여섯 부분
+def parse(path):
+    lines = open(path, encoding='utf-8').read().replace('\r\n', '\n').strip().split('\n')
+    name = os.path.basename(path)
+    if not lines or not lines[0].startswith('# '):
+        errs.append(f'body/{name} 첫 줄은 "# 소제목"이어야 함'); return None
+    sec = {'heading': lines[0][2:].strip(), 'blocks': []}
+    buf, qb = [], []
+    def flush():
+        if buf: sec['blocks'].append({'p': ' '.join(buf)}); buf.clear()
+    def flushq():
+        if qb:
+            cite = None
+            if qb[-1].startswith(('—', '--', '―')): cite = qb.pop().lstrip('—-― ').strip()
+            if qb: sec['blocks'].append(dict({'q': '\n'.join(qb)}, **({'cite': cite} if cite else {})))
+            qb.clear()
+    for ln in lines[1:]:
+        s = ln.strip()
+        if s.startswith('>'):
+            flush(); qb.append(s[1:].strip()); continue
+        flushq()
+        if not s: flush(); continue
+        if s.startswith('## '): flush(); sec['blocks'].append({'h': s[3:].strip()}); continue
+        if s.startswith('#'): errs.append(f'body/{name}: 소제목은 첫 줄 "# "와 중간의 "## "만 쓴다: {s[:30]}'); continue
+        buf.append(s)
+    flush(); flushq()
+    if not any('p' in b for b in sec['blocks']): errs.append(f'body/{name}에 문단이 없음')
+    return sec
+body = []
+for i in range(1, 7):
+    p = f'{T}/body/{i}.txt'
+    if not os.path.exists(p): errs.append(f'body/{i}.txt가 없음'); continue
+    s = parse(p)
+    if s: body.append(s)
+if os.path.exists(f'{T}/body/7.txt'): errs.append('본문은 여섯 부분(body/1.txt~6.txt)만 쓴다')
+def btext(sec): return sec['heading'] + ''.join(b.get('p', '') + b.get('q', '') + b.get('h', '') for b in sec['blocks'])
+nbody = sum(len(btext(s)) for s in body)
+if body and not 9000 <= nbody <= 26000: errs.append(f'본문 {nbody}자 — 공백 포함 12,000~18,000자 안팎으로 맞출 것')
+elif body and not 12000 <= nbody <= 18000: warns.append(f'본문 {nbody}자 (권장 12,000~18,000자)')
+nq = sum(len(b.get('q', '')) for s in body for b in s['blocks'])
+if body and nq > nbody * 0.12: warns.append(f'인용 {nq}자가 본문의 {round(nq * 100 / nbody)}% — 열에 하나를 넘지 않게')
+
+# 낭독용 원고: 한글, 숫자, 공백, 마침표·쉼표·물음표·느낌표만
+ra = open(f'{T}/read-aloud.txt', encoding='utf-8').read().replace('\r\n', '\n').strip() if os.path.exists(f'{T}/read-aloud.txt') else ''
+need(ra, 'read-aloud.txt가 없거나 비어 있음')
+ra = re.sub(r'[ \t]+\n', '\n', ra); ra = re.sub(r'\n{3,}', '\n\n', ra)
+bad = sorted({c for c in ra if not re.match(r'[가-힣ㄱ-ㅎㅏ-ㅣ0-9 \n.,?!]', c)})
+if bad: errs.append('낭독용 원고에 음성 합성에 쓰지 않는 글자가 있음: ' + ' '.join(repr(c) for c in bad[:20]))
+nra = len(ra)
+if ra and not 5000 <= nra <= 10000: errs.append(f'낭독용 원고 {nra}자 — 공백 포함 6,000~8,000자로 맞출 것')
+elif ra and not 6000 <= nra <= 8000: warns.append(f'낭독용 원고 {nra}자 (권장 6,000~8,000자)')
+sents = [x.strip() for x in re.split(r'(?<=[.?!])\s+', ra) if x.strip()]
+longs = [x for x in sents if len(x) > 90]
+if [x for x in longs if len(x) > 150]: errs.append('낭독용 원고에 150자가 넘는 문장: ' + [x for x in longs if len(x) > 150][0][:40] + '…')
+elif longs: warns.append(f'낭독용 원고에 90자가 넘는 문장 {len(longs)}개: ' + longs[0][:30] + '…')
+need(ra.startswith('공간으로 읽는 소설.'), '낭독용 원고 첫 문장은 "공간으로 읽는 소설."로 시작')
+minutes = max(1, round(len(re.findall(r'[가-힣0-9]', ra)) / 280))
+
+if errs:
+    print('고칠 것:'); [print(' -', e) for e in errs]
+    if warns: print('참고:'); [print(' -', x) for x in warns]
+    sys.exit(1)
+
+d = meta['date']
+ip = f'{R}/essays.json'
+idx = json.load(open(ip, encoding='utf-8')) if os.path.exists(ip) else {'essays': [], 'requests': []}
+E = [e for e in idx.get('essays', []) if e.get('date') != d]
+old = [e for e in idx.get('essays', []) if e.get('date') == d]
+no = old[0]['no'] if old else max([e.get('no', 0) for e in E] or [0]) + 1
+refs = sorted(refs, key=lambda r: 0 if r.get('kind') == '판본' else 1)
+doc = {'date': d, 'no': no, 'generatedAt': meta['generatedAt'], 'title': meta['title'], 'dek': meta['dek'],
+       'work': w, 'edition': ed}
+if q: doc['quote'] = q
+doc.update({'body': body, 'points': pts, 'readAloud': ra, 'references': refs, 'tags': (meta.get('tags') or [])[:5],
+            'stats': {'bodyChars': nbody, 'readChars': nra, 'readMinutes': minutes}})
+raw = json.dumps(doc, ensure_ascii=False)
+if len(raw.encode()) > 400_000: print('글 파일이 400KB를 넘음'); sys.exit(1)
+os.makedirs(f'{R}/essays', exist_ok=True)
+open(f'{R}/essays/{d}.json', 'w', encoding='utf-8').write(raw)
+ent = {'date': d, 'no': no, 'title': meta['title'], 'dek': meta['dek'], 'work': w['title'], 'author': w['author'],
+       'side': w['side'], 'language': w['language'], 'form': w['form'], 'tags': doc['tags']}
+idx['essays'] = sorted([ent] + E, key=lambda e: e.get('date', ''), reverse=True)
+idx['updatedAt'] = meta['generatedAt']
+rq = meta.get('request')
+if rq:
+    hit = False
+    for r in idx.get('requests', []):
+        if r.get('work') == rq and r.get('status') == 'pending':
+            r['status'] = 'done'; r['publishedIn'] = d; hit = True
+    if not hit: warns.append(f'요청 "{rq}"를 requests에서 찾지 못함')
+open(ip, 'w', encoding='utf-8').write(json.dumps(idx, ensure_ascii=False, indent=1) + '\n')
+json.load(open(ip, encoding='utf-8')); json.load(open(f'{R}/essays/{d}.json', encoding='utf-8'))
+print(f'ok 공간으로 읽는 소설 제{no}회 {d} | 본문 {nbody}자 · 인용 {nq}자 · 낭독용 {nra}자(약 {minutes}분) · 파일 {len(raw.encode())}B')
+if warns: print('참고:'); [print(' -', x) for x in warns]

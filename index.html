@@ -549,6 +549,69 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
   .headline, .lede { width: 100%; max-width: 41rem; margin-inline: auto; box-sizing: border-box; }
   .jump-btn { align-self: center; }
 }
+
+/* 공간으로 읽는 소설: 브리핑이 쉬는 홀수 날의 비평 한 편. 지면 한 장을 통째로 쓰는 긴 글 */
+.essay { display: flex; flex-direction: column; gap: 22px; }
+.essay > * { max-width: none; box-sizing: border-box; }
+.essay-work {
+  background: var(--sheet);
+  border: 1.5px solid var(--grid);
+  border-top: 3px double var(--ink);
+  padding: 16px 18px 14px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+@media (max-width: 420px) { .essay-work { padding: 14px 14px 12px; } }
+.essay-work-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.35; letter-spacing: -0.02em; }
+.essay-work-orig { display: block; margin-top: 2px; font-family: var(--font-body); font-size: var(--step--1); font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.essay-work-meta, .essay-edition { margin: 0; font-size: var(--step--1); color: var(--muted); }
+.essay-edition a { color: var(--accent); }
+.listen {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--grid);
+  border-radius: 6px;
+  background: var(--chip);
+}
+.listen-btn {
+  font: 700 0.9375rem var(--font-body);
+  color: var(--sheet); background: var(--accent);
+  border: 0; border-radius: 999px;
+  min-height: 40px; padding: 0 18px; cursor: pointer;
+}
+.listen-btn:hover { filter: brightness(1.08); }
+.listen select {
+  font: 500 0.8125rem var(--font-body); color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--grid); border-radius: 999px;
+  min-height: 32px; padding: 0 8px;
+}
+.listen-info { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
+.listen-note { flex-basis: 100%; margin: 0; font-size: 0.75rem; color: var(--muted); }
+.essay-body h3 {
+  margin: 30px 0 12px;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: var(--step-1); line-height: 1.45; letter-spacing: -0.022em;
+  padding-top: 12px; border-top: 1px solid var(--rule);
+  text-wrap: balance;
+}
+.essay-body h3:first-child { margin-top: 0; }
+.essay-body h4 { margin: 20px 0 8px; font-size: 1rem; font-weight: 600; }
+.essay-body p { margin: 0 0 1.05em; font-size: 1.03125rem; line-height: 1.9; }
+.essay-body blockquote {
+  margin: 2px 0 1.2em; padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--grid);
+  font-family: var(--font-display); font-weight: 500; line-height: 1.75;
+  white-space: pre-line;
+}
+.essay-body blockquote cite { display: block; margin-top: 4px; font-style: normal; font-family: var(--font-body); font-weight: 400; font-size: 0.75rem; color: var(--muted); white-space: normal; }
+.essay-points { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; font-size: 0.9375rem; }
+.essay-refs h3 { margin: 0 0 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); }
+.essay-refs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.875rem; }
+.essay-refs .chip { margin-right: 6px; }
+.essay-refs a { white-space: nowrap; color: var(--muted); }
+.essay-refs a:hover { color: var(--accent); }
+.archive li.essay-entry .d { color: var(--accent); }
+/* 긴 글은 낱말 단위로 줄을 바꾸고 왼쪽 정렬한다(원어가 섞인 문단에서 양쪽 정렬의 빈칸이 벌어지지 않게) */
+main .essay p, main .essay blockquote, main .essay cite, main .essay li { text-align: start; word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -1275,24 +1338,25 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
   function renderArchive() {
     var ul = $("archive");
     ul.replaceChildren();
-    var pages = Math.max(1, Math.ceil(index.length / ARCHIVE_PAGE));
+    var pages = Math.max(1, Math.ceil(timeline.length / ARCHIVE_PAGE));
     if (archivePinned !== currentId) {
       var currentPos = 0;
-      for (var i = 0; i < index.length; i++) if (index[i].id === currentId) { currentPos = i; break; }
+      for (var i = 0; i < timeline.length; i++) if (timeline[i].id === currentId) { currentPos = i; break; }
       archivePage = Math.floor(currentPos / ARCHIVE_PAGE);
       archivePinned = currentId;
     }
     archivePage = Math.min(Math.max(0, archivePage), pages - 1);
-    index.slice(archivePage * ARCHIVE_PAGE, (archivePage + 1) * ARCHIVE_PAGE).forEach(function (iss) {
-      var li = el("li");
+    timeline.slice(archivePage * ARCHIVE_PAGE, (archivePage + 1) * ARCHIVE_PAGE).forEach(function (iss) {
+      var li = el("li", iss.kind === "essay" ? "essay-entry" : null);
       var b = el("button");
       b.type = "button";
       b.setAttribute("aria-current", iss.id === currentId ? "true" : "false");
-      var dspan = el("span", "d", shortDate(iss.date) + (iss.issue ? " · 제" + iss.issue + "호" : ""));
+      var dspan = el("span", "d", shortDate(iss.date) + (iss.kind === "essay" ? " · " + ESSAY_LABEL : (iss.issue ? " · 제" + iss.issue + "호" : "")));
       if (seenBefore && iss.date > seenBefore) dspan.appendChild(el("span", "new-dot", "새"));
       b.appendChild(dspan);
       b.appendChild(el("span", "h", iss.headline || "제목 없음"));
       if (iss.special) b.appendChild(el("span", "sp", iss.special));
+      if (iss.kind === "essay" && iss.work) b.appendChild(el("span", "sp", workTitle({ title: iss.work, form: iss.form }) + " " + (iss.author || "")));
       b.addEventListener("click", function () { show(iss.id, true); });
       li.appendChild(b);
       ul.appendChild(li);
@@ -1334,13 +1398,17 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
             if (!title) return;
             var full = collectText(it);
             var kind = sec.id === "past" ? "past" : sec.id === "established" ? (/^해외/.test(textOf(it.origin)) ? "for" : "dom") : null;
-            docs.push({ date: date, issue: iss.issue, label: label, title: title, origin: textOf(it.origin), kind: kind, snip: textOf(it.body) || textOf(it.line) || textOf(it.synopsis), hay: full.toLowerCase() });
+            docs.push({ id: date, date: date, issue: iss.issue, label: label, title: title, origin: textOf(it.origin), kind: kind, snip: textOf(it.body) || textOf(it.line) || textOf(it.synopsis), hay: full.toLowerCase() });
           });
         });
         if (iss.quote && iss.quote.text) {
-          docs.push({ date: date, issue: iss.issue, label: "오늘의 문장", title: "「" + textOf(iss.quote.work) + "」 " + textOf(iss.quote.author), snip: iss.quote.text, hay: (iss.quote.text + " " + iss.quote.work + " " + iss.quote.author).toLowerCase(), quote: true });
+          docs.push({ id: date, date: date, issue: iss.issue, label: "오늘의 문장", title: "「" + textOf(iss.quote.work) + "」 " + textOf(iss.quote.author), snip: iss.quote.text, hay: (iss.quote.text + " " + iss.quote.work + " " + iss.quote.author).toLowerCase(), quote: true });
         }
       });
+    });
+    essays.forEach(function (x) {
+      var hay = [x.title, x.work, x.author, x.dek, x.language, x.form].concat(asArray(x.tags)).map(textOf).join(" ");
+      docs.push({ id: "essay-" + x.date, date: x.date, issue: null, label: ESSAY_LABEL + (x.no ? " 제" + x.no + "회" : ""), title: textOf(x.title), snip: textOf(x.work) ? workTitle({ title: x.work, form: x.form }) + " " + textOf(x.author) + " — " + textOf(x.dek) : textOf(x.dek), hay: hay.toLowerCase(), essay: true });
     });
     docs.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     searchDocs = docs;
@@ -1400,9 +1468,11 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
     $("archive").hidden = true; $("pager").hidden = true;
   }
   async function openHit(d) {
-    await show(d.date, false);
-    try { if (location.hash.slice(1) !== d.date) history.replaceState(null, "", "#" + d.date); } catch (e) {}
+    var hid = d.id || d.date;
+    await show(hid, false);
+    try { if (location.hash.slice(1) !== hid) history.replaceState(null, "", "#" + hid); } catch (e) {}
     var target = null;
+    if (d.essay) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (d.quote) target = $("quote");
     else {
       var nodes = document.querySelectorAll("#sections .item-title, #sections .writer-name");
@@ -1464,9 +1534,273 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
   $("pg-next").addEventListener("click", function () { archivePage++; renderArchive(); });
   $("jump").addEventListener("click", function () { $("ar-title").scrollIntoView({ behavior: "smooth", block: "start" }); });
 
-  var index = [];
+  var index = [];      // 브리핑 호(index.json)
+  var essays = [];     // 공간으로 읽는 소설(essays.json)
+  var timeline = [];   // 둘을 날짜순으로 합친 지난 호 목록
   var months = {};
   var latestFull = null;
+
+  /* 공간으로 읽는 소설: 브리핑이 쉬는 홀수 날의 비평. 글은 essays/YYYY-MM-DD.json, 주소는 #essay-YYYY-MM-DD */
+  var ESSAY_LABEL = "공간으로 읽는 소설";
+  var essayCache = {};
+  function workTitle(w) {
+    var t = String((w && w.title) || "").replace(/^[「『]|[」』]$/g, "");
+    if (!t) return "";
+    return /장편/.test(String((w && w.form) || "")) ? "『" + t + "』" : "「" + t + "」";
+  }
+  function loadEssay(date) {
+    if (!essayCache[date]) {
+      essayCache[date] = fetchJson("essays/" + date + ".json").catch(function (e) { delete essayCache[date]; throw e; });
+    }
+    return essayCache[date];
+  }
+
+  /* 듣기: 낭독용 원고를 이 기기의 한국어 음성 합성으로 읽는다(파일을 만들지 않는다). 여성 목소리를 먼저 고른다. */
+  var FEMALE_VOICE = /yuna|유나|sunhi|선희|heami|해미|sora|소라|jimin|지민|seoyeon|서연|yujin|유진|seohyeon|서현|google 한국의|female|여성|여자/i;
+  var MALE_VOICE = /injoon|인준|hyunsu|현수|minsu|민수|bongjin|봉진|gookmin|국민|\bmale\b|남성|남자/i;
+  var speech = { chunks: [], paras: 0, i: 0, playing: false, rate: 1, token: 0, ui: null, keep: null };
+  function speechOk() { return typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance === "function"; }
+  function koVoices() {
+    try { return window.speechSynthesis.getVoices().filter(function (v) { return /^ko([-_]|$)/i.test(v.lang || ""); }); } catch (e) { return []; }
+  }
+  function pickVoice() {
+    var vs = koVoices();
+    if (!vs.length) return null;
+    var fem = vs.filter(function (v) { return FEMALE_VOICE.test(v.name); });
+    var notMale = vs.filter(function (v) { return !MALE_VOICE.test(v.name); });
+    var list = fem.length ? fem : (notMale.length ? notMale : vs);
+    function score(v) { return (/natural|online|premium|enhanced|향상|고음질/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0); }
+    return list.slice().sort(function (a, b) { return score(b) - score(a); })[0];
+  }
+  function speechChunks(text) {
+    var out = [], paras = String(text || "").split(/\n\s*\n/).map(function (p) { return p.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+    paras.forEach(function (para, pi) {
+      var sents = para.match(/[^.?!]+[.?!]*\s*/g) || [para], buf = "";
+      sents.forEach(function (s) {
+        if (buf && (buf + s).length > 140) { out.push({ t: buf.trim(), p: pi }); buf = ""; }
+        buf += s;
+      });
+      if (buf.trim()) out.push({ t: buf.trim(), p: pi });
+    });
+    return { chunks: out, paras: paras.length };
+  }
+  function updateListen() {
+    var ui = speech.ui;
+    if (!ui) return;
+    ui.btn.textContent = speech.playing ? "❚❚ 멈춤" : (speech.i > 0 && speech.i < speech.chunks.length ? "▶ 이어 듣기" : "▶ 듣기");
+    ui.btn.setAttribute("aria-pressed", speech.playing ? "true" : "false");
+    ui.restart.hidden = speech.i === 0;
+    var parts = [];
+    if (ui.minutes) parts.push("약 " + ui.minutes + "분");
+    var v = speechOk() ? pickVoice() : null;
+    if (v) parts.push(v.name.replace(/\s*\(.*\)\s*$/, ""));
+    if (speech.i > 0 && speech.chunks.length) {
+      var c = speech.chunks[Math.min(speech.i, speech.chunks.length - 1)];
+      parts.push("단락 " + (c.p + 1) + "/" + speech.paras);
+    }
+    ui.info.textContent = parts.join(" · ");
+  }
+  function stopSpeech(reset) {
+    speech.playing = false;
+    speech.token++;
+    if (speech.keep) { clearInterval(speech.keep); speech.keep = null; }
+    try { if (speechOk()) window.speechSynthesis.cancel(); } catch (e) {}
+    if (reset) speech.i = 0;
+    updateListen();
+  }
+  function speakNext() {
+    if (!speech.playing) return;
+    if (speech.i >= speech.chunks.length) { stopSpeech(true); return; }
+    var token = speech.token;
+    var u = new SpeechSynthesisUtterance(speech.chunks[speech.i].t);
+    u.lang = "ko-KR";
+    var v = pickVoice();
+    if (v) u.voice = v;
+    u.rate = speech.rate;
+    u.onend = function () { if (token !== speech.token) return; speech.i++; updateListen(); speakNext(); };
+    u.onerror = function (e) {
+      if (token !== speech.token) return;
+      if (e && (e.error === "interrupted" || e.error === "canceled")) return;
+      speech.i++; speakNext();
+    };
+    window.speechSynthesis.speak(u);
+  }
+  function playSpeech() {
+    if (!speechOk() || !speech.chunks.length) return;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    speech.token++;
+    speech.playing = true;
+    if (speech.i >= speech.chunks.length) speech.i = 0;
+    updateListen();
+    speakNext();
+    // 데스크톱 크롬의 온라인 음성은 오래 읽으면 저절로 멈추는 일이 있어 가끔 깨워 준다(안드로이드는 건드리지 않는다)
+    var v = pickVoice();
+    if (!/Android/i.test(navigator.userAgent) && /Chrome/i.test(navigator.userAgent) && v && !v.localService) {
+      speech.keep = setInterval(function () {
+        try { if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) { window.speechSynthesis.pause(); window.speechSynthesis.resume(); } } catch (e) {}
+      }, 10000);
+    }
+  }
+  function renderListen(e) {
+    stopSpeech(true);
+    var sc = speechChunks(e.readAloud);
+    speech.chunks = sc.chunks; speech.paras = sc.paras;
+    var box = el("div", "listen");
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "이 글 듣기");
+    var btn = el("button", "listen-btn", "▶ 듣기");
+    btn.type = "button";
+    var restart = el("button", "more-btn", "처음부터");
+    restart.type = "button";
+    var rate = el("select");
+    rate.setAttribute("aria-label", "읽는 속도");
+    [["0.9", "느리게"], ["1", "보통 속도"], ["1.15", "조금 빠르게"], ["1.3", "빠르게"]].forEach(function (o) {
+      var op = el("option", null, o[1]); op.value = o[0]; if (o[0] === String(speech.rate)) op.selected = true; rate.appendChild(op);
+    });
+    var info = el("span", "listen-info");
+    var note = el("p", "listen-note", "이 기기에 깔린 한국어 음성으로 이 글의 낭독용 원고를 읽어 줍니다. 화면이 꺼지거나 다른 앱으로 넘어가면 멈출 수 있습니다.");
+    box.appendChild(btn); box.appendChild(restart); box.appendChild(rate); box.appendChild(info); box.appendChild(note);
+    var minutes = e.stats && e.stats.readMinutes;
+    speech.ui = { btn: btn, restart: restart, info: info, minutes: minutes };
+    if (!speechOk()) {
+      btn.disabled = true; restart.hidden = true; rate.hidden = true;
+      note.textContent = "이 브라우저는 음성 읽기를 지원하지 않습니다. 휴대폰의 기본 브라우저(크롬, 사파리)에서 열어 주세요.";
+      return box;
+    }
+    btn.addEventListener("click", function () { if (speech.playing) stopSpeech(false); else playSpeech(); });
+    restart.addEventListener("click", function () { stopSpeech(true); playSpeech(); });
+    rate.addEventListener("change", function () {
+      speech.rate = Number(rate.value) || 1;
+      if (speech.playing) { stopSpeech(false); playSpeech(); }
+    });
+    function checkVoices() {
+      if (!koVoices().length) note.textContent = "이 기기에서 한국어 음성을 찾지 못했습니다. 기기 설정의 '텍스트 음성 변환(TTS)'에서 한국어 음성을 내려받으면 들을 수 있습니다.";
+      updateListen();
+    }
+    try { window.speechSynthesis.addEventListener("voiceschanged", checkVoices); } catch (er) {}
+    setTimeout(checkVoices, 800);
+    updateListen();
+    return box;
+  }
+
+  function renderEssay(e) {
+    var main = $("sections");
+    main.replaceChildren();
+    var sec = el("section", "essay");
+    sec.setAttribute("aria-label", ESSAY_LABEL);
+    var h = el("h2", "section-label");
+    h.appendChild(document.createTextNode(ESSAY_LABEL));
+    if (e.no) h.appendChild(el("span", "special-tag", "제" + e.no + "회"));
+    sec.appendChild(h);
+    sec.appendChild(el("p", "section-note", "브리핑을 쉬는 홀수 날 아침, 소설 한 편을 골라 공간의 배치와 쓰임과 변화가 인물의 욕망과 관계를 어떻게 움직이는지 읽습니다. 장면과 인용은 모두 아래에 밝힌 판본에서 확인했습니다."));
+    var w = e.work || {};
+    var card = el("div", "essay-work");
+    var wt = el("p", "essay-work-title", (workTitle(w) + " " + (w.author || "")).trim());
+    var orig = [w.titleOriginal, w.authorOriginal].filter(Boolean).join(" · ");
+    if (orig) wt.appendChild(el("span", "essay-work-orig", orig));
+    card.appendChild(wt);
+    var meta = [w.form, w.published, w.language].filter(Boolean).join(" · ");
+    if (meta) card.appendChild(el("p", "essay-work-meta", meta));
+    var ed = e.edition || {};
+    if (ed.name) {
+      var ep = el("p", "essay-edition");
+      ep.appendChild(document.createTextNode("읽은 판본: "));
+      var eu = safeUrl(ed.url);
+      if (eu) { var ea = el("a", null, ed.name + " ↗"); ea.href = eu; ea.target = "_blank"; ea.rel = "noopener noreferrer"; ep.appendChild(ea); }
+      else ep.appendChild(document.createTextNode(ed.name));
+      card.appendChild(ep);
+    }
+    if (ed.note) card.appendChild(el("p", "essay-edition", ed.note));
+    sec.appendChild(card);
+    if (e.readAloud) sec.appendChild(renderListen(e));
+    var art = el("article", "essay-body");
+    asArray(e.body).forEach(function (s) {
+      if (!s) return;
+      if (s.heading) art.appendChild(el("h3", null, s.heading));
+      asArray(s.blocks).forEach(function (b) {
+        if (!b) return;
+        if (b.h) art.appendChild(el("h4", null, b.h));
+        else if (b.q) {
+          var bq = el("blockquote");
+          bq.appendChild(el("span", null, b.q));
+          if (b.cite) bq.appendChild(el("cite", null, b.cite));
+          art.appendChild(bq);
+        } else if (b.p) art.appendChild(el("p", null, b.p));
+      });
+    });
+    sec.appendChild(art);
+    var pts = asArray(e.points).filter(Boolean);
+    if (pts.length) {
+      var ol = el("ol", "essay-points");
+      pts.forEach(function (p) { ol.appendChild(el("li", null, p)); });
+      sec.appendChild(boxed("핵심 논점", ol));
+    }
+    var refs = asArray(e.references).filter(function (r) { return r && r.text; });
+    if (refs.length) {
+      var rb = el("div", "essay-refs");
+      rb.appendChild(el("h3", null, "참고문헌과 확인할 수 있는 출처"));
+      var rl = el("ul");
+      refs.forEach(function (r) {
+        var li = el("li");
+        if (r.kind) li.appendChild(el("span", "chip", r.kind));
+        li.appendChild(document.createTextNode(r.text + " "));
+        var ru = safeUrl(r.url);
+        if (ru) { var ra = el("a", null, "바로가기 ↗"); ra.href = ru; ra.target = "_blank"; ra.rel = "noopener noreferrer"; li.appendChild(ra); }
+        rl.appendChild(li);
+      });
+      rb.appendChild(rl);
+      sec.appendChild(rb);
+    }
+    var tags = asArray(e.tags).filter(Boolean);
+    if (tags.length) {
+      var tm = el("div", "item-meta");
+      tags.forEach(function (t) { tm.appendChild(el("span", "chip", t)); });
+      sec.appendChild(tm);
+    }
+    main.appendChild(sec);
+    if (firstRender) { main.classList.add("fresh"); firstRender = false; }
+  }
+
+  async function showEssay(entry, fromClick) {
+    var token = ++showToken;
+    var e = null;
+    try { e = await loadEssay(entry.date); } catch (err) { e = null; }
+    if (token !== showToken) return;
+    currentId = entry.id;
+    setDay(entry.date);
+    var today = kstToday();
+    var dl = $("dateline");
+    dl.replaceChildren();
+    dl.appendChild(el("span", null, ESSAY_LABEL + (entry.no ? " 제" + entry.no + "회" : "")));
+    dl.appendChild(el("strong", null, longDate(entry.date)));
+    var t = e && e.generatedAt ? kstTime(e.generatedAt) : null;
+    dl.appendChild(el("span", null, t ? t + " 발행" : ""));
+    var h = $("headline"), l = $("lede");
+    if (e) {
+      renderQuote(e);
+      h.textContent = e.title || entry.headline || "";
+      l.textContent = e.dek || "";
+      renderEssay(e);
+    } else {
+      $("quote").hidden = true;
+      h.textContent = entry.headline || "";
+      l.textContent = "";
+      var main = $("sections");
+      main.replaceChildren();
+      var em = el("div", "empty");
+      em.appendChild(el("strong", null, "이 글을 불러오지 못했습니다"));
+      em.appendChild(el("span", null, "잠시 후 페이지를 새로 고쳐 주세요."));
+      main.appendChild(em);
+    }
+    h.hidden = !h.textContent;
+    l.hidden = !l.textContent;
+    renderDeadlines(today);
+    if (!shortsKind && !($("q").value.trim().length >= 2)) renderArchive();
+    if (fromClick) {
+      try { if (location.hash.slice(1) !== entry.id) location.hash = entry.id; } catch (er) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
 
   function fetchJson(path) {
     return fetch(path, { cache: "no-cache" }).then(function (r) {
@@ -1496,15 +1830,18 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
   var showToken = 0;
   async function show(id, fromClick) {
     var entry = null;
-    for (var i = 0; i < index.length; i++) if (index[i].id === id) { entry = index[i]; break; }
-    if (!entry) entry = index[0];
+    for (var i = 0; i < timeline.length; i++) if (timeline[i].id === id) { entry = timeline[i]; break; }
+    if (!entry) entry = timeline[0];
     if (!entry) return;
+    stopSpeech(true);
+    speech.ui = null;
+    if (entry.kind === "essay") { await showEssay(entry, fromClick); return; }
     var token = ++showToken;
     var issue = null;
     try { issue = await getIssue(entry.id); } catch (e) { issue = null; }
     if (token !== showToken) return;
     if (!issue) {
-      if (entry.id !== index[0].id) { show(index[0].id, fromClick); return; }
+      if (entry.id !== timeline[0].id) { show(timeline[0].id, fromClick); return; }
       renderNoData("이 호를 불러오지 못했습니다", "잠시 후 페이지를 새로 고쳐 주세요.");
       return;
     }
@@ -1547,35 +1884,44 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
 
   window.addEventListener("hashchange", function () {
     var id = location.hash.slice(1);
-    if (id && id !== currentId && index.some(function (i) { return i.id === id; })) show(id, false);
+    if (id && id !== currentId && timeline.some(function (i) { return i.id === id; })) show(id, false);
   });
 
   async function boot() {
+    var essaysReq = fetchJson("essays.json").catch(function () { return null; });
     try {
       var j = await fetchJson("index.json");
       index = asArray(j && j.issues).filter(function (x) { return x && isDate(x.date); }).map(function (x) {
-        return { id: x.date, date: x.date, issue: x.issue, headline: x.headline, special: typeof x.special === "string" ? x.special : null };
+        return { id: x.date, date: x.date, kind: "issue", issue: x.issue, headline: x.headline, special: typeof x.special === "string" ? x.special : null };
       }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     } catch (e) {
       renderNoData("브리핑을 불러오지 못했습니다", "잠시 후 페이지를 새로 고쳐 주세요.");
       return;
     }
-    if (!index.length) {
+    var ej = await essaysReq;
+    essays = asArray(ej && ej.essays).filter(function (x) { return x && isDate(x.date) && x.title; });
+    timeline = index.concat(essays.map(function (x) {
+      return { id: "essay-" + x.date, date: x.date, kind: "essay", no: x.no, headline: x.title, special: null, work: x.work, author: x.author, form: x.form };
+    })).sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return a.kind === b.kind ? 0 : (a.kind === "issue" ? -1 : 1);
+    });
+    if (!timeline.length) {
       renderNoData("첫 호를 기다리고 있습니다", "매일 아침 9시 무렵 그날의 문학 소식이 이 자리에 올라옵니다.");
       return;
     }
-    var fresh = seenBefore ? index.filter(function (i) { return i.date > seenBefore; }).length : 0;
+    var fresh = seenBefore ? timeline.filter(function (i) { return i.date > seenBefore; }).length : 0;
     if (fresh > 0) {
       var sinceEl = $("since");
-      sinceEl.textContent = "지난 방문 이후 새 호 " + fresh + "개";
+      sinceEl.textContent = "지난 방문 이후 새로 실린 호·글 " + fresh + "개";
       sinceEl.hidden = false;
     }
-    try { localStorage.setItem(SEEN_KEY, index[0].date); } catch (e) {}
-    try { latestFull = await getIssue(index[0].id); } catch (e) { latestFull = null; }
+    try { localStorage.setItem(SEEN_KEY, timeline[0].date); } catch (e) {}
+    if (index.length) { try { latestFull = await getIssue(index[0].id); } catch (e) { latestFull = null; } }
     var want = null;
     try { want = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
-    var hit = want && index.some(function (i) { return i.id === want; }) ? want : null;
-    show(hit || index[0].id, false);
+    var hit = want && timeline.some(function (i) { return i.id === want; }) ? want : null;
+    show(hit || timeline[0].id, false);
   }
 
   var SEEN_KEY = "tlm.lastSeen";
