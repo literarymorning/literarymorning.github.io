@@ -69,6 +69,8 @@ nbody = sum(len(btext(s)) for s in body)
 if body and not 9000 <= nbody <= 26000: errs.append(f'본문 {nbody}자 — 공백 포함 12,000~18,000자 안팎으로 맞출 것')
 elif body and not 12000 <= nbody <= 18000: warns.append(f'본문 {nbody}자 (권장 12,000~18,000자)')
 nq = sum(len(b.get('q', '')) for s in body for b in s['blocks'])
+lat = [m for s in body for b in s['blocks'] for m in re.findall(r"[A-Za-z][A-Za-z'’\-]*(?:[ ,.;:]+[A-Za-z][A-Za-z'’\-]*)+", b.get('p', '') + ' ' + b.get('h', ''))]
+if lat: warns.append('본문 문단에 원어 구절 ' + str(len(lat)) + '곳 — 원제·원어 표기는 작품 정보 상자로 빼고 꼭 필요한 낱말만 남길 것: ' + ' / '.join(lat[:4]))
 if body and nq > nbody * 0.12: warns.append(f'인용 {nq}자가 본문의 {round(nq * 100 / nbody)}% — 열에 하나를 넘지 않게')
 
 # 낭독용 원고: 한글, 숫자, 공백, 마침표·쉼표·물음표·느낌표만
