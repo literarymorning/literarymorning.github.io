@@ -47,6 +47,30 @@
    "hint": "Dorothy Parker. 미국 작가·시인·비평가, 『뉴요커』 단편과 풍자시, 앨곤퀸 라운드 테이블",
    "requestedAt": "2026-12-07",
    "status": "pending"
+  },
+  {
+   "name": "레이 브래드버리",
+   "hint": "Ray Bradbury. 미국 소설가, 『화씨 451』 『화성 연대기』",
+   "requestedAt": "2026-12-07",
+   "status": "pending"
+  },
+  {
+   "name": "H. P. 러브크래프트",
+   "hint": "H. P. Lovecraft. 미국 호러·위어드 픽션 작가, 「크툴루의 부름」, 크툴루 신화",
+   "requestedAt": "2026-12-07",
+   "status": "pending"
+  },
+  {
+   "name": "에드거 앨런 포",
+   "hint": "Edgar Allan Poe. 19세기 미국 작가·시인·비평가, 「어셔가의 몰락」 「모르그가의 살인」 「갈까마귀」",
+   "requestedAt": "2026-12-07",
+   "status": "pending"
+  },
+  {
+   "name": "한스 크리스티안 안데르센",
+   "hint": "Hans Christian Andersen. 덴마크 작가, 동화 「인어공주」 「성냥팔이 소녀」, 소설·여행기도 씀",
+   "requestedAt": "2026-12-07",
+   "status": "pending"
   }
  ],
  "featuresAbout": "'특집' 요청 대기열. 아침 발행 작업이 status가 pending이고 notBefore가 없거나 오늘 이하인 요청 가운데 requestedAt이 가장 이른 한 건을 그날 호 '특집' 꼭지(id feature)로 싣고 done으로 바꾼다. 처리 방법은 tools/feature-guide.md. prepared가 있으면 미리 써 둔 원고이므로 그대로 싣고 새 진전만 덧붙인다.",
