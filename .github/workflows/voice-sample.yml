@@ -16,6 +16,10 @@ on:
         description: '앞에서 몇 문단'
         required: false
         default: '6'
+      text:
+        description: '견본 원고(비우면 글의 앞 문단)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -41,6 +45,7 @@ jobs:
           CONFIGS: ${{ github.event.inputs.configs }}
           DATE: ${{ github.event.inputs.date }}
           PARAS: ${{ github.event.inputs.paras }}
+          TEXT: ${{ github.event.inputs.text }}
         run: python3 tools/voice_sample.py
       - name: 견본 브랜치에 올리기
         env:
