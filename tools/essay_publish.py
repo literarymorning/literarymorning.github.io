@@ -28,6 +28,14 @@ need(isinstance(refs, list) and all(isinstance(r, dict) and r.get('text') for r 
 need(any(r.get('kind') == '판본' and https(r.get('url')) for r in refs if isinstance(r, dict)), 'references에 kind "판본"이고 https 주소가 있는 항목이 하나 이상 있어야 함')
 for r in refs:
     if isinstance(r, dict) and r.get('url') and not https(r['url']): errs.append(f'참고문헌 주소가 https가 아님: {r["url"]}')
+sr = meta.get('series')
+if sr:
+    need(isinstance(sr, dict) and re.fullmatch(r'[a-z0-9][a-z0-9-]{2,60}', str(sr.get('id', ''))), 'series.id는 영문 소문자·숫자·하이픈(예: great-gatsby)')
+    need(sr.get('of') == 3 and sr.get('part') in (1, 2, 3), 'series.part는 1~3, series.of는 3')
+    need(sr.get('title') and sr.get('range'), 'series에 title(예: 『위대한 개츠비』 읽기)과 range(이번 부가 다루는 범위, 예: 1~3장)가 있어야 함')
+    need(w.get('form') == '장편소설', '연재(series)는 장편소설만')
+else:
+    need(w.get('form') != '장편소설', '장편소설은 series(3부 연재)로만 싣는다')
 q = meta.get('quote')
 if q:
     need(isinstance(q, dict) and q.get('text') and len(q['text']) <= 150 and https(q.get('url')), 'quote는 {text(150자 이내), author, work, url(https)}')
@@ -103,9 +111,14 @@ idx = json.load(open(ip, encoding='utf-8')) if os.path.exists(ip) else {'essays'
 E = [e for e in idx.get('essays', []) if e.get('date') != d]
 old = [e for e in idx.get('essays', []) if e.get('date') == d]
 no = old[0]['no'] if old else max([e.get('no', 0) for e in E] or [0]) + 1
+if sr and sr.get('part', 1) > 1:
+    have = {e.get('part') for e in E if e.get('series') == sr['id']}
+    miss = [k for k in range(1, sr['part']) if k not in have]
+    if miss: print('고칠 것:\n - 연재', sr['id'], '의 앞선 부', miss, '가 essays.json에 없음'); sys.exit(1)
 refs = sorted(refs, key=lambda r: 0 if r.get('kind') == '판본' else 1)
 doc = {'date': d, 'no': no, 'generatedAt': meta['generatedAt'], 'title': meta['title'], 'dek': meta['dek'],
        'work': w, 'edition': ed}
+if sr: doc['series'] = {k: sr[k] for k in ('id', 'title', 'part', 'of', 'range')}
 if q: doc['quote'] = q
 doc.update({'body': body, 'points': pts, 'readAloud': ra, 'references': refs, 'tags': (meta.get('tags') or [])[:5],
             'stats': {'bodyChars': nbody, 'readChars': nra, 'readMinutes': minutes}})
@@ -122,6 +135,7 @@ os.makedirs(f'{R}/essays', exist_ok=True)
 open(f'{R}/essays/{d}.json', 'w', encoding='utf-8').write(raw)
 ent = {'date': d, 'no': no, 'title': meta['title'], 'dek': meta['dek'], 'work': w['title'], 'author': w['author'],
        'side': w['side'], 'region': w['region'], 'language': w['language'], 'form': w['form'], 'tags': doc['tags']}
+if sr: ent.update({'series': sr['id'], 'seriesTitle': sr['title'], 'part': sr['part'], 'of': sr['of'], 'range': sr['range']})
 idx['essays'] = sorted([ent] + E, key=lambda e: e.get('date', ''), reverse=True)
 idx['updatedAt'] = meta['generatedAt']
 rq = meta.get('request')
@@ -132,9 +146,9 @@ if rq:
             r['status'] = 'done'; r['publishedIn'] = d; hit = True
     if not hit: warns.append(f'요청 "{rq}"를 requests에서 찾지 못함')
 open(ip, 'w', encoding='utf-8').write(json.dumps(idx, ensure_ascii=False, indent=1) + '\n')
-# 국내 작품이면 브리핑 '오늘의 단편' 후보 목록(established.json, past-winners.json)에서 같은 작품을 찾아 소개한 것으로 표시한다(서로 겹치지 않게)
+# 브리핑 '오늘의 단편' 후보 목록(established.json, 국내면 past-winners.json도)에서 같은 작품을 찾아 소개한 것으로 표시한다(서로 겹치지 않게)
 marked = []
-if w['side'] == '국내':
+if True:
     import re as _re
     def _key(u):
         m = _re.search(r'list_no=(\d+)', str(u or ''))
@@ -143,12 +157,13 @@ if w['side'] == '국내':
         urls = [e.get('url')] + [l.get('url') for l in e.get('links', []) if isinstance(l, dict)]
         if any(u and _key(u) == _key(ed.get('url')) for u in urls): return True
         return str(e.get('title', '')).strip() == str(w['title']).strip() and str(e.get('author', '')).strip() == str(w['author']).strip()
-    for name in ('established.json', 'past-winners.json'):
+    for name in (('established.json', 'past-winners.json') if w['side'] == '국내' else ('established.json',)):
         fp = f'{R}/{name}'
         if not os.path.exists(fp): continue
         data = json.load(open(fp, encoding='utf-8'))
         hit = False
         for e in data.get('entries', []):
+            if name == 'established.json' and e.get('side') != w['side']: continue
             if _same(e):
                 if not e.get('featured'): e['featured'] = d
                 e['essay'] = d; hit = True; marked.append(f"{name}:{e.get('id')}")

@@ -1,5 +1,5 @@
 {
- "about": "공간으로 읽는 소설 — The Literary Morning 브리핑이 쉬는 홀수 날 아침에 싣는 공간 분석 비평. essays는 실린 글 목록(최신이 맨 앞), 글 전문은 essays/YYYY-MM-DD.json. 지침은 tools/essay-guide.md.",
+ "about": "공간으로 읽는 소설 — The Literary Morning이 화·목·토 아침에 싣는 공간 분석 비평(장편은 3부 연재). essays는 실린 글 목록(최신이 맨 앞), 글 전문은 essays/YYYY-MM-DD.json. 지침은 tools/essay-guide.md.",
  "requestsAbout": "requests에 {\"work\": \"작품 제목\", \"author\": \"작가\", \"note\": \"특히 보고 싶은 점(없으면 생략)\", \"requestedAt\": \"YYYY-MM-DD\", \"notBefore\": \"이 날짜 전에는 다루지 않음(없으면 생략)\", \"status\": \"pending\"}을 더하면 다음 회에 먼저 다룬다. 원문을 확인할 수 없으면 status가 failed가 되고 reason에 이유가 적힌다.",
  "updatedAt": "2026-12-07T11:13:28+09:00",
  "essays": [

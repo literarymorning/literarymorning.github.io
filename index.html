@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Literary Morning</title>
-<meta name="description" content="공모·당선·지원금·신간·칼럼·이슈·해외 문학 소식을 매일 아침 9시 무렵 전하는 문학 브리핑.">
+<meta name="description" content="월·수·금 아침에는 공모·당선·지원금·신간·칼럼·이슈·해외 문학 소식을, 화·목·토 아침에는 소설 한 편의 공간을 읽는 비평을 싣는 문학 조간.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Literary Morning">
-<meta property="og:description" content="매일 아침 9시 무렵 발행되는 문학 소식. 소설 공모와 당선 결과, 지원금·레지던시, 신간, 칼럼, 문단 이슈, 해외 문학.">
+<meta property="og:description" content="월·수·금 아침 문학 소식(소설 공모와 당선 결과, 지원금·레지던시, 신간, 칼럼, 문단 이슈, 해외 문학)과 화·목·토 아침 '공간으로 읽는 소설'.">
 <meta name="theme-color" content="#2f4a3a">
 <link rel="icon" type="image/png" href="icons/favicon-64.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -550,7 +550,7 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
   .jump-btn { align-self: center; }
 }
 
-/* 공간으로 읽는 소설: 브리핑이 쉬는 홀수 날의 비평 한 편. 지면 한 장을 통째로 쓰는 긴 글 */
+/* 공간으로 읽는 소설: 화·목·토 아침의 비평 한 편. 지면 한 장을 통째로 쓰는 긴 글 */
 .essay { display: flex; flex-direction: column; gap: 22px; }
 .essay > * { max-width: none; box-sizing: border-box; }
 .essay-work {
@@ -613,6 +613,12 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
 .essay-refs a { white-space: nowrap; color: var(--muted); }
 .essay-refs a:hover { color: var(--accent); }
 .archive li.essay-entry .d { color: var(--accent); }
+.essay-series { margin: 4px 0 0; font-size: var(--step--1); }
+.essay-series b { font-weight: 600; color: var(--accent); }
+.essay-series-nav { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.essay-series-nav a.chip { text-decoration: none; border: 1px solid var(--accent); color: var(--accent); background: transparent; }
+.essay-series-nav span.chip { font-weight: 600; }
+.essay-series-nav span.chip.pending { font-weight: 400; color: var(--muted); background: transparent; border: 1px dashed var(--grid); }
 /* 긴 글도 지면의 다른 기사처럼 양쪽 정렬한다. 원어(로마자) 구절은 하이픈으로 끊어 줄 끝 빈칸이 벌어지지 않게 한다 */
 main .essay p, main .essay blockquote, main .essay li { text-align: justify; word-break: normal; line-break: strict; }
 main .essay cite, main .essay .essay-work-orig { text-align: start; }
@@ -1356,7 +1362,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       var b = el("button");
       b.type = "button";
       b.setAttribute("aria-current", iss.id === currentId ? "true" : "false");
-      var dspan = el("span", "d", shortDate(iss.date) + (iss.kind === "essay" ? " · " + ESSAY_LABEL : (iss.issue ? " · 제" + iss.issue + "호" : "")));
+      var dspan = el("span", "d", shortDate(iss.date) + (iss.kind === "essay" ? " · " + ESSAY_LABEL + (iss.series ? " · 연재 " + iss.part + "/" + (iss.of || 3) : "") : (iss.issue ? " · 제" + iss.issue + "호" : "")));
       if (seenBefore && iss.date > seenBefore) dspan.appendChild(el("span", "new-dot", "새"));
       b.appendChild(dspan);
       b.appendChild(el("span", "h", iss.headline || "제목 없음"));
@@ -1413,7 +1419,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     });
     essays.forEach(function (x) {
       var hay = [x.title, x.work, x.author, x.dek, x.language, x.form].concat(asArray(x.tags)).map(textOf).join(" ");
-      docs.push({ id: "essay-" + x.date, date: x.date, issue: null, label: ESSAY_LABEL + (x.no ? " 제" + x.no + "회" : ""), title: textOf(x.title), snip: textOf(x.work) ? workTitle({ title: x.work, form: x.form }) + " " + textOf(x.author) + " — " + textOf(x.dek) : textOf(x.dek), hay: hay.toLowerCase(), essay: true });
+      docs.push({ id: "essay-" + x.date, date: x.date, issue: null, label: ESSAY_LABEL + (x.no ? " 제" + x.no + "회" : "") + (x.series ? " · 연재 " + x.part + "/" + (x.of || 3) : ""), title: textOf(x.title), snip: textOf(x.work) ? workTitle({ title: x.work, form: x.form }) + " " + textOf(x.author) + " — " + textOf(x.dek) : textOf(x.dek), hay: hay.toLowerCase(), essay: true });
     });
     docs.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     searchDocs = docs;
@@ -1545,7 +1551,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   var months = {};
   var latestFull = null;
 
-  /* 공간으로 읽는 소설: 브리핑이 쉬는 홀수 날의 비평. 글은 essays/YYYY-MM-DD.json, 주소는 #essay-YYYY-MM-DD */
+  /* 공간으로 읽는 소설: 화·목·토 아침의 비평(장편은 3부 연재). 글은 essays/YYYY-MM-DD.json, 주소는 #essay-YYYY-MM-DD */
   var ESSAY_LABEL = "공간으로 읽는 소설";
   var essayCache = {};
   function workTitle(w) {
@@ -1750,9 +1756,9 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     sec.setAttribute("aria-label", ESSAY_LABEL);
     var h = el("h2", "section-label");
     h.appendChild(document.createTextNode(ESSAY_LABEL));
-    if (e.no) h.appendChild(el("span", "special-tag", "제" + e.no + "회"));
+    if (e.no) h.appendChild(el("span", "special-tag", e.series ? "연재 " + e.series.part + "/" + (e.series.of || 3) : "제" + e.no + "회"));
     sec.appendChild(h);
-    sec.appendChild(el("p", "section-note", "브리핑을 쉬는 홀수 날 아침, 소설 한 편을 골라 공간의 배치와 쓰임과 변화가 인물의 욕망과 관계를 어떻게 움직이는지 읽습니다. 장면과 인용은 모두 아래에 밝힌 판본에서 확인했습니다."));
+    sec.appendChild(el("p", "section-note", "화·목·토 아침, 소설 한 편을 골라 공간의 배치와 쓰임과 변화가 인물의 욕망과 관계를 어떻게 움직이는지 읽습니다. 장편은 세 부로 나누어 화·목·토에 잇달아 싣습니다. 장면과 인용은 모두 아래에 밝힌 판본에서 확인했습니다."));
     var w = e.work || {};
     var card = el("div", "essay-work");
     var wt = el("p", "essay-work-title", (workTitle(w) + " " + (w.author || "")).trim());
@@ -1771,6 +1777,26 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       card.appendChild(ep);
     }
     if (ed.note) card.appendChild(el("p", "essay-edition", ed.note));
+    if (e.series && e.series.id) {
+      var sp = el("p", "essay-series");
+      sp.appendChild(el("b", null, (e.series.title || "장편 연재") + " · 제" + e.series.part + "부(전 " + (e.series.of || 3) + "부)"));
+      if (e.series.range) sp.appendChild(document.createTextNode(" · 이번 부: " + e.series.range));
+      card.appendChild(sp);
+      var parts = essays.filter(function (x) { return x && x.series === e.series.id; }).sort(function (a2, b2) { return (a2.part || 0) - (b2.part || 0); });
+      if (parts.length > 1 || (e.series.part || 1) < (e.series.of || 3)) {
+        var nav = el("p", "essay-series-nav");
+        for (var k = 1; k <= (e.series.of || 3); k++) {
+          var hit = parts.filter(function (x) { return x.part === k; })[0];
+          if (k === e.series.part) nav.appendChild(el("span", "chip", "제" + k + "부"));
+          else if (hit) {
+            var a3 = el("a", "chip", "제" + k + "부");
+            a3.href = "#essay-" + hit.date;
+            nav.appendChild(a3);
+          } else nav.appendChild(el("span", "chip pending", "제" + k + "부 · 예정"));
+        }
+        card.appendChild(nav);
+      }
+    }
     sec.appendChild(card);
     if (e.audio && audioUrl(e.audio.url)) sec.appendChild(renderAudio(e));
     else if (e.readAloud) {
@@ -1966,13 +1992,13 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     var ej = await essaysReq;
     essays = asArray(ej && ej.essays).filter(function (x) { return x && isDate(x.date) && x.title; });
     timeline = index.concat(essays.map(function (x) {
-      return { id: "essay-" + x.date, date: x.date, kind: "essay", no: x.no, headline: x.title, special: null, work: x.work, author: x.author, form: x.form };
+      return { id: "essay-" + x.date, date: x.date, kind: "essay", no: x.no, headline: x.title, special: null, work: x.work, author: x.author, form: x.form, series: x.series || null, part: x.part, of: x.of };
     })).sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return a.kind === b.kind ? 0 : (a.kind === "issue" ? -1 : 1);
     });
     if (!timeline.length) {
-      renderNoData("첫 호를 기다리고 있습니다", "매일 아침 9시 무렵 그날의 문학 소식이 이 자리에 올라옵니다.");
+      renderNoData("첫 호를 기다리고 있습니다", "월·수·금 아침에는 문학 소식이, 화·목·토 아침에는 공간으로 읽는 소설이 이 자리에 올라옵니다.");
       return;
     }
     var fresh = seenBefore ? timeline.filter(function (i) { return i.date > seenBefore; }).length : 0;

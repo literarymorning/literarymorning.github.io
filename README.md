@@ -1,6 +1,6 @@
 # The Literary Morning (문학 조간)
 
-매일 아침 9시 무렵 발행되는 문학 소식 브리핑.
+월·수·금 아침에 발행되는 문학 소식 브리핑. 화·목·토 아침에는 비평 꼭지 ‘공간으로 읽는 소설’을 싣고, 일요일은 쉰다.
 소설 공모와 당선 결과, 지원금·레지던시, 신간·서점가, 칼럼·서평, 문단 이슈, 해외 문학을 싣는다.
 
 - `index.html` 페이지
@@ -12,7 +12,7 @@
 
 ## 공간으로 읽는 소설
 
-브리핑이 쉬는 홀수 날 아침에 소설 한 편의 공간 구조를 분석하는 비평을 싣는다. 집필 지침은 `tools/essay-guide.md`, 발행 도구는 `tools/essay_brief.py`와 `tools/essay_publish.py`. 분석 대상 작품의 원문이나 신뢰할 수 있는 판본을 직접 열어 확인한 뒤에만 쓴다. 글이 올라오면 GitHub Actions(`.github/workflows/essay-audio.yml`, `tools/essay_audio.py`)가 낭독용 원고로 mp3를 만들어 `audio/YYYY-MM-DD.mp3`에 올리고, 페이지에 재생기가 실린다. 사이트 용량을 아끼려고 최근 45편만 `audio/`에 두고 그보다 오래된 파일은 저장소 릴리스 `audio-archive`로 옮긴다. 음성 파일이 없거나 재생되지 않으면 읽는 기기의 한국어 음성으로 대신 읽어 준다.
+화·목·토 아침에 소설 한 편의 공간 구조를 분석하는 비평을 싣는다. 장편은 세 부로 나누어 장편 주간(격주)의 화·목·토에 잇달아 싣는다. 한국 작품은 저작권이 끝난 근대·고전 작품만 다루고, 해외는 고전과 현대 작품을 모두 다룬다. 집필 지침은 `tools/essay-guide.md`, 발행 도구는 `tools/essay_brief.py`와 `tools/essay_publish.py`. 분석 대상 작품의 원문이나 신뢰할 수 있는 판본을 직접 열어 확인한 뒤에만 쓴다. 글이 올라오면 GitHub Actions(`.github/workflows/essay-audio.yml`, `tools/essay_audio.py`)가 낭독용 원고로 mp3를 만들어 `audio/YYYY-MM-DD.mp3`에 올리고, 페이지에 재생기가 실린다. 사이트 용량을 아끼려고 최근 45편만 `audio/`에 두고 그보다 오래된 파일은 저장소 릴리스 `audio-archive`로 옮긴다. 음성 파일이 없거나 재생되지 않으면 읽는 기기의 한국어 음성으로 대신 읽어 준다.
 
 `essays.json`의 `requests`에 다음을 더하면 다음 회에 그 작품을 먼저 다룬다.
 
