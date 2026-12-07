@@ -25,6 +25,14 @@ else:
     print('>>> 이번 차례: 해외 ·', nxt, '(원문을 확인할 작품이 없으면 그다음 권역:', ' → '.join(ORDER[(ORDER.index(nxt) + 1) % len(ORDER):] + ORDER[:(ORDER.index(nxt) + 1) % len(ORDER)][:-1]) + ')')
 print('== 최근 10회 작가(다시 고르지 않음):', ', '.join(sorted({str(e.get('author')) for e in E[:10]})) or '없음')
 print('== 지금까지 다룬 작품', len(E), '편:', ' / '.join(f"{e.get('work')}({e.get('author')})" for e in E) or '없음')
+def _load(name, key):
+    try: return json.load(open(f'{R}/{name}', encoding='utf-8')).get(key, [])
+    except Exception: return []
+est = [e for e in _load('established.json', 'entries') if e.get('side') == '국내']
+pw = _load('past-winners.json', 'entries')
+used = [f"{e.get('title')}({e.get('author')})" for e in est + pw if e.get('featured')]
+print('== 브리핑 \'오늘의 단편\'에서 이미 소개한 국내 작품', len(used), '편 — 고르지 않는다:', ' / '.join(used) or '없음')
+print('   (브리핑 후보 목록에 있으나 아직 소개되지 않은 작품은 골라도 된다. 발행 도구가 그 작품을 브리핑 쪽에도 소개한 것으로 표시한다)')
 rq = [r for r in ess.get('requests', []) if r.get('status') == 'pending' and r.get('notBefore', '') <= today]
 print('== 오늘 다룰 수 있는 독자 요청', len(rq), '건')
 for r in sorted(rq, key=lambda r: r.get('requestedAt', ''))[:1]:

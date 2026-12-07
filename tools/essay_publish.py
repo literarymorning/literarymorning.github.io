@@ -132,6 +132,30 @@ if rq:
             r['status'] = 'done'; r['publishedIn'] = d; hit = True
     if not hit: warns.append(f'요청 "{rq}"를 requests에서 찾지 못함')
 open(ip, 'w', encoding='utf-8').write(json.dumps(idx, ensure_ascii=False, indent=1) + '\n')
+# 국내 작품이면 브리핑 '오늘의 단편' 후보 목록(established.json, past-winners.json)에서 같은 작품을 찾아 소개한 것으로 표시한다(서로 겹치지 않게)
+marked = []
+if w['side'] == '국내':
+    import re as _re
+    def _key(u):
+        m = _re.search(r'list_no=(\d+)', str(u or ''))
+        return ('munjang', m.group(1)) if m else str(u or '').rstrip('/')
+    def _same(e):
+        urls = [e.get('url')] + [l.get('url') for l in e.get('links', []) if isinstance(l, dict)]
+        if any(u and _key(u) == _key(ed.get('url')) for u in urls): return True
+        return str(e.get('title', '')).strip() == str(w['title']).strip() and str(e.get('author', '')).strip() == str(w['author']).strip()
+    for name in ('established.json', 'past-winners.json'):
+        fp = f'{R}/{name}'
+        if not os.path.exists(fp): continue
+        data = json.load(open(fp, encoding='utf-8'))
+        hit = False
+        for e in data.get('entries', []):
+            if _same(e):
+                if not e.get('featured'): e['featured'] = d
+                e['essay'] = d; hit = True; marked.append(f"{name}:{e.get('id')}")
+        if hit:
+            open(fp, 'w', encoding='utf-8').write(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
+            json.load(open(fp, encoding='utf-8'))
 json.load(open(ip, encoding='utf-8')); json.load(open(f'{R}/essays/{d}.json', encoding='utf-8'))
 print(f'ok 공간으로 읽는 소설 제{no}회 {d} | 본문 {nbody}자 · 인용 {nq}자 · 낭독용 {nra}자(약 {minutes}분) · 파일 {len(raw.encode())}B')
+if marked: print('브리핑 목록에 소개함 표시:', ', '.join(marked), '— established.json·past-winners.json도 커밋할 것')
 if warns: print('참고:'); [print(' -', x) for x in warns]
