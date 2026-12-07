@@ -1,4 +1,4 @@
-# 공간으로 읽는 소설: 낭독 목소리·쉼 견본 만들기(수동 실행). 견본은 저장소에 넣지 않고 작업 결과물(artifact)로만 올린다.
+# 공간으로 읽는 소설: 낭독 목소리·쉼 견본 만들기(수동 실행). 견본은 main에 넣지 않고 voice-samples 브랜치(매번 덮어씀)에만 올린다.
 name: 낭독 견본
 
 on:
@@ -18,7 +18,7 @@ on:
         default: '6'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   sample:
@@ -42,8 +42,13 @@ jobs:
           DATE: ${{ github.event.inputs.date }}
           PARAS: ${{ github.event.inputs.paras }}
         run: python3 tools/voice_sample.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: voice-samples
-          path: samples/
-          retention-days: 3
+      - name: 견본 브랜치에 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd samples
+          git init -q
+          git checkout -q -b voice-samples
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "낭독 견본"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" voice-samples
