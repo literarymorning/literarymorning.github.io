@@ -1,7 +1,7 @@
 # 공간으로 읽는 소설: essays/*.json 의 낭독용 원고(readAloud)로 mp3를 만든다. GitHub Actions(.github/workflows/essay-audio.yml)에서 실행한다.
 # - 목소리: Microsoft Edge 온라인 음성 합성(edge-tts)의 한국어 음성.
 # - 쉼(PACING): 'v1'은 문단마다 합성하고 문단 사이에 PAUSE초를 넣는다. 'v2'는 문장마다 따로 합성해 앞뒤 무음을 걷어 내고,
-#   문장 길이와 문장부호에 따라 달라지는 쉼(문장 사이 0.6~2.1초, 문단 사이 2.2~3.1초)을 직접 넣는다. 사람이 읽듯 쉼이 고르지 않게 하려는 것.
+#   문장 길이와 문장부호에 따라 달라지는 쉼(문장 사이 0.7~2.8초, 문단 사이 2.6~3.8초)을 직접 넣는다. 사람이 읽듯 쉼이 고르지 않게 하려는 것.
 # - 만든 파일은 audio/YYYY-MM-DD.mp3 에 두고(사이트가 audio/mpeg로 내보내 휴대폰에서 바로 재생됨), 글 파일에 audio 정보를 적는다.
 # - 사이트 용량(1GB)을 넘지 않게 최근 KEEP편만 audio/에 두고, 그보다 오래된 파일은 저장소 릴리스(audio-archive)로 옮긴다.
 # - 원고나 설정이 바뀌면(hash가 달라지면) 다시 만든다. 실패한 글은 건너뛰고 /tmp/audio_failed 에 적는다.
@@ -51,14 +51,14 @@ def sentences(p):
 
 def pause_after(s, para_end, rnd):
     if para_end:
-        return round(2.6 + rnd.uniform(-0.4, 0.5), 2)
+        return round(3.0 + rnd.uniform(-0.4, 0.8), 2)
     syl = len(re.findall(r'[가-힣0-9]', s))
-    base = 0.75 + 0.025 * min(syl, 40)
+    base = 0.9 + 0.03 * min(syl, 45)
     if s.endswith('?'):
-        base += 0.35
+        base += 0.4
     elif s.endswith('!'):
         base += 0.2
-    return round(max(0.6, base + rnd.uniform(-0.2, 0.25)), 2)
+    return round(max(0.7, base + rnd.uniform(-0.25, 0.45)), 2)
 
 
 def silence(tmp, d, cache):
