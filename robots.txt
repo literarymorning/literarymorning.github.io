@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /*.json$
+Disallow: /issues/
+Disallow: /essays/
+Disallow: /audio/
+Disallow: /tools/
+Disallow: /icons/
