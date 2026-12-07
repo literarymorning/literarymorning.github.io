@@ -14,9 +14,15 @@ if any(e.get('date') == today for e in E) and os.path.exists(f'{R}/essays/{today
 print('다음 회 번호', max([e.get('no', 0) for e in E] or [0]) + 1)
 print('== 최근 10회 (최신 먼저)')
 for e in E[:10]:
-    print(f" {e.get('date')} 제{e.get('no')}회 | {e.get('side')} · {e.get('language')} · {e.get('form')} | {e.get('work')} — {e.get('author')} | {e.get('title')}")
-if E:
-    print('직전 회:', E[0].get('side'), E[0].get('language'), '→ 이번에는', '해외' if E[0].get('side') == '국내' else '국내', '작품, 다른 언어권을 우선')
+    print(f" {e.get('date')} 제{e.get('no')}회 | {e.get('side')} · {e.get('region')} · {e.get('language')} · {e.get('form')} | {e.get('work')} — {e.get('author')} | {e.get('title')}")
+ORDER = ['중국어권', '중남미', '일본', '유럽', '중동·아프리카', '동남아', '영미']
+side = '해외' if E and E[0].get('side') == '국내' else ('국내' if E else '국내')
+if side == '국내':
+    print('>>> 이번 차례: 한국 작품')
+else:
+    last = next((e.get('region') for e in E if e.get('side') == '해외' and e.get('region') in ORDER), None)
+    nxt = ORDER[(ORDER.index(last) + 1) % len(ORDER)] if last else ORDER[0]
+    print('>>> 이번 차례: 해외 ·', nxt, '(원문을 확인할 작품이 없으면 그다음 권역:', ' → '.join(ORDER[(ORDER.index(nxt) + 1) % len(ORDER):] + ORDER[:(ORDER.index(nxt) + 1) % len(ORDER)][:-1]) + ')')
 print('== 최근 10회 작가(다시 고르지 않음):', ', '.join(sorted({str(e.get('author')) for e in E[:10]})) or '없음')
 print('== 지금까지 다룬 작품', len(E), '편:', ' / '.join(f"{e.get('work')}({e.get('author')})" for e in E) or '없음')
 rq = [r for r in ess.get('requests', []) if r.get('status') == 'pending' and r.get('notBefore', '') <= today]

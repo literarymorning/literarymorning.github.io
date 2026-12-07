@@ -16,6 +16,9 @@ w = meta.get('work') or {}
 for k in ('title', 'author', 'side', 'language', 'form'):
     need(w.get(k), f'work.{k}가 없음')
 need(w.get('side') in ('국내', '해외'), 'work.side는 "국내" 또는 "해외"')
+REGIONS = ['한국', '중국어권', '중남미', '일본', '유럽', '중동·아프리카', '동남아', '영미']
+need(w.get('region') in REGIONS, 'work.region은 ' + ', '.join(REGIONS) + ' 가운데 하나')
+need((w.get('region') == '한국') == (w.get('side') == '국내'), 'work.region이 한국이면 side는 국내, 아니면 해외')
 ed = meta.get('edition') or {}
 need(ed.get('name') and https(ed.get('url')), 'edition에 name과 https 주소(url)가 있어야 함')
 pts = meta.get('points') or []
@@ -118,7 +121,7 @@ if len(raw.encode()) > 400_000: print('글 파일이 400KB를 넘음'); sys.exit
 os.makedirs(f'{R}/essays', exist_ok=True)
 open(f'{R}/essays/{d}.json', 'w', encoding='utf-8').write(raw)
 ent = {'date': d, 'no': no, 'title': meta['title'], 'dek': meta['dek'], 'work': w['title'], 'author': w['author'],
-       'side': w['side'], 'language': w['language'], 'form': w['form'], 'tags': doc['tags']}
+       'side': w['side'], 'region': w['region'], 'language': w['language'], 'form': w['form'], 'tags': doc['tags']}
 idx['essays'] = sorted([ent] + E, key=lambda e: e.get('date', ''), reverse=True)
 idx['updatedAt'] = meta['generatedAt']
 rq = meta.get('request')
