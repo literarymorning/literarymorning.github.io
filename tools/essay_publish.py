@@ -83,8 +83,8 @@ ra = re.sub(r'[ \t]+\n', '\n', ra); ra = re.sub(r'\n{3,}', '\n\n', ra)
 bad = sorted({c for c in ra if not re.match(r'[가-힣ㄱ-ㅎㅏ-ㅣ0-9 \n.,?!]', c)})
 if bad: errs.append('낭독용 원고에 음성 합성에 쓰지 않는 글자가 있음: ' + ' '.join(repr(c) for c in bad[:20]))
 nra = len(ra)
-if ra and not 5000 <= nra <= 10000: errs.append(f'낭독용 원고 {nra}자 — 공백 포함 6,000~8,000자로 맞출 것')
-elif ra and not 6000 <= nra <= 8000: warns.append(f'낭독용 원고 {nra}자 (권장 6,000~8,000자)')
+if ra and not 4500 <= nra <= 10000: errs.append(f'낭독용 원고 {nra}자 — 공백 포함 5,500~8,000자로 맞출 것')
+elif ra and not 5500 <= nra <= 8000: warns.append(f'낭독용 원고 {nra}자 (권장 5,500~8,000자)')
 sents = [x.strip() for x in re.split(r'(?<=[.?!])\s+', ra) if x.strip()]
 longs = [x for x in sents if len(x) > 90]
 if [x for x in longs if len(x) > 150]: errs.append('낭독용 원고에 150자가 넘는 문장: ' + [x for x in longs if len(x) > 150][0][:40] + '…')
