@@ -98,6 +98,8 @@ longs = [x for x in sents if len(x) > 90]
 if [x for x in longs if len(x) > 150]: errs.append('낭독용 원고에 150자가 넘는 문장: ' + [x for x in longs if len(x) > 150][0][:40] + '…')
 elif longs: warns.append(f'낭독용 원고에 90자가 넘는 문장 {len(longs)}개: ' + longs[0][:30] + '…')
 need(ra.startswith('공간으로 읽는 소설.'), '낭독용 원고 첫 문장은 "공간으로 읽는 소설."로 시작')
+haeyo = re.findall(r'[가-힣]*(?:해요|에요|예요|어요|아요|여요|워요|져요|죠|거든요|잖아요|네요|군요|래요|대요|게요|걸요|세요)(?=[.!?])', ra)
+if haeyo: warns.append(f'낭독용 원고에 해요체 어미 {len(haeyo)}곳 — \'~습니다\'체로 맞출 것(작품 속 말 인용은 예외): ' + ' / '.join(haeyo[:5]))
 minutes = max(1, round(len(re.findall(r'[가-힣0-9]', ra)) / 280))
 
 if errs:
