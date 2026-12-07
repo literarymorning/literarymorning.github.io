@@ -106,6 +106,13 @@ doc = {'date': d, 'no': no, 'generatedAt': meta['generatedAt'], 'title': meta['t
 if q: doc['quote'] = q
 doc.update({'body': body, 'points': pts, 'readAloud': ra, 'references': refs, 'tags': (meta.get('tags') or [])[:5],
             'stats': {'bodyChars': nbody, 'readChars': nra, 'readMinutes': minutes}})
+# 낭독용 원고가 그대로면 이미 만든 음성(mp3) 정보를 이어받는다. 바뀌었으면 비워 두어 GitHub Actions가 다시 만들게 한다
+op = f'{R}/essays/{d}.json'
+if os.path.exists(op):
+    try:
+        prev = json.load(open(op, encoding='utf-8'))
+        if prev.get('audio') and prev.get('readAloud') == ra: doc['audio'] = prev['audio']
+    except Exception: pass
 raw = json.dumps(doc, ensure_ascii=False)
 if len(raw.encode()) > 400_000: print('글 파일이 400KB를 넘음'); sys.exit(1)
 os.makedirs(f'{R}/essays', exist_ok=True)

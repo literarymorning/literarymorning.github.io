@@ -8,11 +8,11 @@
 - `issues/YYYY-MM.json` 한 달치 호를 날짜별로 묶은 파일
 - `requests.json` 비정기 스페셜 ‘이 작가가 궁금하다’ 요청 대기열
 - `craft-log.json` 월·수·금 ‘쓰는 사람’ 꼭지(창작 에세이·인터뷰)의 출처 목록과 소개한 글 기록
-- `essays.json` ‘공간으로 읽는 소설’ 목록과 독자 요청, `essays/YYYY-MM-DD.json` 글 전문(본문·핵심 논점·낭독용 원고·참고문헌)
+- `essays.json` ‘공간으로 읽는 소설’ 목록과 독자 요청, `essays/YYYY-MM-DD.json` 글 전문(본문·핵심 논점·낭독용 원고·참고문헌), `audio/` 낭독 mp3
 
 ## 공간으로 읽는 소설
 
-브리핑이 쉬는 홀수 날 아침에 소설 한 편의 공간 구조를 분석하는 비평을 싣는다. 집필 지침은 `tools/essay-guide.md`, 발행 도구는 `tools/essay_brief.py`와 `tools/essay_publish.py`. 분석 대상 작품의 원문이나 신뢰할 수 있는 판본을 직접 열어 확인한 뒤에만 쓴다. 페이지의 ‘듣기’ 버튼은 낭독용 원고를 읽는 기기의 한국어 음성으로 읽어 준다(음성 파일은 만들지 않는다).
+브리핑이 쉬는 홀수 날 아침에 소설 한 편의 공간 구조를 분석하는 비평을 싣는다. 집필 지침은 `tools/essay-guide.md`, 발행 도구는 `tools/essay_brief.py`와 `tools/essay_publish.py`. 분석 대상 작품의 원문이나 신뢰할 수 있는 판본을 직접 열어 확인한 뒤에만 쓴다. 글이 올라오면 GitHub Actions(`.github/workflows/essay-audio.yml`, `tools/essay_audio.py`)가 낭독용 원고로 mp3를 만들어 `audio/YYYY-MM-DD.mp3`에 올리고, 페이지에 재생기가 실린다. 사이트 용량을 아끼려고 최근 45편만 `audio/`에 두고 그보다 오래된 파일은 저장소 릴리스 `audio-archive`로 옮긴다. 음성 파일이 없거나 재생되지 않으면 읽는 기기의 한국어 음성으로 대신 읽어 준다.
 
 `essays.json`의 `requests`에 다음을 더하면 다음 회에 그 작품을 먼저 다룬다.
 

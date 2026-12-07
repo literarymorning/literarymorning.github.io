@@ -586,6 +586,9 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
 }
 .listen-info { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
 .listen-note { flex-basis: 100%; margin: 0; font-size: 0.75rem; color: var(--muted); }
+.listen-audio { flex-basis: 100%; width: 100%; height: 40px; }
+.listen-head { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
+.listen-head b { font-size: 0.875rem; font-weight: 600; }
 .essay-body h3 {
   margin: 30px 0 12px;
   font-family: var(--font-display); font-weight: 700;
@@ -1643,7 +1646,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       }, 10000);
     }
   }
-  function renderListen(e) {
+  function renderListen(e, noteText) {
     stopSpeech(true);
     var sc = speechChunks(e.readAloud);
     speech.chunks = sc.chunks; speech.paras = sc.paras;
@@ -1660,7 +1663,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       var op = el("option", null, o[1]); op.value = o[0]; if (o[0] === String(speech.rate)) op.selected = true; rate.appendChild(op);
     });
     var info = el("span", "listen-info");
-    var note = el("p", "listen-note", "이 기기에 깔린 한국어 음성으로 이 글의 낭독용 원고를 읽어 줍니다. 화면이 꺼지거나 다른 앱으로 넘어가면 멈출 수 있습니다.");
+    var note = el("p", "listen-note", noteText || "이 기기에 깔린 한국어 음성으로 이 글의 낭독용 원고를 읽어 줍니다. 화면이 꺼지거나 다른 앱으로 넘어가면 멈출 수 있습니다.");
     box.appendChild(btn); box.appendChild(restart); box.appendChild(rate); box.appendChild(info); box.appendChild(note);
     var minutes = e.stats && e.stats.readMinutes;
     speech.ui = { btn: btn, restart: restart, info: info, minutes: minutes };
@@ -1698,6 +1701,52 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     return n;
   }
 
+  // 음성 파일: GitHub Actions가 낭독용 원고로 만든 mp3(audio/날짜.mp3, 오래된 것은 저장소 릴리스). 재생이 안 되면 기기 음성으로 대신한다
+  function audioUrl(u) {
+    if (typeof u !== "string") return null;
+    if (/^audio\/[\w.-]+\.mp3$/.test(u)) return u;
+    return safeUrl(u);
+  }
+  function renderAudio(e) {
+    var url = audioUrl(e.audio && e.audio.url);
+    var box = el("div", "listen");
+    box.setAttribute("role", "group");
+    box.setAttribute("aria-label", "이 글 듣기");
+    var head = el("div", "listen-head");
+    head.appendChild(el("b", null, "이 글 듣기"));
+    var sec = Number(e.audio.seconds) || 0;
+    var info = el("span", "listen-info", sec ? "약 " + Math.max(1, Math.round(sec / 60)) + "분 · mp3" : "mp3");
+    head.appendChild(info);
+    box.appendChild(head);
+    var a = document.createElement("audio");
+    a.className = "listen-audio";
+    a.controls = true;
+    a.preload = "metadata";
+    a.src = url;
+    box.appendChild(a);
+    var dl = el("a", "more-btn", "mp3 내려받기");
+    dl.href = url;
+    dl.setAttribute("download", "공간으로 읽는 소설 제" + (e.no || "") + "회.mp3");
+    box.appendChild(dl);
+    box.appendChild(el("p", "listen-note", "낭독용 원고를 자동 음성 합성(목소리 선희)으로 읽은 파일입니다. 화면을 끄거나 다른 앱으로 넘어가도 계속 들을 수 있습니다."));
+    a.addEventListener("play", function () {
+      stopSpeech(false);
+      try {
+        if ("mediaSession" in navigator && window.MediaMetadata) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: e.title || ESSAY_LABEL, artist: "The Literary Morning", album: ESSAY_LABEL + (e.no ? " 제" + e.no + "회" : "") });
+        }
+      } catch (er) {}
+    });
+    a.addEventListener("error", function () {
+      if (!box.parentNode || !e.readAloud) return;
+      box.parentNode.replaceChild(renderListen(e, "음성 파일을 불러오지 못해 이 기기의 한국어 음성으로 대신 읽어 줍니다. 화면이 꺼지면 멈출 수 있습니다."), box);
+    });
+    return box;
+  }
+  function stopAudio() {
+    try { Array.prototype.forEach.call(document.querySelectorAll("audio.listen-audio"), function (x) { x.pause(); }); } catch (e) {}
+  }
+
   function renderEssay(e) {
     var main = $("sections");
     main.replaceChildren();
@@ -1727,7 +1776,11 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     }
     if (ed.note) card.appendChild(el("p", "essay-edition", ed.note));
     sec.appendChild(card);
-    if (e.readAloud) sec.appendChild(renderListen(e));
+    if (e.audio && audioUrl(e.audio.url)) sec.appendChild(renderAudio(e));
+    else if (e.readAloud) {
+      var fresh = e.generatedAt && (Date.now() - Date.parse(e.generatedAt)) < 3 * 3600 * 1000;
+      sec.appendChild(renderListen(e, fresh ? "음성 파일(mp3)을 만드는 중입니다. 몇 분 뒤 새로 고치면 파일로 들을 수 있고, 그동안은 이 기기의 한국어 음성으로 읽어 줍니다." : null));
+    }
     var art = el("article", "essay-body");
     asArray(e.body).forEach(function (s) {
       if (!s) return;
@@ -1849,6 +1902,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     if (!entry) entry = timeline[0];
     if (!entry) return;
     stopSpeech(true);
+    stopAudio();
     speech.ui = null;
     if (entry.kind === "essay") { await showEssay(entry, fromClick); return; }
     var token = ++showToken;
