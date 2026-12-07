@@ -1,5 +1,6 @@
 # 공간으로 읽는 소설: essays/*.json 의 낭독용 원고(readAloud)로 mp3를 만든다. GitHub Actions(.github/workflows/essay-audio.yml)에서 실행한다.
-# - 목소리: Microsoft Edge 온라인 음성 합성(edge-tts)의 한국어 음성.
+# - 목소리: Microsoft Edge 온라인 음성 합성(edge-tts)의 한국어 음성. 글의 narrator(소설 화자의 성별)에 따라 VOICES에서 고른다
+#   (남성: 현수, 여성: 선희. 2026-12-07 운영자가 참고 녹음과 견본을 듣고 정함).
 # - 쉼(PACING): 'v1'은 문단마다 합성하고 문단 사이에 PAUSE초를 넣는다. 'v2'는 문장마다 따로 합성해 앞뒤 무음을 걷어 내고,
 #   문장 길이와 문장부호에 따라 달라지는 쉼(문장 사이 0.7~2.8초, 문단 사이 2.6~3.8초)을 직접 넣는다. 사람이 읽듯 쉼이 고르지 않게 하려는 것.
 # - 만든 파일은 audio/YYYY-MM-DD.mp3 에 두고(사이트가 audio/mpeg로 내보내 휴대폰에서 바로 재생됨), 글 파일에 audio 정보를 적는다.
@@ -9,10 +10,15 @@
 import asyncio, glob, hashlib, json, os, random, re, shutil, subprocess, sys, tempfile
 import edge_tts
 
-VOICE = 'ko-KR-SunHiNeural'
+VOICES = {
+    '남성': {'voice': 'ko-KR-HyunsuMultilingualNeural', 'rate': '+15%', 'pitch': '-20Hz'},
+    '여성': {'voice': 'ko-KR-SunHiNeural', 'rate': '+5%', 'pitch': '-10Hz'},
+}
+DEFAULT_NARRATOR = '여성'
+VOICE = 'ko-KR-SunHiNeural'   # build()에 목소리를 넘기지 않을 때의 기본값
 RATE = '+0%'
 PITCH = '+0Hz'
-PACING = 'v1'
+PACING = 'v2'
 PAUSE = 0.7          # v1: 문단 사이 쉼(초)
 BITRATE = '32k'      # 말소리용 단일 채널. 15분에 약 3.6MB
 KEEP = 45            # audio/에 남겨 둘 최근 편수(약 석 달)
@@ -21,11 +27,14 @@ REPO = os.environ.get('GITHUB_REPOSITORY', 'literarymorning/literarymorning.gith
 failed = []
 
 
-def text_hash(t):
-    key = f'{VOICE}|{RATE}|{PAUSE}|{BITRATE}'
-    if (PITCH, PACING) != ('+0Hz', 'v1'):
-        key += f'|{PITCH}|{PACING}'
-    return hashlib.sha1(f'{key}\n{t}'.encode()).hexdigest()[:16]
+def voice_of(e):
+    return VOICES.get(e.get('narrator')) or VOICES[DEFAULT_NARRATOR]
+
+
+def text_hash(e):
+    v = voice_of(e)
+    key = f"{v['voice']}|{v['rate']}|{v['pitch']}|{PACING}|{BITRATE}"
+    return hashlib.sha1(f"{key}\n{e['readAloud']}".encode()).hexdigest()[:16]
 
 
 def run(*a):
@@ -138,14 +147,15 @@ def main():
         ra = e.get('readAloud')
         if not ra:
             continue
-        h = text_hash(ra)
+        h = text_hash(e)
+        v = voice_of(e)
         a = e.get('audio') or {}
         local = f"audio/{e['date']}.mp3"
         if a.get('hash') == h and (str(a.get('url', '')).startswith('https://') or os.path.exists(local)):
             continue
         print('음성 만들기', e['date'], flush=True)
         try:
-            asyncio.run(build(e, local + '.part.mp3'))
+            asyncio.run(build(e, local + '.part.mp3', v['voice'], v['rate'], v['pitch']))
             os.replace(local + '.part.mp3', local)
         except Exception as err:
             print('실패', e['date'], err, file=sys.stderr)
@@ -153,7 +163,7 @@ def main():
             if os.path.exists(local + '.part.mp3'):
                 os.remove(local + '.part.mp3')
             continue
-        e['audio'] = {'url': local, 'seconds': seconds(local), 'bytes': os.path.getsize(local), 'voice': VOICE, 'hash': h}
+        e['audio'] = {'url': local, 'seconds': seconds(local), 'bytes': os.path.getsize(local), 'voice': v['voice'], 'hash': h}
         save(p, e)
         print('완료', local, e['audio']['seconds'], '초', e['audio']['bytes'], 'B', flush=True)
 

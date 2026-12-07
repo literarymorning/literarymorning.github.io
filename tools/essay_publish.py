@@ -20,6 +20,8 @@ REGIONS = ['한국', '중국어권', '중남미', '일본', '유럽', '중동·�
 need(w.get('region') in REGIONS, 'work.region은 ' + ', '.join(REGIONS) + ' 가운데 하나')
 need((w.get('region') == '한국') == (w.get('side') == '국내'), 'work.region이 한국이면 side는 국내, 아니면 해외')
 ed = meta.get('edition') or {}
+nar = meta.get('narrator')
+need(nar in ('남성', '여성'), "meta.json에 narrator('남성' 또는 '여성')가 있어야 함 — 소설 화자의 성별로 낭독 목소리를 고른다(지침 9장)")
 need(ed.get('name') and https(ed.get('url')), 'edition에 name과 https 주소(url)가 있어야 함')
 pts = meta.get('points') or []
 need(isinstance(pts, list) and 3 <= len(pts) <= 7 and all(isinstance(x, str) and x.strip() for x in pts), 'points는 문장 3~7개 목록')
@@ -98,9 +100,12 @@ longs = [x for x in sents if len(x) > 90]
 if [x for x in longs if len(x) > 150]: errs.append('낭독용 원고에 150자가 넘는 문장: ' + [x for x in longs if len(x) > 150][0][:40] + '…')
 elif longs: warns.append(f'낭독용 원고에 90자가 넘는 문장 {len(longs)}개: ' + longs[0][:30] + '…')
 need(ra.startswith('공간으로 읽는 소설.'), '낭독용 원고 첫 문장은 "공간으로 읽는 소설."로 시작')
+chunks = [len(re.findall(r'[가-힣0-9]', c)) for c in re.split(r'[,.?!\n]', ra) if c.strip()]
+if chunks and sum(1 for c in chunks if c > 22) > len(chunks) * 0.2:
+    warns.append(f'낭독용 원고의 호흡이 김 — 쉼표와 쉼표 사이가 22음절을 넘는 곳이 {sum(1 for c in chunks if c > 22)}곳. 쉼표로 10~15음절씩 호흡을 나눌 것(지침 9장)')
 haeyo = re.findall(r'[가-힣]*(?:해요|에요|예요|어요|아요|여요|워요|져요|죠|거든요|잖아요|네요|군요|래요|대요|게요|걸요|세요)(?=[.!?])', ra)
 if haeyo: warns.append(f'낭독용 원고에 해요체 어미 {len(haeyo)}곳 — \'~습니다\'체로 맞출 것(작품 속 말 인용은 예외): ' + ' / '.join(haeyo[:5]))
-minutes = max(1, round(len(re.findall(r'[가-힣0-9]', ra)) / 280))
+minutes = max(1, round(len(re.findall(r'[가-힣0-9]', ra)) / 235))
 
 if errs:
     print('고칠 것:'); [print(' -', e) for e in errs]
@@ -119,7 +124,7 @@ if sr and sr.get('part', 1) > 1:
     if miss: print('고칠 것:\n - 연재', sr['id'], '의 앞선 부', miss, '가 essays.json에 없음'); sys.exit(1)
 refs = sorted(refs, key=lambda r: 0 if r.get('kind') == '판본' else 1)
 doc = {'date': d, 'no': no, 'generatedAt': meta['generatedAt'], 'title': meta['title'], 'dek': meta['dek'],
-       'work': w, 'edition': ed}
+       'work': w, 'edition': ed, 'narrator': nar}
 if sr: doc['series'] = {k: sr[k] for k in ('id', 'title', 'part', 'of', 'range')}
 if q: doc['quote'] = q
 doc.update({'body': body, 'points': pts, 'readAloud': ra, 'references': refs, 'tags': (meta.get('tags') or [])[:5],
@@ -129,7 +134,7 @@ op = f'{R}/essays/{d}.json'
 if os.path.exists(op):
     try:
         prev = json.load(open(op, encoding='utf-8'))
-        if prev.get('audio') and prev.get('readAloud') == ra: doc['audio'] = prev['audio']
+        if prev.get('audio') and prev.get('readAloud') == ra and prev.get('narrator') == nar: doc['audio'] = prev['audio']
     except Exception: pass
 raw = json.dumps(doc, ensure_ascii=False)
 if len(raw.encode()) > 400_000: print('글 파일이 400KB를 넘음'); sys.exit(1)

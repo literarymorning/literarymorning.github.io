@@ -1731,7 +1731,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     a.preload = "metadata";
     a.src = url;
     box.appendChild(a);
-    box.appendChild(el("p", "listen-note", "낭독용 원고를 자동 음성 합성(목소리 선희)으로 읽은 파일입니다. 화면을 끄거나 다른 앱으로 넘어가도 계속 들을 수 있고, 재생기의 메뉴(⋮)에서 내려받을 수 있습니다."));
+    box.appendChild(el("p", "listen-note", "낭독용 원고를 자동 음성 합성(목소리 " + (e.narrator === "남성" ? "현수" : "선희") + ")으로 읽은 파일입니다. 소설 화자의 성별에 따라 목소리를 고릅니다. 화면을 끄거나 다른 앱으로 넘어가도 계속 들을 수 있고, 재생기의 메뉴(⋮)에서 내려받을 수 있습니다."));
     a.addEventListener("play", function () {
       stopSpeech(false);
       try {
