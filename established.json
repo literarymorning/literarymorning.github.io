@@ -782,8 +782,12 @@
    "side": "해외",
    "source": "Electric Literature",
    "title": "Sundays",
-   "author": "Emma Eisenberg",
-   "url": "https://electricliterature.com/sex-six-days-a-week/"
+   "author": "Emma Copley Eisenberg",
+   "url": "https://electricliterature.com/sundays-emma-copley-eisenberg/",
+   "year": 2017,
+   "originalLanguage": "영어",
+   "checked": "2026-12-09",
+   "featured": "2026-12-09"
   },
   {
    "id": "el-how-many-emails-does-it-take-to-not-apologize",
@@ -1064,7 +1068,11 @@
    "side": "국내",
    "source": "문장웹진",
    "title": "빅 웨이브",
-   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=104813&mid=a21300000000"
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=104813&mid=a21300000000",
+   "author": "정용준",
+   "year": 2025,
+   "checked": "2026-12-09",
+   "featured": "2026-12-09"
   },
   {
    "id": "munjang-105253",
@@ -1072,6 +1080,33 @@
    "source": "문장웹진",
    "title": "알고 싶습니다",
    "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=105253&mid=a21300000000"
+  },
+  {
+   "id": "wwb-the-last-angel-in-heaven",
+   "side": "해외",
+   "source": "Words Without Borders",
+   "title": "The Last Angel in Heaven",
+   "author": "Arnejo Carreon",
+   "url": "https://wordswithoutborders.org/read/article/2026-11/the-last-angel-in-heaven-arnejo-carreon/",
+   "year": 2026
+  },
+  {
+   "id": "wwb-aachchi-who-never-aged",
+   "side": "해외",
+   "source": "Words Without Borders",
+   "title": "Aachchi, Who Never Aged",
+   "author": "Kumarasinghe Mendis",
+   "url": "https://wordswithoutborders.org/read/article/2026-06/aachchi-who-never-aged-kumarasinghe-mendis/",
+   "year": 2026
+  },
+  {
+   "id": "asymptote-the-snow-over-madrid",
+   "side": "해외",
+   "source": "Asymptote",
+   "title": "The Snow over Madrid",
+   "author": "Juan Carlos Méndez Guédez",
+   "url": "https://www.asymptotejournal.com/blog/2026/06/30/translation-tuesday-the-snow-over-madrid-by-juan-carlos-mendez-guedez/",
+   "year": 2026
   }
  ]
 }

@@ -1204,7 +1204,9 @@
      "label": "심사평",
      "url": "http://www.gwangnam.co.kr/read.php3?aid=1704099625466605025&search=%BD%C5%C3%E1%B9%AE%BF%B9"
     }
-   ]
+   ],
+   "status": "dead",
+   "checked": "2026-12-09"
   },
   {
    "id": "2024-광주일보-단편소설",
@@ -1285,7 +1287,9 @@
      "label": "심사평",
      "url": "https://www.donga.com/news/article/all/20240101/122846952/1"
     }
-   ]
+   ],
+   "status": "dead",
+   "checked": "2026-12-09"
   },
   {
    "id": "2024-동아일보-중편소설",
@@ -1427,17 +1431,15 @@
    "links": [
     {
      "label": "당선작 읽기",
-     "url": "https://www.seoul.co.kr/news/newsView.php?id=20240102500019"
-    },
-    {
-     "label": "당선 소감",
-     "url": "https://www.seoul.co.kr/news/newsView.php?id=20240102031001"
+     "url": "https://www.seoul.co.kr/news/life/annual-spring-literary-contest2024/2024/01/02/20240102500019"
     },
     {
      "label": "심사평",
-     "url": "https://www.seoul.co.kr/news/newsView.php?id=20240102031002"
+     "url": "https://www.seoul.co.kr/news/life/annual-spring-literary-contest2024/2024/01/02/20240102031002"
     }
-   ]
+   ],
+   "checked": "2026-12-09",
+   "featured": "2026-12-09"
   },
   {
    "id": "2024-세계일보-단편소설",
@@ -1780,7 +1782,9 @@
      "url": "https://www.donga.com/news/article/all/20230102/117247549/1"
     }
    ],
-   "linkNote": "당선작·당선 소감·심사평이 한 기사에 함께 실림"
+   "linkNote": "당선작·당선 소감·심사평이 한 기사에 함께 실림",
+   "status": "dead",
+   "checked": "2026-12-09"
   },
   {
    "id": "2023-동아일보-중편소설",
@@ -2272,7 +2276,9 @@
      "label": "당선작 읽기",
      "url": "http://news.donga.com/3/all/20180101/87973038/1"
     }
-   ]
+   ],
+   "status": "dead",
+   "checked": "2026-12-09"
   },
   {
    "id": "2018-매일신문-단편소설",

@@ -1682,7 +1682,8 @@
    },
    "requestedAt": "2026-11-24",
    "notBefore": "2026-12-08",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2026-12-09"
   },
   {
    "topic": "금서 열전 ⑧ 루이페르디낭 셀린",
