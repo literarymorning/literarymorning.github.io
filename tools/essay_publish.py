@@ -103,8 +103,23 @@ need(ra.startswith('공간으로 읽는 소설.'), '낭독용 원고 첫 문장�
 chunks = [len(re.findall(r'[가-힣0-9]', c)) for c in re.split(r'[,.?!\n]', ra) if c.strip()]
 if chunks and sum(1 for c in chunks if c > 22) > len(chunks) * 0.2:
     warns.append(f'낭독용 원고의 호흡이 김 — 쉼표와 쉼표 사이가 22음절을 넘는 곳이 {sum(1 for c in chunks if c > 22)}곳. 쉼표로 10~15음절씩 호흡을 나눌 것(지침 9장)')
-haeyo = re.findall(r'[가-힣]*(?:해요|에요|예요|어요|아요|여요|워요|져요|죠|거든요|잖아요|네요|군요|래요|대요|게요|걸요|세요)(?=[.!?])', ra)
-if haeyo: warns.append(f'낭독용 원고에 해요체 어미 {len(haeyo)}곳 — \'~습니다\'체로 맞출 것(작품 속 말 인용은 예외): ' + ' / '.join(haeyo[:5]))
+# 낭독 어체(지침 9장, 2026-12-08 개정): '~습니다'를 뼈대로 '~죠'·'~요'를 조금 섞는다
+HY = re.compile(r'(?:해요|에요|예요|어요|아요|여요|워요|져요|죠|거든요|잖아요|네요|군요|래요|대요|게요|걸요|세요)[.!?]*$')
+def _sents(t): return [x.strip() for x in re.split(r'(?<=[.?!])\s+', t) if x.strip()]
+paras = [_sents(p) for p in ra.split('\n\n') if p.strip()]
+allS = [x for p in paras for x in p]
+isHY = [bool(HY.search(x)) for x in allS]
+nHY = sum(isHY)
+if allS and nHY > len(allS) * 0.2:
+    warns.append(f'낭독 어체: 해요체 문장 {nHY}/{len(allS)} — 다섯에 하나 이하로, 나머지는 \'~습니다\'로(지침 9장)')
+runs = [allS[i] for i in range(len(allS) - 1) if isHY[i] and isHY[i + 1]]
+if runs: warns.append(f'낭독 어체: 해요체 문장이 연달아 나오는 곳 {len(runs)}곳 — 사이에 \'~습니다\' 문장을 둘 것: ' + runs[0][:30] + '…')
+edge = [p[0] for p in paras if p and HY.search(p[0])] + [p[-1] for p in paras if len(p) > 1 and HY.search(p[-1])]
+if edge: warns.append(f'낭독 어체: 단락의 첫 문장이나 끝 문장이 해요체인 곳 {len(edge)}곳 — \'~습니다\'로 맺을 것: ' + edge[0][:30] + '…')
+heavy = [p for p in paras if sum(1 for x in p if HY.search(x)) > 2 or sum(1 for x in p if re.search(r'죠[.!?]*$', x)) > 1]
+if heavy: warns.append(f'낭독 어체: 해요체가 세 번 넘거나 \'~죠\'가 두 번 넘게 나온 단락 {len(heavy)}곳 — 한 단락에 해요체 두 번, \'~죠\' 한 번까지: ' + heavy[0][0][:30] + '…')
+gj = re.findall(r'[가-힣]*(?:거든요|잖아요)(?=[.!?])', ra)
+if len(gj) > 1: warns.append(f'낭독 어체: \'~거든요\'·\'~잖아요\' {len(gj)}곳 — 원고 전체에서 한 번까지: ' + ' / '.join(gj[:3]))
 minutes = max(1, round(len(re.findall(r'[가-힣0-9]', ra)) / 235))
 
 if errs:
