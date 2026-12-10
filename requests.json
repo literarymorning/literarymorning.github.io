@@ -1884,7 +1884,8 @@
    },
    "requestedAt": "2026-11-24",
    "notBefore": "2026-12-10",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2026-12-11"
   },
   {
    "topic": "금서 열전 ⑨ 「분지」와 『태백산맥』",

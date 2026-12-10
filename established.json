@@ -219,9 +219,11 @@
    "side": "국내",
    "source": "문장웹진",
    "title": "당신이 있던 풍경의 신과 잠들지 않는 거인",
-   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&act=view&list_no=2179",
+   "url": "https://munjang.or.kr/archives/144032",
    "author": "우다영",
-   "year": 2019
+   "year": 2019,
+   "checked": "2026-12-11",
+   "featured": "2026-12-11"
   },
   {
    "id": "munjang-2232",
@@ -852,8 +854,11 @@
    "side": "해외",
    "source": "Electric Literature",
    "title": "The Daddy Thing",
-   "author": "KC Mead-Brewer",
-   "url": "https://electricliterature.com/the-girl-is-always-eaten-at-the-end/"
+   "author": "K. C. Mead-Brewer",
+   "url": "https://electricliterature.com/the-girl-is-always-eaten-at-the-end-k-c-mead-brewer/",
+   "year": 2019,
+   "checked": "2026-12-11",
+   "featured": "2026-12-11"
   },
   {
    "id": "el-rick-moody-recommends-a-full-service-shelter-by-amy-hempel",
@@ -1097,7 +1102,9 @@
    "title": "Aachchi, Who Never Aged",
    "author": "Kumarasinghe Mendis",
    "url": "https://wordswithoutborders.org/read/article/2026-06/aachchi-who-never-aged-kumarasinghe-mendis/",
-   "year": 2026
+   "year": 2026,
+   "status": "dead",
+   "checked": "2026-12-11"
   },
   {
    "id": "asymptote-the-snow-over-madrid",
@@ -1107,6 +1114,26 @@
    "author": "Juan Carlos Méndez Guédez",
    "url": "https://www.asymptotejournal.com/blog/2026/06/30/translation-tuesday-the-snow-over-madrid-by-juan-carlos-mendez-guedez/",
    "year": 2026
+  },
+  {
+   "id": "munjang-2213",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "옥상 토끼",
+   "author": "김멜라",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=2213&mid=a20101000000",
+   "year": 2019,
+   "checked": "2026-12-11"
+  },
+  {
+   "id": "munjang-2163",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "물질계",
+   "author": "김멜라",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&c_page=&c_type=A&list_no=2163&mid=a21300000000&nPage=1&ord=B",
+   "year": 2018,
+   "checked": "2026-12-11"
   }
  ]
 }

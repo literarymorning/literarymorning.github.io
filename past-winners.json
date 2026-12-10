@@ -1066,18 +1066,20 @@
    "author": "김영진",
    "links": [
     {
-     "label": "당선작 읽기",
+     "label": "당선작",
      "url": "https://www.ihalla.com/read.php3?aid=1735743600766719036"
     },
     {
-     "label": "당선 소감",
-     "url": "https://www.ihalla.com/read.php3?aid=1735743600766734036"
+     "label": "심사평",
+     "url": "https://www.ihalla.com/article.php?aid=1735743600766731036"
     },
     {
-     "label": "심사평",
-     "url": "https://www.ihalla.com/read.php3?aid=1735743600766731036"
+     "label": "당선 소감",
+     "url": "http://m.ihalla.com/article.php?aid=1735743600766734036"
     }
-   ]
+   ],
+   "checked": "2026-12-11",
+   "featured": "2026-12-11"
   },
   {
    "id": "2024-강원일보-단편소설",
