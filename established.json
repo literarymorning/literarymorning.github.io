@@ -1059,14 +1059,20 @@
    "title": "Non-Fiction",
    "author": "Nara Vidal",
    "url": "https://www.asymptotejournal.com/fiction/nara-vidal-non-fiction/",
-   "checked": "2026-12-04"
+   "checked": "2026-12-14",
+   "originalLanguage": "포르투갈어",
+   "featured": "2026-12-14"
   },
   {
    "id": "munjang-106044",
    "side": "국내",
    "source": "문장웹진",
    "title": "모든 공원에는 이름이 있다",
-   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=106044&mid=a21300000000"
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=106044&mid=a21300000000",
+   "author": "조재윤",
+   "year": 2025,
+   "checked": "2026-12-14",
+   "featured": "2026-12-14"
   },
   {
    "id": "munjang-104813",
@@ -1134,6 +1140,28 @@
    "url": "https://munjang.or.kr/board.es?act=view&bid=0003&c_page=&c_type=A&list_no=2163&mid=a21300000000&nPage=1&ord=B",
    "year": 2018,
    "checked": "2026-12-11"
+  },
+  {
+   "id": "guernica-go-for-it",
+   "side": "해외",
+   "source": "Guernica",
+   "title": "Go for it",
+   "author": "Masami Kakinuma",
+   "url": "https://www.guernicamag.com/go-for-it/",
+   "year": 2026,
+   "originalLanguage": "일본어",
+   "checked": "2026-12-14"
+  },
+  {
+   "id": "guernica-running",
+   "side": "해외",
+   "source": "Guernica",
+   "title": "Running",
+   "author": "Zhu Yue",
+   "url": "https://www.guernicamag.com/running/",
+   "year": 2025,
+   "originalLanguage": "중국어",
+   "checked": "2026-12-14"
   }
  ]
 }

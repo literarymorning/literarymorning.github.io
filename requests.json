@@ -2119,7 +2119,8 @@
    },
    "requestedAt": "2026-11-24",
    "notBefore": "2026-12-12",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2026-12-14"
   },
   {
    "topic": "금서 열전 ⑩ 『즐거운 사라』와 『내게 거짓말을 해봐』",
