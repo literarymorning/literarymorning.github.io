@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Literary Morning</title>
-<meta name="description" content="월·수·금 아침에는 공모·당선·지원금·신간·칼럼·이슈·해외 문학 소식을, 화·목·토 아침에는 소설 한 편의 공간을 읽는 비평을 싣는 문학 조간.">
+<meta name="description" content="월·수·금 아침에는 공모·당선·지원금·신간·칼럼·이슈·해외 문학 소식을, 화·목·토 아침에는 소설 한 편의 공간을 읽는 비평을, 일요일 아침에는 작가 한 사람을 읽는 작가론을 싣는 문학 조간.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Literary Morning">
-<meta property="og:description" content="월·수·금 아침 문학 소식(소설 공모와 당선 결과, 지원금·레지던시, 신간, 칼럼, 문단 이슈, 해외 문학)과 화·목·토 아침 '공간으로 읽는 소설'.">
+<meta property="og:description" content="월·수·금 아침 문학 소식(소설 공모와 당선 결과, 지원금·레지던시, 신간, 칼럼, 문단 이슈, 해외 문학)과 화·목·토 아침 '공간으로 읽는 소설', 일요일 아침 작가론 '이 작가가 궁금하다'.">
 <meta name="theme-color" content="#2f4a3a">
 <link rel="icon" type="image/png" href="icons/favicon-64.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -1363,12 +1363,13 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       var b = el("button");
       b.type = "button";
       b.setAttribute("aria-current", iss.id === currentId ? "true" : "false");
-      var dspan = el("span", "d", shortDate(iss.date) + (iss.kind === "essay" ? " · " + ESSAY_LABEL + (iss.series ? " · 연재 " + iss.part + "/" + (iss.of || 3) : "") : (iss.issue ? " · 제" + iss.issue + "호" : "")));
+      var dspan = el("span", "d", shortDate(iss.date) + (iss.kind === "essay" ? " · " + cornerOf(iss).label + (iss.series ? " · 연재 " + iss.part + "/" + (iss.of || 3) : "") : (iss.issue ? " · 제" + iss.issue + "호" : "")));
       if (seenBefore && iss.date > seenBefore) dspan.appendChild(el("span", "new-dot", "새"));
       b.appendChild(dspan);
       b.appendChild(el("span", "h", iss.headline || "제목 없음"));
       if (iss.special) b.appendChild(el("span", "sp", iss.special));
-      if (iss.kind === "essay" && iss.work) b.appendChild(el("span", "sp", workTitle({ title: iss.work, form: iss.form }) + " " + (iss.author || "")));
+      if (iss.kind === "essay" && iss.corner === "author" && iss.author) b.appendChild(el("span", "sp", iss.author));
+      else if (iss.kind === "essay" && iss.work) b.appendChild(el("span", "sp", workTitle({ title: iss.work, form: iss.form }) + " " + (iss.author || "")));
       b.addEventListener("click", function () { show(iss.id, true); });
       li.appendChild(b);
       ul.appendChild(li);
@@ -1420,7 +1421,11 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     });
     essays.forEach(function (x) {
       var hay = [x.title, x.work, x.author, x.dek, x.language, x.form].concat(asArray(x.tags)).map(textOf).join(" ");
-      docs.push({ id: "essay-" + x.date, date: x.date, issue: null, label: ESSAY_LABEL + (x.no ? " 제" + x.no + "회" : "") + (x.series ? " · 연재 " + x.part + "/" + (x.of || 3) : ""), title: textOf(x.title), snip: textOf(x.work) ? workTitle({ title: x.work, form: x.form }) + " " + textOf(x.author) + " — " + textOf(x.dek) : textOf(x.dek), hay: hay.toLowerCase(), essay: true });
+      docs.push({ id: CORNERS.space.prefix + x.date, date: x.date, issue: null, label: ESSAY_LABEL + (x.no ? " 제" + x.no + "회" : "") + (x.series ? " · 연재 " + x.part + "/" + (x.of || 3) : ""), title: textOf(x.title), snip: textOf(x.work) ? workTitle({ title: x.work, form: x.form }) + " " + textOf(x.author) + " — " + textOf(x.dek) : textOf(x.dek), hay: hay.toLowerCase(), essay: true });
+    });
+    authors.forEach(function (x) {
+      var hay = [x.title, x.author, x.authorOriginal, x.dek, x.origin].concat(asArray(x.tags)).map(textOf).join(" ");
+      docs.push({ id: CORNERS.author.prefix + x.date, date: x.date, issue: null, label: AUTHOR_LABEL + (x.no ? " 제" + x.no + "회" : ""), title: textOf(x.title), snip: textOf(x.author) + " — " + textOf(x.dek), hay: hay.toLowerCase(), essay: true });
     });
     docs.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     searchDocs = docs;
@@ -1548,23 +1553,32 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
 
   var index = [];      // 브리핑 호(index.json)
   var essays = [];     // 공간으로 읽는 소설(essays.json)
+  var authors = [];    // 이 작가가 궁금하다(authors.json)
   var timeline = [];   // 둘을 날짜순으로 합친 지난 호 목록
   var months = {};
   var latestFull = null;
 
   /* 공간으로 읽는 소설: 화·목·토 아침의 비평(장편은 3부 연재). 글은 essays/YYYY-MM-DD.json, 주소는 #essay-YYYY-MM-DD */
   var ESSAY_LABEL = "공간으로 읽는 소설";
+  /* 이 작가가 궁금하다: 일요일 아침의 작가론. 글은 authors/YYYY-MM-DD.json, 주소는 #author-YYYY-MM-DD */
+  var AUTHOR_LABEL = "이 작가가 궁금하다";
+  var CORNERS = {
+    space: { label: ESSAY_LABEL, dir: "essays/", prefix: "essay-", note: "화·목·토 아침, 소설 한 편을 골라 공간의 배치와 쓰임과 변화가 인물의 욕망과 관계를 어떻게 움직이는지 읽습니다. 장편은 세 부로 나누어 화·목·토에 잇달아 싣습니다. 장면과 인용은 모두 아래에 밝힌 판본에서 확인했습니다." },
+    author: { label: AUTHOR_LABEL, dir: "authors/", prefix: "author-", note: "일요일 아침, 작가 한 사람을 골라 대표작을 함께 읽으며 그 작품 세계를 작가론으로 짚습니다. 장면과 인용은 아래에 밝힌 판본에서 확인했고, 판본을 읽지 못한 작품은 평론과 자료로만 다룹니다." }
+  };
+  function cornerOf(x) { return CORNERS[(x && x.corner) || "space"] || CORNERS.space; }
   var essayCache = {};
   function workTitle(w) {
     var t = String((w && w.title) || "").replace(/^[「『]|[」』]$/g, "");
     if (!t) return "";
     return /장편/.test(String((w && w.form) || "")) ? "『" + t + "』" : "「" + t + "」";
   }
-  function loadEssay(date) {
-    if (!essayCache[date]) {
-      essayCache[date] = fetchJson("essays/" + date + ".json").catch(function (e) { delete essayCache[date]; throw e; });
+  function loadEssay(date, corner) {
+    var c = CORNERS[corner || "space"] || CORNERS.space, key = c.prefix + date;
+    if (!essayCache[key]) {
+      essayCache[key] = fetchJson(c.dir + date + ".json").catch(function (e) { delete essayCache[key]; throw e; });
     }
-    return essayCache[date];
+    return essayCache[key];
   }
 
   /* 듣기: 낭독용 원고를 이 기기의 한국어 음성 합성으로 읽는다(파일을 만들지 않는다). 여성 목소리를 먼저 고른다. */
@@ -1750,16 +1764,57 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     try { Array.prototype.forEach.call(document.querySelectorAll("audio.listen-audio"), function (x) { x.pause(); }); } catch (e) {}
   }
 
-  function renderEssay(e) {
+  function linkLine(cls, label, name, url) {
+    var p = el("p", cls);
+    if (label) p.appendChild(document.createTextNode(label));
+    var u = safeUrl(url);
+    if (u) { var a = el("a", null, name + " ↗"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; p.appendChild(a); }
+    else p.appendChild(document.createTextNode(name));
+    return p;
+  }
+  function renderAuthorCard(e) {
+    var w = e.writer || {};
+    var card = el("div", "essay-work");
+    var wt = el("p", "essay-work-title", w.name || "");
+    if (w.nameOriginal) wt.appendChild(el("span", "essay-work-orig", w.nameOriginal));
+    card.appendChild(wt);
+    var meta = [w.origin, w.years, w.language].filter(Boolean).join(" · ");
+    if (meta) card.appendChild(el("p", "essay-work-meta", meta));
+    asArray(e.editions).forEach(function (ed, i) {
+      if (ed && ed.name) card.appendChild(linkLine("essay-edition", i === 0 ? "읽은 판본: " : "", ed.name, ed.url));
+    });
+    if (e.editionNote) card.appendChild(el("p", "essay-edition", e.editionNote));
+    return card;
+  }
+  function renderReadingList(e) {
+    var rl = asArray(e.readingList).filter(function (r) { return r && r.title; });
+    if (!rl.length) return null;
+    var ol = el("ol", "essay-points");
+    rl.forEach(function (r) {
+      var li = el("li");
+      var head = el("b", null, (r.step ? r.step + " · " : "") + r.title);
+      li.appendChild(head);
+      if (r.original) li.appendChild(document.createTextNode(" (" + r.original + ")"));
+      if (r.ko) li.appendChild(el("span", "essay-edition", " — " + r.ko));
+      if (r.why) { li.appendChild(el("br")); li.appendChild(document.createTextNode(r.why)); }
+      var u = safeUrl(r.url);
+      if (u) { li.appendChild(document.createTextNode(" ")); var a = el("a", null, "책 정보 ↗"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; li.appendChild(a); }
+      ol.appendChild(li);
+    });
+    return boxed("꼭 읽어 볼 소설", ol);
+  }
+  function renderEssay(e, corner) {
+    var C = CORNERS[corner || "space"] || CORNERS.space;
     var main = $("sections");
     main.replaceChildren();
     var sec = el("section", "essay");
-    sec.setAttribute("aria-label", ESSAY_LABEL);
+    sec.setAttribute("aria-label", C.label);
     var h = el("h2", "section-label");
-    h.appendChild(document.createTextNode(ESSAY_LABEL));
+    h.appendChild(document.createTextNode(C.label));
     if (e.no) h.appendChild(el("span", "special-tag", e.series ? "연재 " + e.series.part + "/" + (e.series.of || 3) : "제" + e.no + "회"));
     sec.appendChild(h);
-    sec.appendChild(el("p", "section-note", "화·목·토 아침, 소설 한 편을 골라 공간의 배치와 쓰임과 변화가 인물의 욕망과 관계를 어떻게 움직이는지 읽습니다. 장편은 세 부로 나누어 화·목·토에 잇달아 싣습니다. 장면과 인용은 모두 아래에 밝힌 판본에서 확인했습니다."));
+    sec.appendChild(el("p", "section-note", C.note));
+    if (corner === "author") { sec.appendChild(renderAuthorCard(e)); return renderEssayRest(e, sec, corner); }
     var w = e.work || {};
     var card = el("div", "essay-work");
     var wt = el("p", "essay-work-title", (workTitle(w) + " " + (w.author || "")).trim());
@@ -1799,6 +1854,10 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       }
     }
     sec.appendChild(card);
+    return renderEssayRest(e, sec, corner);
+  }
+  function renderEssayRest(e, sec, corner) {
+    var main = $("sections");
     if (e.audio && audioUrl(e.audio.url)) sec.appendChild(renderAudio(e));
     else if (e.readAloud) {
       var fresh = e.generatedAt && (Date.now() - Date.parse(e.generatedAt)) < 3 * 3600 * 1000;
@@ -1820,6 +1879,8 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       });
     });
     sec.appendChild(art);
+    var rlb = corner === "author" ? renderReadingList(e) : null;
+    if (rlb) sec.appendChild(rlb);
     var pts = asArray(e.points).filter(Boolean);
     if (pts.length) {
       var ol = el("ol", "essay-points");
@@ -1855,14 +1916,14 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   async function showEssay(entry, fromClick) {
     var token = ++showToken;
     var e = null;
-    try { e = await loadEssay(entry.date); } catch (err) { e = null; }
+    try { e = await loadEssay(entry.date, entry.corner); } catch (err) { e = null; }
     if (token !== showToken) return;
     currentId = entry.id;
     setDay(entry.date);
     var today = kstToday();
     var dl = $("dateline");
     dl.replaceChildren();
-    dl.appendChild(el("span", null, ESSAY_LABEL + (entry.no ? " 제" + entry.no + "회" : "")));
+    dl.appendChild(el("span", null, cornerOf(entry).label + (entry.no ? " 제" + entry.no + "회" : "")));
     dl.appendChild(el("strong", null, longDate(entry.date)));
     var t = e && e.generatedAt ? kstTime(e.generatedAt) : null;
     dl.appendChild(el("span", null, t ? t + " 발행" : ""));
@@ -1871,7 +1932,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       renderQuote(e);
       h.textContent = e.title || entry.headline || "";
       l.textContent = e.dek || "";
-      renderEssay(e);
+      renderEssay(e, entry.corner);
     } else {
       $("quote").hidden = true;
       h.textContent = entry.headline || "";
@@ -1981,6 +2042,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
 
   async function boot() {
     var essaysReq = fetchJson("essays.json").catch(function () { return null; });
+    var authorsReq = fetchJson("authors.json").catch(function () { return null; });
     try {
       var j = await fetchJson("index.json");
       index = asArray(j && j.issues).filter(function (x) { return x && isDate(x.date); }).map(function (x) {
@@ -1992,14 +2054,18 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     }
     var ej = await essaysReq;
     essays = asArray(ej && ej.essays).filter(function (x) { return x && isDate(x.date) && x.title; });
+    var aj = await authorsReq;
+    authors = asArray(aj && aj.essays).filter(function (x) { return x && isDate(x.date) && x.title; });
     timeline = index.concat(essays.map(function (x) {
-      return { id: "essay-" + x.date, date: x.date, kind: "essay", no: x.no, headline: x.title, special: null, work: x.work, author: x.author, form: x.form, series: x.series || null, part: x.part, of: x.of };
+      return { id: "essay-" + x.date, date: x.date, kind: "essay", corner: "space", no: x.no, headline: x.title, special: null, work: x.work, author: x.author, form: x.form, series: x.series || null, part: x.part, of: x.of };
+    })).concat(authors.map(function (x) {
+      return { id: "author-" + x.date, date: x.date, kind: "essay", corner: "author", no: x.no, headline: x.title, special: null, author: x.author };
     })).sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return a.kind === b.kind ? 0 : (a.kind === "issue" ? -1 : 1);
     });
     if (!timeline.length) {
-      renderNoData("첫 호를 기다리고 있습니다", "월·수·금 아침에는 문학 소식이, 화·목·토 아침에는 공간으로 읽는 소설이 이 자리에 올라옵니다.");
+      renderNoData("첫 호를 기다리고 있습니다", "월·수·금 아침에는 문학 소식이, 화·목·토 아침에는 공간으로 읽는 소설이, 일요일 아침에는 이 작가가 궁금하다가 이 자리에 올라옵니다.");
       return;
     }
     var fresh = seenBefore ? timeline.filter(function (i) { return i.date > seenBefore; }).length : 0;
