@@ -2348,7 +2348,8 @@
    },
    "requestedAt": "2026-11-24",
    "notBefore": "2026-12-14",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2026-12-16"
   },
   {
    "topic": "추리소설가 열전 ① 에드거 앨런 포",

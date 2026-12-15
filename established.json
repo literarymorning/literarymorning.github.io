@@ -49,9 +49,11 @@
    "side": "국내",
    "source": "문장웹진",
    "title": "베일",
-   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&act=view&list_no=113083",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&c_page=&list_no=113083&mid=a21300000000&nPage=1&ord=B",
    "author": "윤해서",
-   "year": 2026
+   "year": 2026,
+   "checked": "2026-12-16",
+   "featured": "2026-12-16"
   },
   {
    "id": "munjang-113082",
@@ -1161,7 +1163,29 @@
    "url": "https://www.guernicamag.com/running/",
    "year": 2025,
    "originalLanguage": "중국어",
-   "checked": "2026-12-14"
+   "checked": "2026-12-16",
+   "featured": "2026-12-16"
+  },
+  {
+   "id": "munjang-2290",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "가장 오래된 포털",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&c_page=1&c_type=&list_no=2290&mid=a21300000000&nPage=1&ord="
+  },
+  {
+   "id": "munjang-98808",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "피서",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&c_page=&list_no=98808&mid=a21300000000&nPage=1&ord=B"
+  },
+  {
+   "id": "munjang-2377",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "독립",
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=2377&mid=a21300000000"
   }
  ]
 }
