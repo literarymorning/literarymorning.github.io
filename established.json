@@ -468,7 +468,11 @@
    "side": "국내",
    "source": "문장웹진",
    "title": "Little Boy",
-   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&act=view&list_no=2329"
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&c_page=&c_type=A&list_no=2329&mid=a21300000000&nPage=1&ord=B",
+   "author": "김솔",
+   "year": 2022,
+   "checked": "2026-12-18",
+   "featured": "2026-12-18"
   },
   {
    "id": "munjang-2358",
@@ -818,7 +822,10 @@
    "source": "Electric Literature",
    "title": "A Strange Tale from Down by the River",
    "author": "Banana Yoshimoto",
-   "url": "https://electricliterature.com/love-after-the-sex-party-circuit/"
+   "url": "https://electricliterature.com/love-after-the-sex-party-circuit-banana-yoshimoto/",
+   "year": 2018,
+   "checked": "2026-12-18",
+   "featured": "2026-12-18"
   },
   {
    "id": "el-a-new-short-story-by-helen-dewitt-recommended-by-sheila-heti",
@@ -1186,6 +1193,26 @@
    "source": "문장웹진",
    "title": "독립",
    "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=2377&mid=a21300000000"
+  },
+  {
+   "id": "wwb-on-the-way-coming-back",
+   "side": "해외",
+   "source": "Words Without Borders",
+   "title": "On the Way, Coming Back",
+   "author": "Reil Benedict Obinque",
+   "url": "https://wordswithoutborders.org/read/article/2026-11/on-the-way-coming-back-obinque-bengan/",
+   "year": 2026,
+   "checked": "2026-12-18"
+  },
+  {
+   "id": "guernica-nairs-nightmares",
+   "side": "해외",
+   "source": "Guernica",
+   "title": "Nair's Nightmares",
+   "author": "Pravasan Pillay",
+   "url": "https://www.guernicamag.com/nairs-nightmares/",
+   "year": 2026,
+   "checked": "2026-12-18"
   }
  ]
 }

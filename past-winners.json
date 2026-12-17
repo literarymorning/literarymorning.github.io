@@ -935,8 +935,12 @@
    "author": "전혜린",
    "links": [
     {
-     "label": "당선작 읽기",
+     "label": "당선작 읽기 (상)",
      "url": "https://www.yeongnam.com/web/view.php?key=20241229010004765"
+    },
+    {
+     "label": "당선작 읽기 (하)",
+     "url": "https://www.yeongnam.com/web/view.php?key=20250101010000027"
     },
     {
      "label": "당선 소감",
@@ -946,7 +950,9 @@
      "label": "심사평",
      "url": "https://www.yeongnam.com/web/view.php?key=20241230010004879"
     }
-   ]
+   ],
+   "checked": "2026-12-18",
+   "featured": "2026-12-18"
   },
   {
    "id": "2025-전북도민일보-단편소설",
