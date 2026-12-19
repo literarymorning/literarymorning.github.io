@@ -8,6 +8,20 @@ secs = [s for s in secs if s.get('items')]
 bad = [s['id'] for s in secs if s['id'] not in order]
 assert not bad, f'모르는 꼭지 id: {bad}'
 secs.sort(key=lambda s: order.index(s['id']))
+# books 형식 검사: 사이트는 synopsis와 reviews[].source·gist만 표시한다.
+errs, warns = [], []
+for s in secs:
+    for n, it in enumerate(s['items'], 1):
+        for b in (it.get('books') or []):
+            w = f"{s['id']} {n}번째 기사 books 「{b.get('title', '?')}」"
+            if not b.get('title'): errs.append(f'{w}: title 없음')
+            if 'summary' in b and 'synopsis' not in b: errs.append(f'{w}: summary가 아니라 synopsis로 쓴다')
+            for r in (b.get('reviews') or []):
+                if not r.get('gist'): errs.append(f'{w}: reviews 항목에 gist(평 요지 1~2문장) 없음')
+                if not r.get('source'): errs.append(f'{w}: reviews 항목에 source("매체 · 평자") 없음' + (' — name이 아니라 source' if 'name' in r else ''))
+            if not b.get('synopsis') and not b.get('reviews'): warns.append(f'{w}: synopsis와 reviews가 모두 비어 있음')
+for x in warns: print('경고:', x)
+assert not errs, 'books 형식 오류:\n' + '\n'.join(errs)
 ids = [s['id'] for s in secs]
 assert len(ids) == len(set(ids)), f'꼭지 id 중복: {ids}'
 iss = {k: meta[k] for k in ('date', 'issue', 'generatedAt', 'quote', 'headline', 'lede') if k in meta}
