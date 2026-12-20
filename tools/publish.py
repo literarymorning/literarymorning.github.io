@@ -37,7 +37,7 @@ ip = f'{R}/index.json'; idx = json.load(open(ip))
 ent = {'date': d, 'issue': iss['issue'], 'headline': iss['headline']}
 sp = []
 if 'writer' in ids:
-    sp.append('특집 · 이 작가가 궁금하다 · ' + secs[0]['items'][0]['name'])
+    sp.append(secs[0].get('label') or '특집 · 이 작가가 궁금하다 ' + secs[0]['items'][0]['name'])
 if 'feature' in ids:
     sp.append([s for s in secs if s['id'] == 'feature'][0].get('label', '특집'))
 if sp:
