@@ -1428,7 +1428,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     });
     authors.forEach(function (x) {
       var hay = [x.title, x.author, x.authorOriginal, x.dek, x.origin].concat(asArray(x.tags)).map(textOf).join(" ");
-      docs.push({ id: CORNERS.author.prefix + x.date, date: x.date, issue: null, label: "특집 · " + AUTHOR_LABEL + (x.no ? " " + circled(x.no) : ""), title: textOf(x.title), snip: textOf(x.author) + " — " + textOf(x.dek), hay: hay.toLowerCase(), essay: true });
+      docs.push({ id: CORNERS.author.prefix + x.date, date: x.date, issue: null, label: AUTHOR_LABEL + (x.no ? " 제" + x.no + "회" : ""), title: textOf(x.title), snip: textOf(x.author) + " — " + textOf(x.dek), hay: hay.toLowerCase(), essay: true });
     });
     docs.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     searchDocs = docs;
@@ -1563,7 +1563,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       });
     });
     authors.forEach(function (x) {
-      list.push({ id: CORNERS.author.prefix + x.date, date: x.date, issue: null, key: AUTHOR_LABEL, title: AUTHOR_LABEL + (x.no ? " " + circled(x.no) : "") + " " + textOf(x.author), sub: textOf(x.title), corner: "author" });
+      list.push({ id: CORNERS.author.prefix + x.date, date: x.date, issue: null, key: AUTHOR_LABEL, title: AUTHOR_LABEL + (x.no ? " 제" + x.no + "회" : "") + " " + textOf(x.author), sub: textOf(x.title), corner: "author" });
     });
     list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     return list;
@@ -1900,7 +1900,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     sec.setAttribute("aria-label", C.label);
     var h = el("h2", "section-label");
     h.appendChild(document.createTextNode(C.label));
-    if (e.no) h.appendChild(el("span", "special-tag", e.series ? "연재 " + e.series.part + "/" + (e.series.of || 3) : C === CORNERS.author ? "특집 · " + AUTHOR_LABEL + " " + circled(e.no) : "제" + e.no + "회"));
+    if (e.no) h.appendChild(el("span", "special-tag", e.series ? "연재 " + e.series.part + "/" + (e.series.of || 3) : "제" + e.no + "회"));
     sec.appendChild(h);
     sec.appendChild(el("p", "section-note", C.note));
     if (corner === "author") { sec.appendChild(renderAuthorCard(e)); return renderEssayRest(e, sec, corner); }
