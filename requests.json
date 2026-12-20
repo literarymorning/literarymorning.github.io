@@ -2377,7 +2377,8 @@
    },
    "requestedAt": "2026-12-07",
    "notBefore": "2026-12-21",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2026-12-21"
   },
   {
    "topic": "추리소설가 열전 ③ 애거사 크리스티",

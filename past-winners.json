@@ -2302,9 +2302,15 @@
    "links": [
     {
      "label": "당선작 읽기",
-     "url": "http://www.imaeil.com/sub_news/sub_news_view.php?news_id=9&yy=2018"
+     "url": "https://www.imaeil.com/page/view/2018010200581314959"
+    },
+    {
+     "label": "심사평",
+     "url": "https://www.imaeil.com/page/view/2018010200581314959"
     }
-   ]
+   ],
+   "checked": "2026-12-21",
+   "featured": "2026-12-21"
   },
   {
    "id": "2018-무등일보-단편소설",
