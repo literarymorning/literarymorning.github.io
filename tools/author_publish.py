@@ -79,7 +79,10 @@ if body and nq > nbody * 0.08: warns.append(f'인용 {nq}자가 본문의 {round
 ap = f'{R}/authors.json'
 lst = json.load(open(ap, encoding='utf-8')) if os.path.exists(ap) else {'about': '이 작가가 궁금하다 — 일요일 아침의 작가론 목록. 글 전체는 authors/YYYY-MM-DD.json.', 'essays': []}
 items = [x for x in lst.get('essays', []) if x.get('date') != meta.get('date')]
-no = max([x.get('no', 0) for x in items] + [0]) + 1
+# 회차는 호 안의 특집으로 실린 초기 '이 작가가 궁금하다'(index.json special)부터 이어서 센다
+try: prior = sum(1 for x in json.load(open(f'{R}/index.json', encoding='utf-8')).get('issues', []) if '이 작가가 궁금하다' in str(x.get('special', '')))
+except Exception: prior = 0
+no = max([x.get('no', 0) for x in items] + [prior]) + 1
 if errs:
     print('고칠 곳:'); [print(' -', e) for e in errs]; sys.exit(1)
 out = {'date': meta['date'], 'no': no, 'generatedAt': meta['generatedAt'], 'title': meta['title'], 'dek': meta['dek'],

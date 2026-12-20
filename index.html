@@ -357,7 +357,7 @@ main { grid-area: main; min-width: 0; display: flex; flex-direction: column; gap
 .sources a { color: var(--muted); }
 .sources a:hover { color: var(--accent); }
 
-/* 이 작가가 궁금하다: 요청이 있을 때만 싣는 비정기 스페셜. 맨 앞에, 지면 속 별지처럼 한 장으로. */
+/* 특집 표시(이 작가가 궁금하다 초기 회차 등): 맨 앞에, 지면 속 별지처럼 한 장으로. */
 .section-label .special-tag {
   margin-left: auto;
   font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em;
@@ -480,6 +480,8 @@ main { grid-area: main; min-width: 0; display: flex; flex-direction: column; gap
 .shorts-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .shorts-bar .more-btn { margin-top: 0; min-height: 30px; padding: 0 10px; font-size: 0.75rem; }
 .shorts-bar .more-btn[aria-pressed="true"] { background: var(--accent); color: var(--sheet); border-color: var(--accent); }
+#feat-filters { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+#feat-filters[hidden] { display: none; }
 
 .ar-search { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; }
 .ar-search input {
@@ -674,6 +676,8 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
             <button type="button" class="more-btn" data-k="dom" aria-pressed="false">국내</button>
             <button type="button" class="more-btn" data-k="for" aria-pressed="false">해외</button>
           </span>
+          <button type="button" class="more-btn" id="feat-btn" aria-pressed="false">특집 모아 보기</button>
+          <span id="feat-filters" hidden></span>
         </div>
       </div>
       <ul class="results" id="results" hidden></ul>
@@ -1270,12 +1274,12 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       sec.setAttribute("aria-label", s.label || "");
       var h = el("h2", "section-label");
       h.appendChild(document.createTextNode(s.label || ""));
-      if (s.id === "writer") h.appendChild(el("span", "special-tag", "비정기 스페셜"));
+      if (s.id === "writer") h.appendChild(el("span", "special-tag", "특집"));
       else h.appendChild(el("span", "count", asArray(s.items).length));
       sec.appendChild(h);
       var NOTES = {
         craft: "월·수·금에 국내외 작가들의 창작 에세이와 인터뷰를 골라, 요지와 바로 써먹을 기술을 함께 싣습니다. 해외 글은 원문을 연 뒤 브라우저 번역으로 읽으세요.",
-        writer: "독자가 궁금해한 작가 한 사람을 골라 등단부터 대표작, 문체, 평단의 시선, 처음 읽을 책까지 한자리에 모았습니다. 요청이 있을 때만 싣습니다.",
+        writer: "독자가 궁금해한 작가 한 사람을 골라 등단부터 대표작, 문체, 평단의 시선, 처음 읽을 책까지 한자리에 모은 특집입니다. 지금은 일요일 아침의 작가론 '이 작가가 궁금하다'로 회차를 이어 갑니다.",
         calls: "소설 부문 상금이 300만 원 이상인 공모만 싣습니다. 500만 원 이상은 진하게 표시하고, 기성·신인 응모 여부와 원고 매수, 도착분·소인 기준을 함께 적습니다.",
         results: "공모와 같은 기준으로 소설 부문 결과만 싣습니다. 심사평과 당선작이 온라인에 올라오면 바로가기와 심사 경향 분석을 붙입니다.",
         today: "매호(월·수·금) 2016년 이후 신춘문예 소설 당선작 한 편과, 전문이 무료로 공개된 기성 작가 단편을 국내·해외 한 편씩 무작위로 골라 소개합니다. 한 번 소개한 작품은 다시 고르지 않습니다. 광고가 많은 페이지는 브라우저의 읽기 모드로, 해외 작품은 브라우저 번역으로 읽으세요.",
@@ -1529,6 +1533,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     $("archive").hidden = true; $("pager").hidden = true;
   }
   function setShorts(kind) {
+    if (kind && featKind) { featKind = null; $("feat-btn").setAttribute("aria-pressed", "false"); $("feat-btn").textContent = "특집 모아 보기"; $("feat-filters").hidden = true; }
     shortsKind = kind;
     $("shorts-btn").setAttribute("aria-pressed", kind ? "true" : "false");
     $("shorts-btn").textContent = kind ? "모아 보기 닫기" : "오늘의 단편 모아 보기";
@@ -1541,9 +1546,86 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   Array.prototype.forEach.call($("shorts-filters").querySelectorAll("button"), function (b) {
     b.addEventListener("click", function () { setShorts(b.getAttribute("data-k")); });
   });
+  /* 특집 모아 보기: 호에 실린 특집(index.json special)과 일요일 작가론을 갈래별로 모은다 */
+  var featKind = null;
+  function featureKey(label) {
+    var t = label.replace(/^특집\s*·\s*/, "");
+    return t.split(/\s*[\u2460-\u2473]|\s+제\d+회|\s+·\s+/)[0].trim() || t;
+  }
+  function featureDocs() {
+    var list = [];
+    index.forEach(function (i) {
+      if (!i.special) return;
+      i.special.split(" / ").forEach(function (part) {
+        part = part.trim();
+        if (!/^특집|^이 작가가 궁금하다/.test(part)) return;
+        var rest = part.replace(/^특집\s*·\s*/, "");
+        list.push({ id: i.id, date: i.date, issue: i.issue, key: featureKey(part), title: rest, sub: i.headline || "", corner: null });
+      });
+    });
+    authors.forEach(function (x) {
+      list.push({ id: CORNERS.author.prefix + x.date, date: x.date, issue: null, key: AUTHOR_LABEL, title: AUTHOR_LABEL + (x.no ? " 제" + x.no + "회" : "") + " · " + textOf(x.author), sub: textOf(x.title), corner: "author" });
+    });
+    list.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    return list;
+  }
+  function renderFeatures() {
+    var res = $("results"), hint = $("q-hint"), box = $("feat-filters");
+    var all = featureDocs();
+    var keys = [];
+    all.forEach(function (d) { if (keys.indexOf(d.key) < 0) keys.push(d.key); });
+    box.replaceChildren();
+    ["all"].concat(keys).forEach(function (k) {
+      var b = el("button", "more-btn", k === "all" ? "전체" : k);
+      b.type = "button";
+      b.setAttribute("aria-pressed", k === featKind ? "true" : "false");
+      b.addEventListener("click", function () { setFeatures(k); });
+      box.appendChild(b);
+    });
+    var list = all.filter(function (d) { return featKind === "all" || d.key === featKind; });
+    res.replaceChildren();
+    list.forEach(function (d) {
+      var li = el("li"), b = el("button");
+      b.type = "button";
+      b.appendChild(el("span", "d", shortDate(d.date) + (d.issue ? " · 제" + d.issue + "호" : "") + " · " + (d.corner ? "일요일 작가론" : "특집")));
+      b.appendChild(el("span", "h", d.title));
+      if (d.sub) b.appendChild(el("span", "s", d.sub));
+      b.addEventListener("click", function () { openFeature(d); });
+      li.appendChild(b); res.appendChild(li);
+    });
+    hint.hidden = false;
+    hint.textContent = "지금까지 실은 특집 " + all.length + "건" + (featKind !== "all" ? " · " + featKind + " " + list.length + "건" : "");
+    res.hidden = !list.length;
+    $("archive").hidden = true; $("pager").hidden = true;
+  }
+  async function openFeature(d) {
+    await show(d.id, false);
+    try { if (location.hash.slice(1) !== d.id) history.replaceState(null, "", "#" + d.id); } catch (e) {}
+    var target = null;
+    if (!d.corner) {
+      var secs = document.querySelectorAll("#sections section");
+      for (var i = 0; i < secs.length; i++) {
+        var lab = secs[i].getAttribute("aria-label") || "";
+        if (/^특집|^이 작가가 궁금하다/.test(lab)) { target = secs[i]; break; }
+      }
+    }
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function setFeatures(kind) {
+    if (kind && shortsKind) setShorts(null);
+    featKind = kind;
+    $("feat-btn").setAttribute("aria-pressed", kind ? "true" : "false");
+    $("feat-btn").textContent = kind ? "특집 닫기" : "특집 모아 보기";
+    $("feat-filters").hidden = !kind;
+    if (kind) { $("q").value = ""; renderFeatures(); }
+    else { $("results").hidden = true; $("results").replaceChildren(); $("q-hint").hidden = true; $("archive").hidden = false; renderArchive(); }
+  }
+  $("feat-btn").addEventListener("click", function () { setFeatures(featKind ? null : "all"); });
   var searchTimer = null;
   $("q").addEventListener("input", function () {
     if (shortsKind) { shortsKind = null; $("shorts-btn").setAttribute("aria-pressed", "false"); $("shorts-btn").textContent = "오늘의 단편 모아 보기"; $("shorts-filters").hidden = true; }
+    if (featKind) { featKind = null; $("feat-btn").setAttribute("aria-pressed", "false"); $("feat-btn").textContent = "특집 모아 보기"; $("feat-filters").hidden = true; }
     clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 180);
   });
   $("q").addEventListener("keydown", function (e) { if (e.key === "Escape") { $("q").value = ""; runSearch(); } });

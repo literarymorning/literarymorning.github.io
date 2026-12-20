@@ -1,4 +1,4 @@
-# 오늘 호 판단에 필요한 것만 요약해 보여 준다: 오늘 호 유무, 다음 호 번호, 최근 세 호 기사·링크, 최근 7호 해외 문학, 직전 호 달력, 오늘 실을 스페셜·특집 요청, 쓰는 사람 최근 출처.
+# 오늘 호 판단에 필요한 것만 요약해 보여 준다: 오늘 호 유무, 다음 호 번호, 최근 세 호 기사·링크, 최근 7호 해외 문학, 직전 호 달력, 작가론 대기·특집 요청, 쓰는 사람 최근 출처.
 import json, os, subprocess
 R = os.environ.get('R', '/home/claude/site')
 today = subprocess.run(['date', '+%F'], env={**os.environ, 'TZ': 'Asia/Seoul'}, capture_output=True, text=True).stdout.strip()
@@ -38,7 +38,7 @@ rq = f'{R}/requests.json'
 if os.path.exists(rq):
     w = json.load(open(rq)).get('writers', [])
     ok = [x for x in w if x.get('status') == 'pending' and x.get('notBefore', '') <= today]
-    print('== 오늘 실을 수 있는 스페셜 요청', len(ok), '건')
+    print('== 이 작가가 궁금하다 대기 요청(일요일 작가론에서 처리, 호에는 싣지 않음)', len(ok), '건')
     for x in sorted(ok, key=lambda x: x.get('requestedAt', ''))[:1]:
         print(' ', json.dumps(x, ensure_ascii=False))
     fz = json.load(open(rq)).get('features', [])

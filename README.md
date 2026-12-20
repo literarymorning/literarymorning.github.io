@@ -6,7 +6,7 @@
 - `index.html` 페이지
 - `index.json` 모든 호의 목록(최신 호가 맨 앞)
 - `issues/YYYY-MM.json` 한 달치 호를 날짜별로 묶은 파일
-- `requests.json` 비정기 스페셜 ‘이 작가가 궁금하다’ 요청 대기열
+- `requests.json` ‘이 작가가 궁금하다’(일요일 작가론, 초기 1~5회는 호 안의 특집) 요청 대기열과 특집 요청 대기열
 - `craft-log.json` 월·수·금 ‘쓰는 사람’ 꼭지(창작 에세이·인터뷰)의 출처 목록과 소개한 글 기록
 - `essays.json` ‘공간으로 읽는 소설’ 목록과 독자 요청, `essays/YYYY-MM-DD.json` 글 전문(본문·핵심 논점·낭독용 원고·참고문헌), `audio/` 낭독 mp3
 
@@ -22,7 +22,7 @@
 
 ## 이 작가가 궁금하다
 
-`requests.json`의 `writers`에 요청을 하나 더하면 다음 날 아침 호 맨 앞에 그 작가 소개가 실린다. 하루에 한 사람씩, 먼저 들어온 요청부터 싣는다. ‘쓰는 사람’ 꼭지가 실리는 월·수·금에는 싣지 않고 화·목·토·일에만 싣는다.
+`requests.json`의 `writers`에 요청을 하나 더하면 일요일 아침 작가론(`authors/YYYY-MM-DD.json`)으로 실린다. 한 주에 한 사람씩, 먼저 들어온 요청부터 싣는다. 제1~5회(2026년 10~11월)는 그날 호 맨 앞의 특집으로 실렸고, 회차는 그 뒤로 이어서 센다(`tools/author_publish.py`).
 
 ```json
 {"name": "작가 이름", "hint": "동명이인을 가를 단서(대표작, 국적 등, 없으면 생략)", "focus": "특히 궁금한 점(없으면 생략)", "requestedAt": "YYYY-MM-DD", "notBefore": "이 날짜 전에는 싣지 않음(YYYY-MM-DD, 없으면 생략)", "status": "pending"}
