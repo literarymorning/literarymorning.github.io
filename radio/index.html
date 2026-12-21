@@ -89,8 +89,8 @@ button{cursor:pointer}
   <div class="grille" aria-hidden="true"></div>
   <div class="dialwin"><div class="dial" id="dial"><div class="scale"></div><div id="needle"></div></div></div>
   <div id="now" aria-live="polite">
-    <div id="sub">Mon, Dec 21 · Netflix Rom-com</div>
-    <div id="nowLabel">재생을 누르면 오프닝부터 시작해요</div>
+    <div id="sub">RADIODIO</div>
+    <div id="nowLabel">오늘 방송을 불러오는 중…</div>
     <div id="nowText"></div>
     <div id="song" hidden>
       <h3 id="sTitle"></h3>
@@ -144,6 +144,9 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .list li{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
 .list li b{font-family:var(--font-body);font-weight:700;color:var(--moon)}
 .list li span{color:var(--mute);font-size:14px}
+.ep{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:12px;width:100%;cursor:pointer;min-height:44px;align-items:center}
+.ep.on b{color:var(--rose)}
+#past li{padding:4px 2px}
 .tracks{counter-reset:t}
 .tracks li{counter-increment:t}
 .tracks li span{color:var(--ink);font-size:15px}
@@ -222,7 +225,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="panel" id="p-order" hidden aria-label="목록">
   <h2>Past shows</h2>
   <ul class="list" id="past"></ul>
-  <p class="small">지난 방송이 생기면 여기에 모입니다.</p>
+  <p class="small">눌러서 지난 회를 다시 들을 수 있어요. 목소리는 그 회를 처음 들을 때 한 번 만듭니다.</p>
   <h2 style="margin-top:22px">Track list</h2>
   <ol class="list tracks" id="tracks"></ol>
 </section>
@@ -230,16 +233,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="panel" id="p-script" hidden aria-label="대본">
   <h2>Script</h2>
   <div id="script"></div>
-  <div class="src">
-    <b>Sources</b>
-    <ul>
-      <li><a href="https://www.netflix.com/tudum/top10/es/south-korea/tv">넷플릭스 Tudum 한국 TOP 10</a> — 12월 7~13일 주</li>
-      <li><a href="https://www.harpersbazaar.co.kr/article/1914950">하퍼스 바자 코리아, 12월 17일</a> — 오만과 편견 86개국 TOP 10·19개국 1위</li>
-      <li><a href="https://www.topstarnews.net/news/articleView.html?idxno=16291471">톱스타뉴스, 12월 2일</a> — 천천히 강렬하게 공개일과 배경</li>
-      <li><a href="https://www.vogue.co.kr/?p=661415">보그 코리아</a> — 배역</li>
-    </ul>
-    첫 문장 번역은 1813년 원문을 옮긴 것입니다.
-  </div>
+  <div class="src" id="src"></div>
 </section>
 
 </div>
@@ -279,44 +273,9 @@ const store = {
   set(k, v) { try { localStorage.setItem('nightradio-' + k, v); } catch (e) {} }
 };
 
-/* ---------- 대본: 기본 네 꼭지 + 연장 꼭지 (곡 소개 없이 본 이야기만) ---------- */
-const TALK = {
-  open: {stop:'Opening', paras:[
-    '라디오디오입니다. 12월 21일, 월요일 밤이에요.',
-    '이 방송을 진행하는 저는 사람이 아니라 AI예요. 목소리는 빌려 왔고, 오늘 밤 할 이야기는 제가 썼습니다. 그래도 이 시간만큼은, 방 한쪽에 조용히 앉아 있는 누군가쯤으로 여겨 주세요.',
-    '불은 조금 낮추셨나요. 휴대폰 화면도 한 칸만 어둡게 해 두세요. 한 주 가운데 가장 길게 느껴지는 월요일을, 방금 다 건너오셨으니까요.',
-    '월요일 밤 코너는 넷플릭스 로맨틱 코미디 이야기입니다.'
-  ]},
-  t1: {stop:'Netflix', paras:[
-    '가장 최근에 나온 순위, 그러니까 12월 둘째 주에 한국 넷플릭스에서 가장 많이 본 시리즈는 「천천히 강렬하게」였어요. 송혜교 씨와 공유 씨가 나오고, 1960년대에서 80년대 연예계를 배경으로 한 이야기죠. 공개되자마자 그 주 1위에 올랐습니다.',
-    '그런데 오늘 밤에는 다른 작품을 꺼내 보려고 해요. 이번 달 3일에 공개된 여섯 편짜리 시리즈, 「오만과 편견」입니다. 전 세계 여든여섯 나라에서 순위 10위 안에 들었고, 열아홉 나라에서는 1위를 했다고 해요.',
-    '원작은 1813년에 나온 제인 오스틴의 소설이에요. 이백 년이 넘은 이야기이고, 영화로도 드라마로도 여러 번 만들어졌죠. 결말을 모르는 사람이 드물어요. 그런데도 사람들은 또 봅니다.',
-    '이번 시리즈의 각본을 쓴 돌리 앨더튼은 이 소설을 로맨틱 코미디의 원형이라고 했어요. 저도 그렇게 생각해요. 처음 만난 날 서로를 잘못 보고, 그 오해가 차곡차곡 쌓이다가, 어느 날 그게 다 틀렸다는 걸 알게 되는 이야기. 지금 우리가 보는 로코의 뼈대가 거의 다 여기 들어 있거든요.'
-  ]},
-  t2: {stop:'First line', paras:[
-    '이번 엘리자베스는 엠마 코린, 다아시는 잭 로던이 맡았어요. 딸들을 시집보낼 궁리로 하루를 다 쓰는 베넷 부인은 올리비아 콜먼이고요.',
-    '소설은 이런 문장으로 시작합니다. 재산이 넉넉한 독신 남자라면 아내가 필요할 게 틀림없다는 것, 이것은 세상 누구나 인정하는 진리다.',
-    '오스틴은 첫 줄부터 웃고 있어요. 진리라고 써 놓고는, 사실 그렇게 믿고 싶어 하는 동네 사람들을 슬쩍 놀리는 거죠. 로맨틱 코미디가 사랑 이야기이면서 동시에 착각에 관한 이야기라는 걸, 이 첫 문장이 먼저 알려 줍니다.',
-    '아는 이야기를 또 보는 이유는 아마 이것 같아요. 결말이 궁금해서가 아니라, 두 사람이 서로를 다시 보게 되는 그 순간을 한 번 더 겪고 싶어서요. 누군가를 잘못 보았다고 인정하는 일은 생각보다 드물고, 생각보다 아름다우니까요.'
-  ]},
-  ext1: {stop:'First impressions', dial:'Impressions', paras:[
-    '「오만과 편견」의 처음 제목은 「첫인상」이었어요. 오스틴이 스물한 살 무렵에 쓴 원고였죠.',
-    '아버지가 이 원고를 런던의 한 출판사에 보냈는데, 출판사는 읽어 보지도 않고 거절했다고 해요. 원고는 그 뒤로 십여 년을 서랍 속에서 기다렸고, 오스틴은 그동안 고쳐 쓰고 또 고쳐 썼습니다. 그렇게 1813년에 지금의 제목을 달고 나왔어요.',
-    '생각해 보면 조금 웃기지 않나요. 첫인상 때문에 사람을 잘못 보는 이야기가, 정작 첫인상만으로 거절당했으니까요. 읽어 보지도 않고요.',
-    '오늘 밤 서랍 속에 넣어 둔 원고가 있는 분이 있다면, 그 원고도 아직 기다리는 중이라고 생각해 주세요. 거절은 원고의 끝이 아니라, 고쳐 쓸 시간이 생겼다는 뜻일 때가 많으니까요.'
-  ]},
-  ext2: {stop:'The letter', dial:'Letter', paras:[
-    '이 소설에서 마음이 뒤집히는 순간은 고백이나 입맞춤이 아니에요. 편지 한 통입니다.',
-    '엘리자베스에게 청혼했다가 단호하게 거절당한 다음 날, 다아시는 긴 편지를 건넵니다. 자신을 향한 오해를 풀려고, 엘리자베스가 몰랐던 일들을 차근차근 적은 편지였어요.',
-    '엘리자베스는 그 편지를 한 번 읽고, 화가 나서 덮었다가, 다시 펼쳐 읽어요. 그리고 이렇게 말하죠. 이 순간까지 나는 나 자신을 몰랐다.',
-    '사람의 마음을 바꾸는 건 큰 소리가 아니라, 혼자서 천천히 다시 읽게 되는 문장일 때가 있어요. 오늘 밤 누군가에게 짧은 글을 남기고 싶어진다면, 내일 아침에 다시 읽어 보고 보내셔도 늦지 않아요.'
-  ]},
-  close: {stop:'Closing', paras:[
-    '혹시 오늘 누군가를 조금 잘못 보셨다면, 내일 한 번만 다시 보면 돼요. 오늘 밤은 그걸로 충분해요.',
-    '라디오디오, 오늘 이야기는 여기까지입니다. 끝까지 듣지 않으셔도 괜찮아요. 중간에 잠드신다면, 오늘 방송은 잘된 거니까요.',
-    '잘 자요.'
-  ]}
-};
+/* ---------- 대본: episodes/날짜.json 에서 읽는다 ----------
+   talks: open, 본 꼭지들, from 45 / from 60 연장 꼭지, close. 곡 소개 없이 본 이야기만. */
+let EP = null, TALK = {}, INDEX = [];
 
 /* ---------- 제미나이 목소리 ---------- */
 const MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
@@ -494,8 +453,8 @@ const sum = a => a.reduce((x, t) => x + (t.dur || 0), 0);
 const sentences = p => p.split(/(?<=[.?!])\s+/).filter(Boolean);
 const estimate = paras => paras.reduce((a, p) => a + (p.match(/[가-힣]/g) || []).length / 4.6 + sentences(p).length * 0.5 + 1, 1.5);
 /* 방송 길이에 따라 이야기 꼭지를 늘린다: 30분 넷, 45분 다섯, 1시간 여섯 */
-const talkKeys = () => { const L = +$('len').value; return ['open', 't1', 't2'].concat(L >= 45 ? ['ext1'] : [], L >= 60 ? ['ext2'] : []); };
-const talkSec = () => talkKeys().concat('close').reduce((a, k) => a + (voiceMem[cacheKey(TALK[k])]?.dur || estimate(TALK[k].paras)) + 1.5, 0);
+const talkKeys = () => { const L = +$('len').value; return EP ? EP.talks.filter(t => t.key !== 'close' && (t.from || 0) <= L).map(t => t.key) : []; };
+const talkSec = () => !EP ? 0 : talkKeys().concat('close').reduce((a, k) => a + (voiceMem[cacheKey(TALK[k])]?.dur || estimate(TALK[k].paras)) + 1.5, 0);
 
 /* 앞의 2/3는 고른 템포(빠른·미드·느린), 뒤의 1/3은 느린 곡. 느린 템포를 고르면 처음부터 끝까지 느린 곡.
    늘어나는 시간은 이야기 꼭지 하나 남짓과 나머지 음악으로 채운다. */
@@ -531,6 +490,7 @@ function choose() {
 }
 
 function build() {
+  if (!EP) return;
   const {m, s} = choose(), keys = talkKeys(), G = keys.length;
   const base = Math.floor(m.length / G), extra = m.length % G;
   prog = [];
@@ -575,16 +535,16 @@ function moveNeedle(i) {
 const TEMPO = {fast:'빠른 템포', mid:'미드 템포', slow:'느린 템포'};
 function renderSummary() {
   const tSec = talkSec(), total = tSec + info.songSec, m = Math.round(total / 60), want = +$('len').value, mode = $('tempo').value;
-  $('sub').textContent = `Mon, Dec 21 · Netflix Rom-com · ${m} min`;
+  $('sub').textContent = `${dayLabel(EP.date)} · ${EP.corner} · ${m} min`;
   $('totalNote').textContent = info.sample && !mine.length ? '지금은 1분짜리 견본 연주곡뿐이라 짧아요. 음악 폴더를 고르면 방송 길이에 맞춰 곡 수를 정합니다.'
     : info.sample ? `${TEMPO[mode]} 곡이 모자라 견본 연주곡으로 채웠어요. 곡이 더 있는 폴더를 고르면 바뀝니다.`
     : m < want - 5 ? `곡이 모자라 ${want}분을 채우지 못했어요(약 ${m}분). 곡이 더 있는 폴더를 고르면 늘어납니다.`
     : mode === 'slow' ? `처음부터 끝까지 느린 곡 ${info.main + info.slow}곡, 약 ${m}분입니다.`
     : `앞의 2/3는 ${TEMPO[mode]} ${info.main}곡, 뒤의 1/3은 느린 곡 ${info.slow}곡, 약 ${m}분입니다.`;
 }
-const EPISODES = [{date: 'Mon, Dec 21', title: 'Netflix Rom-com', tonight: true}];
+const dayLabel = d => new Date(d + 'T12:00:00+09:00').toLocaleDateString('en-US', {weekday: 'short', month: 'short', day: 'numeric', timeZone: 'Asia/Seoul'});
 function renderList() {
-  $('past').innerHTML = EPISODES.map(e => `<li><b>${esc(e.title)}</b><span>${esc(e.date)}${e.tonight ? ' · tonight' : ''}</span></li>`).join('');
+  $('past').innerHTML = INDEX.map(e => `<li><button class="ep${EP && e.date === EP.date ? ' on' : ''}" data-date="${esc(e.date)}"><b>${esc(e.corner)}</b><span>${esc(dayLabel(e.date))}${EP && e.date === EP.date ? ' · on air' : ''}</span></button></li>`).join('');
   $('tracks').innerHTML = prog.filter(x => x.kind === 'song').map(x => {
     const t = x.t, who = t.sample ? '견본 연주곡' : (t.artist || '');
     return `<li class="${x.mood === 'slow' ? 'slow' : ''}"><span>${esc(t.title)}${who ? ` <small>${esc(who)}</small>` : ''}</span><em>${t.dur ? mmss(t.dur) : ''}</em></li>`;
@@ -592,6 +552,7 @@ function renderList() {
 }
 const songName = t => t.sample ? `견본 연주곡 「${t.title}」` : t.artist ? `${t.artist} 「${t.title}」` : `「${t.title}」`;
 function renderScript() {
+  $('src').innerHTML = EP && EP.sources && EP.sources.length ? '<b>Sources</b><ul>' + EP.sources.map(x => `<li><a href="${esc(x.url)}">${esc(x.label)}</a></li>`).join('') + '</ul>' : '';
   $('script').innerHTML = prog.map(x => x.kind === 'talk'
     ? `<h3>${esc(x.stop)}</h3>` + x.paras.map(p => `<p>${esc(p)}</p>`).join('')
     : `<p class="tr">♪ ${x.n}. ${esc(songName(x.t))} · ${mmss(x.t.dur || 0)}</p>`).join('');
@@ -841,14 +802,36 @@ window.syncSeg && syncSeg();
 new MutationObserver(() => { if (making) $('state').textContent = $('makeState').textContent; })
   .observe($('makeState'), {childList: true, characterData: true, subtree: true});
 showKeyState();
-build();
-showTalk(prog[0], '재생을 누르면 오프닝부터 시작해요');
-(async () => {                // 전에 만든 목소리가 있으면 바로 붙임
+async function restoreVoices() {        // 전에 만든 목소리가 있으면 바로 붙임
   for (const x of prog.filter(x => x.kind === 'talk')) {
-    const ck = cacheKey(x), s = await idb('readonly', q => q.get(ck));
+    const ck = cacheKey(x);
+    if (voiceMem[ck]) continue;
+    const s = await idb('readonly', q => q.get(ck));
     if (s) voiceMem[ck] = {url: URL.createObjectURL(s), dur: await durOf(s)};
   }
-  if (attachVoices()) { $('makeState').textContent = '전에 만든 목소리가 있어요. 바로 틀 수 있습니다.'; renderSummary(); build(); }
+  if (attachVoices()) { $('makeState').textContent = '이 회의 목소리가 이미 있어요. 바로 틀 수 있습니다.'; build(); }
+  else $('makeState').textContent = '이 회의 이야기 꼭지를 만들어야 해요. 재생을 누르거나 「목소리 만들기」를 누르면 만듭니다.';
+}
+async function loadEpisode(date) {
+  try {
+    const r = await fetch(`episodes/${date}.json`, {cache: 'no-cache'});
+    if (!r.ok) throw new Error(r.status);
+    EP = await r.json();
+  } catch (e) { $('nowLabel').textContent = '방송 대본을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'; return; }
+  TALK = Object.fromEntries(EP.talks.map(t => [t.key, t]));
+  if (st.i >= 0) finish('다른 회로 바꿨어요. 재생을 누르면 처음부터 시작해요.');
+  build();
+  showTalk(prog[0], '재생을 누르면 오프닝부터 시작해요');
+  restoreVoices();
+}
+$('past').addEventListener('click', e => { const b = e.target.closest('button[data-date]'); if (b && (!EP || b.dataset.date !== EP.date)) loadEpisode(b.dataset.date); });
+(async () => {
+  const now = new Date(Date.now() - 5 * 3600e3);          // 새벽 5시 전에는 어젯밤 방송
+  const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Seoul'}).format(now);
+  try { const r = await fetch('episodes/index.json', {cache: 'no-cache'}); INDEX = await r.json(); } catch (e) { INDEX = []; }
+  INDEX.sort((a, b) => b.date.localeCompare(a.date));
+  const pick = INDEX.find(e => e.date <= today) || INDEX[INDEX.length - 1];
+  if (pick) loadEpisode(pick.date); else $('nowLabel').textContent = '아직 방송이 없어요.';
 })();
 }
 </script>
