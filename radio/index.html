@@ -9,13 +9,14 @@
 <meta name="theme-color" content="#0d1222">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:dark;--bg:#0d1222;--body:#1c2749;--body2:#141c37;--panel:#18213d;--line:#2c385c;--ink:#efe8e1;--mute:#a7adc3;--rose:#f3a6a0;--rose2:#c9716b;--moon:#f6ead2;--slow:#8fa3d6}
+:root{color-scheme:dark;--font-flag:"Archivo","Helvetica Neue",Arial,"Apple SD Gothic Neo",sans-serif;--font-body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;--bg:#0d1222;--body:#1c2749;--body2:#141c37;--panel:#18213d;--line:#2c385c;--ink:#efe8e1;--mute:#a7adc3;--rose:#f3a6a0;--rose2:#c9716b;--moon:#f6ead2;--slow:#8fa3d6}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;text-align:justify;overflow-x:clip;padding:max(14px,env(safe-area-inset-top)) 12px 40px}
-h2{font-family:"Gowun Batang",serif;font-size:21px;line-height:1.2;margin:0 0 10px}
+body{font:16px/1.6 var(--font-body);text-align:justify;overflow-x:clip;padding:max(14px,env(safe-area-inset-top)) 12px 40px}
+h2{font-family:var(--font-body);font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.01em;margin:0 0 10px}
 a{color:var(--rose)}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -34,8 +35,8 @@ button{cursor:pointer}
 .radio{position:relative;background:linear-gradient(170deg,var(--body),var(--body2));border:1px solid #33416c;border-radius:30px;padding:16px 16px 18px;
   box-shadow:0 26px 60px #000a, inset 0 2px 0 #ffffff14, inset 0 -3px 0 #0006}
 .plate{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 4px 12px}
-.brand{font-family:"Gowun Batang",serif;font-weight:700;font-size:27px;color:var(--moon);letter-spacing:.04em}
-.lamp{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mute)}
+.brand{font-family:var(--font-flag);font-weight:800;font-size:28px;color:var(--moon);letter-spacing:-.015em}
+.lamp{display:flex;align-items:center;gap:7px;font:500 12px var(--font-mono);color:var(--mute)}
 .lamp i{width:10px;height:10px;border-radius:50%;background:#4a3236;box-shadow:inset 0 1px 2px #0008}
 .lamp.on i{background:var(--rose);box-shadow:0 0 10px var(--rose),0 0 2px #fff}
 .lamp.on{color:var(--rose)}
@@ -44,19 +45,19 @@ button{cursor:pointer}
 .dialwin{background:linear-gradient(#0f1630,#18213d);border:1px solid var(--line);border-radius:14px;padding:2px 6px;box-shadow:inset 0 3px 10px #0009}
 .dial{position:relative;height:104px}
 .scale{position:absolute;left:0;right:0;top:41px;height:20px;border-radius:5px;background:repeating-linear-gradient(90deg,#f6ead233 0 1px,transparent 1px 8px),linear-gradient(#0b1126,#141c37);border:1px solid var(--line)}
-.stop{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap;transition:color .4s}
+.stop{position:absolute;transform:translateX(-50%);font-family:var(--font-mono);font-size:11px;color:var(--mute);white-space:nowrap;transition:color .4s}
 .stop.up{top:5px}.stop.up2{top:21px;font-size:11px}.stop.down{top:70px;font-variant-numeric:tabular-nums}
 .stop.on{color:var(--moon);font-weight:600}.stop.done{color:#69708c}.stop.slow{color:var(--slow)}
 .dot{position:absolute;top:47px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#7d84a0}
 .dot.song{background:var(--rose2)}.dot.song.slow{background:var(--slow)}
 #needle{position:absolute;top:27px;width:3px;height:48px;margin-left:-1.5px;background:var(--rose);border-radius:2px;box-shadow:0 0 14px var(--rose);transition:left .7s ease}
 /* 화면 */
-#now{position:relative;margin-top:12px;background:#0b1020;border-radius:14px;padding:14px 16px;min-height:190px;max-height:270px;overflow:auto;border:1px solid var(--line);box-shadow:inset 0 3px 12px #000a}
-#sub{font-size:13px;color:var(--mute);margin-bottom:6px}
+#now{position:relative;margin-top:12px;background:#0b1020;border-radius:14px;padding:14px 16px;min-height:127px;max-height:180px;overflow:auto;border:1px solid var(--line);box-shadow:inset 0 3px 12px #000a}
+#sub{font:500 12px var(--font-mono);color:var(--mute);margin-bottom:6px}
 #nowLabel{font-size:13px;color:var(--rose);margin-bottom:6px}
-#nowText p{font-family:"Gowun Batang",serif;font-size:18px;line-height:1.75;margin:0 0 12px;color:#8a91ab}
+#nowText p{font-family:var(--font-body);font-size:17px;line-height:1.7;margin:0 0 12px;color:#8a91ab}
 #nowText .cur{color:var(--moon);background:#f3a6a01f;border-radius:4px}
-#song h3{font-family:"Gowun Batang",serif;font-size:25px;line-height:1.2;margin:4px 0 2px;color:var(--moon)}
+#song h3{font-family:var(--font-body);font-size:25px;line-height:1.2;margin:4px 0 2px;color:var(--moon)}
 #song .meta{color:var(--mute);margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .chip{font-size:13px;padding:3px 10px;border-radius:99px;background:#26314f}
@@ -141,18 +142,18 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}
-.list li b{font-family:"Gowun Batang",serif;font-weight:700;color:var(--moon)}
+.list li b{font-family:var(--font-body);font-weight:700;color:var(--moon)}
 .list li span{color:var(--mute);font-size:14px}
 .tracks{counter-reset:t}
 .tracks li{counter-increment:t}
 .tracks li span{color:var(--ink);font-size:15px}
 .tracks li span::before{content:counter(t) ". ";color:var(--mute)}
 .tracks li small{color:var(--mute);font-size:13px;margin-left:4px}
-.tracks li em{font-style:normal;color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tracks li em{font-style:normal;font-family:var(--font-mono);color:var(--mute);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tracks li.slow span::before{color:var(--slow)}
 #script h3{font-size:14px;color:var(--rose);margin:18px 0 6px;font-weight:600}
 #script h3:first-child{margin-top:0}
-#script p{font-family:"Gowun Batang",serif;margin:0 0 10px;line-height:1.8}
+#script p{font-family:var(--font-body);margin:0 0 10px;line-height:1.8}
 #script p.tr{font-family:inherit;color:var(--slow);font-size:14px;margin:4px 0}
 .src{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .src ul{padding-left:18px;margin:6px 0}
