@@ -1,4 +1,6 @@
 # 공간으로 읽는 소설: 글이 올라오면 낭독용 원고로 mp3를 만들어 audio/에 올린다(tools/essay_audio.py).
+# 목소리는 제미나이(저장소 비밀값 GEMINI_API_KEY). 키가 없거나 하루 한도를 다 쓰면 edge-tts로 대신 만들고,
+# 매일 한도가 초기화된 직후(한국 시간 17:20) 다시 돌아 제미나이로 바꾸고, 남는 횟수로 지난 글도 바꾼다.
 name: 공간으로 읽는 소설 음성
 
 on:
@@ -8,6 +10,8 @@ on:
       - 'essays/**'
       - 'tools/essay_audio.py'
       - '.github/workflows/essay-audio.yml'
+  schedule:
+    - cron: '20 8 * * *'
   workflow_dispatch:
 
 permissions:
@@ -20,7 +24,7 @@ concurrency:
 jobs:
   audio:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -34,10 +38,27 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           pip install --quiet "edge-tts>=7,<8"
 
+      - name: 만들다 만 조각 가져오기
+        uses: actions/cache/restore@v4
+        with:
+          path: .tts-cache
+          key: tts-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: tts-
+
       - name: 음성 만들기
         env:
           GH_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TTS_MODE: ${{ github.event_name == 'push' && 'new' || 'all' }}
+          TTS_CACHE: .tts-cache
         run: python3 tools/essay_audio.py
+
+      - name: 조각 보관
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .tts-cache
+          key: tts-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: 올리기
         run: |

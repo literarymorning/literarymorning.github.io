@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       configs:
-        description: 'JSON 목록 [{name, voice, rate, pitch, pacing}] (비우면 기본 네 가지)'
+        description: 'JSON 목록 [{name, voice, rate, pitch, pacing}] 또는 [{name, engine:"gemini", voice, narrator}] (비우면 제미나이 목소리 넷)'
         required: false
         default: ''
       date:
@@ -15,7 +15,7 @@ on:
       paras:
         description: '앞에서 몇 문단'
         required: false
-        default: '6'
+        default: '3'
       text:
         description: '견본 원고(비우면 글의 앞 문단)'
         required: false
@@ -46,6 +46,7 @@ jobs:
           DATE: ${{ github.event.inputs.date }}
           PARAS: ${{ github.event.inputs.paras }}
           TEXT: ${{ github.event.inputs.text }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 tools/voice_sample.py
       - name: 견본 브랜치에 올리기
         env:
