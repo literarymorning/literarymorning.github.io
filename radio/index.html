@@ -192,8 +192,8 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="small" id="totalNote"></p>
   <input type="file" id="files" accept="audio/*,.mp3,.m4a,.flac,.ogg,.wav" multiple hidden>
   <input type="file" id="dir" webkitdirectory multiple hidden>
-  <div class="picks"><button class="btn fill" id="pickDir">음악 폴더째 고르기</button><button class="btn" id="pick">곡 골라서 넣기</button></div>
-  <p class="small" id="pickState">음악 폴더를 고르면 곡마다 빠르기와 길이를 잽니다. 견본이라 곡이 많으면 그중 60곡만 섞어서 재요.</p>
+  <div class="picks"><button class="btn fill" id="reopen" hidden>폴더 다시 열기</button><button class="btn fill" id="pickDir">음악 폴더 고르기</button><button class="btn" id="pick">곡 골라서 넣기</button></div>
+  <p class="small" id="pickState">음악 폴더를 한 번 고르면 기억해 둡니다. 곡마다 빠르기와 길이도 한 번만 재요.</p>
 </section>
 
 <section class="panel" id="p-voice" hidden aria-label="목소리">
@@ -300,18 +300,19 @@ function showKeyState() {
 }
 $('apikey').addEventListener('change', () => { store.set('key', $('apikey').value.trim()); });
 
-// IndexedDB: 만든 목소리 보관
+// IndexedDB: voice(만든 목소리), tracks(곡마다 잰 값), meta(기억한 음악 폴더)
 const db = new Promise(res => {
   try {
-    const r = indexedDB.open('nightradio', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('voice');
+    const r = indexedDB.open('nightradio', 2);
+    r.onupgradeneeded = () => ['voice', 'tracks', 'meta'].forEach(n => { if (!r.result.objectStoreNames.contains(n)) r.result.createObjectStore(n); });
     r.onsuccess = () => res(r.result); r.onerror = () => res(null);
   } catch (e) { res(null); }
 });
-async function idb(mode, fn) {
+async function idbS(store, mode, fn) {
   const d = await db; if (!d) return null;
-  return new Promise(res => { const tx = d.transaction('voice', mode); const q = fn(tx.objectStore('voice')); q.onsuccess = () => res(q.result); q.onerror = () => res(null); });
+  return new Promise(res => { try { const tx = d.transaction(store, mode); const q = fn(tx.objectStore(store)); q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch (e) { res(null); } });
 }
+const idb = (mode, fn) => idbS('voice', mode, fn);
 
 function b64ToBytes(b64) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
 function wavOf(pcm, rate) {       // 머리 없는 16비트 PCM을 WAV로
@@ -491,6 +492,7 @@ function choose() {
 
 function build() {
   if (!EP) return;
+  if (st.i >= 0) { pendingBuild = true; return; }      // 방송 중에는 끝난 뒤에 다시 짬
   const {m, s} = choose(), keys = talkKeys(), G = keys.length;
   const base = Math.floor(m.length / G), extra = m.length % G;
   prog = [];
@@ -564,6 +566,13 @@ audio.preload = 'auto';
 const blobs = {};
 SAMPLE.forEach(t => fetch(t.file).then(r => r.ok ? r.blob() : null).then(b => { if (b) blobs[t.file] = URL.createObjectURL(b); }).catch(() => {}));
 const srcOf = t => t.url || blobs[t.file] || t.file;
+let lastSongUrl = null;
+async function songSrc(t) {          // 기억한 폴더의 곡은 틀 때마다 그 자리에서 연다
+  if (!t.fh) return srcOf(t);
+  const f = await t.fh.getFile();
+  if (lastSongUrl) URL.revokeObjectURL(lastSongUrl);
+  return lastSongUrl = URL.createObjectURL(f);
+}
 const st = {i: -1, playing: false, token: 0, endAt: 0, base: 1, lock: null, loaded: -1, marks: []};
 
 function setPlayIcon() {
@@ -606,7 +615,12 @@ function go(i) {
     setTimeout(() => tok === st.token && st.playing && playSrc(x.url, 1, {title: x.stop, artist: 'RADIODIO'}), 400);
   } else {
     showSong(x);
-    setTimeout(() => tok === st.token && st.playing && playSrc(srcOf(x.t), st.base, {title: x.t.title, artist: x.t.sample ? '견본 연주곡' : (x.t.artist || '')}), 1200);
+    setTimeout(async () => {
+      if (tok !== st.token || !st.playing) return;
+      let src;
+      try { src = await songSrc(x.t); } catch (e) { $('state').textContent = `「${x.t.title}」을 열지 못해 다음으로 넘어가요.`; return go(st.i + 1); }
+      if (tok === st.token && st.playing) playSrc(src, st.base, {title: x.t.title, artist: x.t.sample ? '견본 연주곡' : (x.t.artist || '')});
+    }, 1200);
   }
 }
 function playSrc(src, vol, meta) {
@@ -658,6 +672,7 @@ function finish(msg) {
   st.i = -1; st.endAt = 0; $('timer').value = '0';
   setPlayIcon();
   if (st.lock) { st.lock.release().catch(() => {}); st.lock = null; }
+  if (pendingBuild) { pendingBuild = false; build(); }
 }
 async function keepAwake() {
   try { if ('wakeLock' in navigator && !st.lock) { st.lock = await navigator.wakeLock.request('screen'); st.lock.addEventListener('release', () => st.lock = null); } } catch (e) {}
@@ -668,6 +683,10 @@ $('play').addEventListener('click', async () => {
     st.playing = false; st.token++; audio.pause(); setPlayIcon();
     $('state').textContent = '잠시 멈췄어요.';
     return;
+  }
+  if (dir && dirPerm !== 'granted') {               // 기억한 폴더: 허용을 한 번 묻고 이어서 씀
+    $('state').textContent = '음악 폴더를 여는 중…';
+    await reopenDir();
   }
   if (st.i < 0 && !attachVoices()) {               // 목소리가 없으면 먼저 만든다
     $('nowLabel').textContent = '먼저 목소리를 만들고 있어요';
@@ -706,63 +725,109 @@ if ('mediaSession' in navigator) {
   });
 });
 
-/* ---------- 폰 음악 고르기 ---------- */
+/* ---------- 폰 음악: 고른 폴더와 곡마다 잰 값을 기억한다 ---------- */
 const AUDIO = /\.(mp3|m4a|aac|flac|ogg|opus|wav)$/i;
-const LIMIT = 60;
+const LIMIT = 60;                     // 기억하지 못하는 방법(예전 폴더 고르기·곡 골라 넣기)일 때만
+let dir = null, dirPerm = 'none', pendingBuild = false, measuring = 0;
+const KEEP = ['title', 'artist', 'bpm', 'rmsDb', 'density', 'dur', 'err'];
+const slim = o => Object.fromEntries(KEEP.filter(k => o[k] !== undefined).map(k => [k, o[k]]));
+
 $('pick').addEventListener('click', () => $('files').click());
-$('files').addEventListener('change', e => loadFiles([...e.target.files]));
-$('dir').addEventListener('change', e => loadFiles([...e.target.files].filter(f => AUDIO.test(f.name)), true));
+$('files').addEventListener('change', e => useFiles([...e.target.files].map(f => ({path: f.name, file: f})), false));
+$('dir').addEventListener('change', e => useFiles([...e.target.files].filter(f => AUDIO.test(f.name)).map(f => ({path: f.webkitRelativePath || f.name, file: f})), false));
+$('reopen').addEventListener('click', () => reopenDir());
 $('pickDir').addEventListener('click', async () => {
   if (window.showDirectoryPicker) {
     try {
       const h = await window.showDirectoryPicker({id: 'music', mode: 'read', startIn: 'music'});
-      $('pickState').textContent = `「${h.name}」 폴더에서 곡을 찾는 중…`;
-      const out = [];
-      const walk = async (d, depth) => {
-        for await (const [name, e] of d.entries()) {
-          if (e.kind === 'file' && AUDIO.test(name)) out.push(await e.getFile());
-          else if (e.kind === 'directory' && depth < 4 && !name.startsWith('.')) await walk(e, depth + 1);
-        }
-      };
-      await walk(h, 0);
-      return loadFiles(out, true, h.name);
+      dir = h; dirPerm = 'granted'; $('reopen').hidden = true;
+      await idbS('meta', 'readwrite', q => q.put(h, 'dir'));
+      return scanDir();
     } catch (err) {
       if (err && err.name === 'AbortError') return;
-      $('pickState').textContent = '폴더 열기가 막혀 있어 다른 방법으로 엽니다…';
+      $('pickState').textContent = '폴더 열기가 막혀 있어 다른 방법으로 엽니다. 이 방법으로 고른 곡은 페이지를 닫으면 다시 골라야 해요.';
     }
   }
   $('dir').click();
 });
-async function loadFiles(list, fromFolder, folderName) {
-  if (!list.length) { $('pickState').textContent = fromFolder ? '그 폴더에서 음악 파일을 찾지 못했어요. 곡이 든 폴더인지 확인해 주세요.' : ''; return; }
+
+async function reopenDir() {
+  if (!dir) return false;
+  try { dirPerm = await dir.requestPermission({mode: 'read'}); } catch (e) { dirPerm = 'denied'; }
+  if (dirPerm === 'granted') { $('reopen').hidden = true; await scanDir(); return true; }
+  $('pickState').textContent = '음악 폴더를 열지 못했어요. 「음악 폴더 고르기」로 다시 골라 주세요.';
+  return false;
+}
+async function walk(d, base, out, depth) {
+  for await (const [name, e] of d.entries()) {
+    if (e.kind === 'file' && AUDIO.test(name)) out.push({path: base + name, fh: e});
+    else if (e.kind === 'directory' && depth < 5 && !name.startsWith('.')) await walk(e, base + name + '/', out, depth + 1);
+  }
+}
+async function scanDir() {
+  $('pickState').textContent = `「${dir.name}」 폴더에서 곡을 찾는 중…`;
+  const found = [], list = [];
+  try { await walk(dir, '', found, 0); } catch (e) { $('pickState').textContent = '음악 폴더를 읽지 못했어요. 다시 골라 주세요.'; return; }
+  for (const it of found) { try { list.push({path: it.path, fh: it.fh, file: await it.fh.getFile()}); } catch (e) {} }
+  await useFiles(list, true, dir.name);
+}
+// 이미 잰 곡은 바로 쓰고, 새 곡만 뒤에서 잰다
+async function useFiles(list, persistent, folderName) {
+  if (!list.length) { $('pickState').textContent = '음악 파일을 찾지 못했어요. 곡이 든 폴더인지 확인해 주세요.'; return; }
   if (st.i >= 0) finish('곡을 바꿨어요. 재생을 누르면 처음부터 시작해요.');
-  const all = list.length;
-  if (all > LIMIT) {
+  if (!persistent && list.length > LIMIT) {
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
     list = list.slice(0, LIMIT);
   }
   mine.forEach(t => t.url && URL.revokeObjectURL(t.url));
-  mine = list.map(f => ({...nameOf(f.name), file: f.name, url: URL.createObjectURL(f), f}));
+  mine = []; const todo = [];
+  for (const it of list) {
+    const key = `${it.path}|${it.file.size}|${it.file.lastModified}`;
+    const t = {...nameOf(it.file.name), key, fh: it.fh || null, f: it.fh ? null : it.file};
+    if (!it.fh) t.url = URL.createObjectURL(it.file);
+    const saved = await idbS('tracks', 'readonly', q => q.get(key));
+    if (saved) Object.assign(t, saved); else todo.push(t);
+    mine.push(t);
+  }
   build();
-  const head = (folderName ? `「${folderName}」 폴더에서 ` : '') + `곡 ${all}개를 찾았어요. ` + (all > LIMIT ? `견본이라 그중 ${LIMIT}곡만 섞어서 재 볼게요. ` : '');
+  const head = (folderName ? `「${folderName}」 폴더 · ` : '') + `곡 ${mine.length}개`;
+  $('pickState').textContent = head + (todo.length ? ` · 새 곡 ${todo.length}개를 재는 중…` : ' · 모두 재 두었어요.');
+  measure(todo, head, persistent);
+}
+async function measure(todo, head, persistent) {
+  const run = ++measuring;
   const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-  for (let k = 0; k < mine.length; k++) {
-    const t = mine[k];
-    $('pickState').textContent = head + `${k + 1}/${mine.length} 곡 빠르기 재는 중…`;
+  for (let k = 0; k < todo.length; k++) {
+    if (run !== measuring) return;                 // 새로 고르면 앞의 일은 멈춤
+    const t = todo[k];
+    $('pickState').textContent = `${head} · 새 곡 재는 중 ${k + 1}/${todo.length}`;
     try {
-      const buf = await t.f.arrayBuffer();
+      const file = t.f || await t.fh.getFile();
+      const buf = await file.arrayBuffer();
       Object.assign(t, tagsOf(buf));
-      const ctx = new AC(1, 2, 11025);
-      const ab = await ctx.decodeAudioData(buf);
+      const ab = await new AC(1, 2, 11025).decodeAudioData(buf);
       Object.assign(t, Tempo.analyze(ab.getChannelData(0), ab.sampleRate), {dur: ab.duration});
     } catch (err) { t.err = true; }
     delete t.f;
-    if (k % 3 === 2 || k === mine.length - 1) build();
-    await new Promise(r => setTimeout(r, 30));
+    await idbS('tracks', 'readwrite', q => q.put(slim(t), t.key));
+    if (k % 10 === 9) build();
+    await new Promise(r => setTimeout(r, 20));
   }
-  const ok = mine.filter(t => !t.err).length, bad = mine.length - ok;
-  $('pickState').textContent = head + `${ok}곡을 쟀어요.` + (bad ? ` ${bad}곡은 읽지 못했어요.` : '') + ' 아래 순서표가 바뀌었어요.';
+  if (run !== measuring) return;
+  build();
+  const ok = mine.filter(t => t.bpm && !t.err).length, bad = mine.filter(t => t.err).length;
+  $('pickState').textContent = `${head} · ${ok}곡을 쟀어요.` + (bad ? ` ${bad}곡은 읽지 못했어요.` : '') +
+    (persistent ? ' 폴더를 기억해 두었어요. 다음부터는 새 곡만 잽니다.' : ' 이 방법으로 고른 곡은 페이지를 닫으면 다시 골라야 해요.');
 }
+(async () => {                       // 기억한 폴더 다시 열기
+  dir = await idbS('meta', 'readonly', q => q.get('dir'));
+  if (!dir) return;
+  try { dirPerm = await dir.queryPermission({mode: 'read'}); } catch (e) { dirPerm = 'prompt'; }
+  if (dirPerm === 'granted') return scanDir();
+  $('reopen').hidden = false;
+  $('pickState').textContent = `「${dir.name}」 폴더를 기억하고 있어요. 재생이나 「폴더 다시 열기」를 누르면 허용을 한 번 묻고 이어서 씁니다.`;
+})();
+
 function nameOf(fn) {
   const base = fn.replace(/\.[^.]+$/, '').replace(/^\d+[\s._-]+/, '').trim();
   const m = base.split(/\s+-\s+/);
