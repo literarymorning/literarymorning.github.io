@@ -40,6 +40,12 @@ button{cursor:pointer}
 .lamp i{width:10px;height:10px;border-radius:50%;background:#4a3236;box-shadow:inset 0 1px 2px #0008}
 .lamp.on i{background:var(--rose);box-shadow:0 0 10px var(--rose),0 0 2px #fff}
 .lamp.on{color:var(--rose)}
+.bandrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 12px}
+.bandsw{display:inline-grid;grid-template-columns:1fr 1fr;background:#0f1630;border:1px solid var(--line);border-radius:99px;padding:3px;box-shadow:inset 0 2px 5px #0008}
+.bandsw button{border:0;background:none;color:var(--mute);font:500 13px var(--font-mono);padding:0 16px;min-height:40px;border-radius:99px;transition:background .3s,color .3s}
+.bandsw button[aria-pressed=true]{background:var(--rose);color:#14202a}
+:root[data-ch=drive]{--rose:#7fd1c2;--rose2:#4fa597}
+:root[data-ch=drive] #play{background:radial-gradient(circle at 40% 35%,#b9ece3,var(--rose) 60%,#58b3a4)}
 .grille{height:34px;border-radius:12px;margin-bottom:12px;background:radial-gradient(circle,#0b1020 1.7px,transparent 2.2px) 3px 3px/9px 9px,linear-gradient(#2a3864,#222e54);box-shadow:inset 0 2px 6px #0007}
 /* 다이얼 창 */
 .dialwin{background:linear-gradient(#0f1630,#18213d);border:1px solid var(--line);border-radius:14px;padding:2px 6px;box-shadow:inset 0 3px 10px #0009}
@@ -85,8 +91,9 @@ button{cursor:pointer}
 .knob[aria-expanded=true] b::after{background:var(--rose);box-shadow:0 0 8px var(--rose)}
 </style>
 <main class="radio" aria-label="RADIODIO">
-  <div class="plate"><span class="brand">RADIODIO</span><span class="lamp" id="lamp"><i></i><span id="lampText">Standby</span></span></div>
+  <div class="plate"><span class="brand">RADIODIO</span></div>
   <div class="grille" aria-hidden="true"></div>
+  <div class="bandrow"><div class="bandsw" role="group" aria-label="채널"><button data-ch="night" aria-pressed="true">Night</button><button data-ch="drive" aria-pressed="false">Drive</button></div><span class="lamp" id="lamp"><i></i><span id="lampText">Standby</span></span></div>
   <div class="dialwin"><div class="dial" id="dial"><div class="scale"></div><div id="needle"></div></div></div>
   <div id="now" aria-live="polite">
     <div id="sub">RADIODIO</div>
@@ -170,7 +177,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     <button data-v="60" aria-pressed="false">Max<small>1시간</small></button>
   </div>
   <select id="len" hidden><option value="30" selected>30</option><option value="45">45</option><option value="60">60</option></select>
-  <p class="small">연장하면 이야기 꼭지도 늘어납니다. 45분은 한 꼭지, 1시간은 두 꼭지를 더하고, 나머지는 음악으로 채워 언제나 음악이 이야기보다 깁니다.</p>
+  <p class="small">Night는 연장하면 이야기 꼭지도 늘어납니다. 45분은 한 꼭지, 1시간은 두 꼭지를 더하고, 나머지는 음악으로 채워 언제나 음악이 이야기보다 깁니다. Drive는 장면 네 개 그대로 음악만 늘어나요.</p>
   <div class="field">
     <label for="timer">Sleep timer</label>
     <select id="timer">
@@ -188,7 +195,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     <button data-v="slow" aria-pressed="false">Slow<small>느린 템포</small></button>
   </div>
   <select id="tempo" hidden><option value="fast">fast</option><option value="mid" selected>mid</option><option value="slow">slow</option></select>
-  <p class="small">방송 앞의 2/3는 고른 템포로, 뒤의 1/3은 언제나 느린 곡으로 짭니다. 느린 템포를 고르면 처음부터 끝까지 느린 곡이에요.</p>
+  <p class="small">Night는 방송 앞의 2/3를 고른 템포로, 뒤의 1/3은 언제나 느린 곡으로 짭니다. Drive는 고른 템포로 끝까지 갑니다. 템포는 채널마다 따로 기억해요.</p>
   <p class="small" id="totalNote"></p>
   <input type="file" id="files" accept="audio/*,.mp3,.m4a,.flac,.ogg,.wav" multiple hidden>
   <input type="file" id="dir" webkitdirectory multiple hidden>
@@ -276,12 +283,18 @@ const store = {
 /* ---------- 대본: episodes/날짜.json 에서 읽는다 ----------
    talks: open, 본 꼭지들, from 45 / from 60 연장 꼭지, close. 곡 소개 없이 본 이야기만. */
 let EP = null, TALK = {}, INDEX = [];
+let CH = store.get('channel') === 'drive' ? 'drive' : 'night';   // night: 잠들기 전 · drive: 운전하며 듣는 시간여행 이야기
+document.documentElement.dataset.ch = CH;
 
 /* ---------- 제미나이 목소리 ---------- */
 const MODELS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts'];
-const STYLE = 'A late-night Korean radio host talking softly to one listener who is about to fall asleep. ' +
-  'Low, calm, warm female voice. Slightly slow pace, with gentle natural pauses between sentences and longer pauses between paragraphs. ' +
-  'Intimate and sincere, never theatrical or announcer-like.';
+const STYLES = {
+  night: 'A late-night Korean radio host talking softly to one listener who is about to fall asleep. ' +
+    'Low, calm, warm female voice. Slightly slow pace, with gentle natural pauses between sentences and longer pauses between paragraphs. ' +
+    'Intimate and sincere, never theatrical or announcer-like.',
+  drive: 'A warm Korean storyteller reading a short story aloud to someone driving on a long road. ' +
+    'Clear, relaxed and lively female voice at a natural pace, with gentle pauses between paragraphs. Vivid but never theatrical or announcer-like.'
+};
 const GAP = () => window.__gap ?? 21000;       // 무료 등급은 1분에 3번까지라 21초씩 띄움
 const voiceMem = {};                            // 캐시 열쇠 → {url, dur}
 const talkText = x => x.paras.join('\n\n').replace(/[「」『』]/g, '');
@@ -331,7 +344,7 @@ async function durOf(blob) {
 class TTSError extends Error { constructor(kind, msg) { super(msg); this.kind = kind; } }
 async function ttsOnce(text, key, model, variant) {
   const vc = variant === 0 ? {voice: $('gvoice').value} : {prebuiltVoiceConfig: {voiceName: $('gvoice').value}};
-  const body = {contents: [{role: 'user', parts: [{text, speechMetadata: {style: STYLE}}]}],
+  const body = {contents: [{role: 'user', parts: [{text, speechMetadata: {style: STYLES[EP && EP.channel === 'drive' ? 'drive' : 'night']}}]}],
                 generationConfig: {responseModalities: ['AUDIO'], speechConfig: {voiceConfig: vc}}};
   let r;
   try {
@@ -454,8 +467,8 @@ const sum = a => a.reduce((x, t) => x + (t.dur || 0), 0);
 const sentences = p => p.split(/(?<=[.?!])\s+/).filter(Boolean);
 const estimate = paras => paras.reduce((a, p) => a + (p.match(/[가-힣]/g) || []).length / 4.6 + sentences(p).length * 0.5 + 1, 1.5);
 /* 방송 길이에 따라 이야기 꼭지를 늘린다: 30분 넷, 45분 다섯, 1시간 여섯 */
-const talkKeys = () => { const L = +$('len').value; return EP ? EP.talks.filter(t => t.key !== 'close' && (t.from || 0) <= L).map(t => t.key) : []; };
-const talkSec = () => !EP ? 0 : talkKeys().concat('close').reduce((a, k) => a + (voiceMem[cacheKey(TALK[k])]?.dur || estimate(TALK[k].paras)) + 1.5, 0);
+const talkKeys = () => { const L = +$('len').value; return !EP ? [] : CH === 'drive' ? EP.talks.map(t => t.key) : EP.talks.filter(t => t.key !== 'close' && (t.from || 0) <= L).map(t => t.key); };
+const talkSec = () => !EP ? 0 : (CH === 'drive' ? talkKeys() : talkKeys().concat('close')).reduce((a, k) => a + (voiceMem[cacheKey(TALK[k])]?.dur || estimate(TALK[k].paras)) + 1.5, 0);
 
 /* 앞의 2/3는 고른 템포(빠른·미드·느린), 뒤의 1/3은 느린 곡. 느린 템포를 고르면 처음부터 끝까지 느린 곡.
    늘어나는 시간은 이야기 꼭지 하나 남짓과 나머지 음악으로 채운다. */
@@ -467,6 +480,15 @@ function choose() {
               : mode === 'slow' ? slows.slice()
               : pool.filter(t => t.bpm >= LO && t.bpm <= HI).sort(near(95));
   const target = +$('len').value * 60, talk = talkSec();
+  if (CH === 'drive') {                              // 음악이 바탕: 고른 템포로 끝까지, 마무리 없음
+    let pickN = 0, bestErr = Infinity;
+    for (let n = 1; n <= Math.min(80, mains.length); n++) {
+      const tot = talk + sum(mains.slice(0, n)), err = Math.abs(tot - target) + (tot > target + 180 ? 600 : 0);
+      if (err < bestErr) { bestErr = err; pickN = n; }
+    }
+    const m = pickN ? mains.slice(0, pickN) : (mode === 'slow' ? [SAMPLE[2]] : [SAMPLE[1], SAMPLE[0], SAMPLE[1]]);
+    return {m, s: []};
+  }
   let best = null;
   for (let n = 3; n <= 40; n++) {
     const nm = Math.round(n * 2 / 3), ns = n - nm;
@@ -499,11 +521,11 @@ function build() {
   let p = 0, n = 0;
   const talk = key => prog.push({kind:'talk', key, ...TALK[key]});
   const songs = (arr, mood) => arr.forEach(t => prog.push({kind:'song', t, mood, n: ++n}));
-  keys.forEach((k, i) => { talk(k); const c = base + (i < extra ? 1 : 0); songs(m.slice(p, p += c), $('tempo').value === 'slow' ? 'slow-main' : 'main'); });
-  talk('close'); songs(s, 'slow');
+  keys.forEach((k, i) => { talk(k); const c = base + (i < extra ? 1 : 0); songs(m.slice(p, p += c), $('tempo').value === 'slow' && CH === 'night' ? 'slow-main' : 'main'); });
+  if (CH === 'night') { talk('close'); songs(s, 'slow'); }
   const slowAt = prog.filter(x => x.mood === 'slow');
   slowAt.forEach((x, j) => { x.step = j; x.last = j === slowAt.length - 1; });
-  if (!slowAt.length) { const last = prog.filter(x => x.kind === 'song').pop(); if (last) last.last = true; }
+  if (!slowAt.length && CH === 'night') { const last = prog.filter(x => x.kind === 'song').pop(); if (last) last.last = true; }
   attachVoices();
   info = {main: m.length, slow: s.length, songSec: sum(m) + sum(s), sample: m.concat(s).some(t => t.sample)};
   renderAll();
@@ -541,6 +563,7 @@ function renderSummary() {
   $('totalNote').textContent = info.sample && !mine.length ? '지금은 1분짜리 견본 연주곡뿐이라 짧아요. 음악 폴더를 고르면 방송 길이에 맞춰 곡 수를 정합니다.'
     : info.sample ? `${TEMPO[mode]} 곡이 모자라 견본 연주곡으로 채웠어요. 곡이 더 있는 폴더를 고르면 바뀝니다.`
     : m < want - 5 ? `곡이 모자라 ${want}분을 채우지 못했어요(약 ${m}분). 곡이 더 있는 폴더를 고르면 늘어납니다.`
+    : CH === 'drive' ? `${TEMPO[mode]} ${info.main}곡이 장면 사이사이 이어지는 약 ${m}분입니다.`
     : mode === 'slow' ? `처음부터 끝까지 느린 곡 ${info.main + info.slow}곡, 약 ${m}분입니다.`
     : `앞의 2/3는 ${TEMPO[mode]} ${info.main}곡, 뒤의 1/3은 느린 곡 ${info.slow}곡, 약 ${m}분입니다.`;
 }
@@ -679,6 +702,7 @@ async function keepAwake() {
 }
 
 $('play').addEventListener('click', async () => {
+  if (!EP) return;
   if (st.playing) {
     st.playing = false; st.token++; audio.pause(); setPlayIcon();
     $('state').textContent = '잠시 멈췄어요.';
@@ -714,11 +738,13 @@ if ('mediaSession' in navigator) {
 
 /* ---------- 설정 ---------- */
 { const v = store.get('voice'); if (v && [...$('gvoice').options].some(o => o.value === v)) $('gvoice').value = v; }
+const skey = k => k === 'tempo' ? 'tempo-' + CH : k;
+const loadTempo = () => { $('tempo').value = store.get('tempo-' + CH) || (CH === 'drive' ? 'fast' : store.get('tempo') || 'mid'); if (!$('tempo').value) $('tempo').value = 'mid'; window.syncSeg && syncSeg(); };
 ['len', 'tempo'].forEach(k => {
   const saved = store.get(k);
-  if (saved) { $(k).value = saved; if (!$(k).value) $(k).value = k === 'len' ? '30' : 'mid'; }
+  if (k === 'len' && saved) { $(k).value = saved; if (!$(k).value) $(k).value = '30'; }
   $(k).addEventListener('change', () => {
-    store.set(k, $(k).value);
+    store.set(skey(k), $(k).value);
     if (st.i >= 0) finish('구성을 바꿨어요. 재생을 누르면 처음부터 시작해요.');
     build();
     if (k === 'len' && !attachVoices()) $('makeState').textContent = '연장 방송에는 이야기 꼭지가 늘어나요. 재생하거나 「목소리 만들기」를 누르면 새 꼭지만 더 만듭니다.';
@@ -879,25 +905,39 @@ async function restoreVoices() {        // 전에 만든 목소리가 있으면 
 }
 async function loadEpisode(date) {
   try {
-    const r = await fetch(`episodes/${date}.json`, {cache: 'no-cache'});
+    const r = await fetch(`episodes/${CH}/${date}.json`, {cache: 'no-cache'});
     if (!r.ok) throw new Error(r.status);
-    EP = await r.json();
+    EP = await r.json(); EP.channel = EP.channel || CH;
   } catch (e) { $('nowLabel').textContent = '방송 대본을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.'; return; }
   TALK = Object.fromEntries(EP.talks.map(t => [t.key, t]));
   if (st.i >= 0) finish('다른 회로 바꿨어요. 재생을 누르면 처음부터 시작해요.');
   build();
-  showTalk(prog[0], '재생을 누르면 오프닝부터 시작해요');
+  showTalk(prog[0], '재생을 누르면 시작해요');
   restoreVoices();
 }
 $('past').addEventListener('click', e => { const b = e.target.closest('button[data-date]'); if (b && (!EP || b.dataset.date !== EP.date)) loadEpisode(b.dataset.date); });
-(async () => {
+async function loadChannel() {
+  document.documentElement.dataset.ch = CH;
+  document.querySelectorAll('.bandsw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ch === CH)));
+  loadTempo();
   const now = new Date(Date.now() - 5 * 3600e3);          // 새벽 5시 전에는 어젯밤 방송
   const today = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Seoul'}).format(now);
-  try { const r = await fetch('episodes/index.json', {cache: 'no-cache'}); INDEX = await r.json(); } catch (e) { INDEX = []; }
+  try { const r = await fetch(`episodes/${CH}/index.json`, {cache: 'no-cache'}); INDEX = r.ok ? await r.json() : []; } catch (e) { INDEX = []; }
   INDEX.sort((a, b) => b.date.localeCompare(a.date));
   const pick = INDEX.find(e => e.date <= today) || INDEX[INDEX.length - 1];
-  if (pick) loadEpisode(pick.date); else $('nowLabel').textContent = '아직 방송이 없어요.';
-})();
+  if (pick) return loadEpisode(pick.date);
+  EP = null; prog = []; renderDial(); renderList(); $('script').innerHTML = ''; $('src').innerHTML = '';
+  $('nowText').innerHTML = ''; $('song').hidden = true; $('nowText').hidden = false;
+  $('sub').textContent = `RADIODIO · ${CH === 'drive' ? 'Drive' : 'Night'}`;
+  $('nowLabel').textContent = '아직 이 채널의 방송이 없어요. 첫 회가 올라오면 여기서 바로 들을 수 있어요.';
+}
+document.querySelectorAll('.bandsw button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.ch === CH) return;
+  if (st.i >= 0) finish('채널을 바꿨어요. 재생을 누르면 처음부터 시작해요.');
+  CH = b.dataset.ch; store.set('channel', CH);
+  loadChannel();
+}));
+loadChannel();
 }
 </script>
 </body>
