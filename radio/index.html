@@ -275,6 +275,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="tempo.js"></script>
+<script src="clip.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -797,7 +798,11 @@ async function scanDir() {
   $('pickState').textContent = `「${dir.name}」 폴더에서 곡을 찾는 중…`;
   const found = [], list = [];
   try { await walk(dir, '', found, 0); } catch (e) { $('pickState').textContent = '음악 폴더를 읽지 못했어요. 다시 골라 주세요.'; return; }
-  for (const it of found) { try { list.push({path: it.path, fh: it.fh, file: await it.fh.getFile()}); } catch (e) {} }
+  $('pickState').textContent = `「${dir.name}」 폴더 · 곡 ${found.length}개를 확인하는 중…`;
+  for (let i = 0; i < found.length; i += 32) {          // 파일 정보는 여러 개씩 한꺼번에
+    const got = await Promise.all(found.slice(i, i + 32).map(it => it.fh.getFile().then(file => ({path: it.path, fh: it.fh, file}), () => null)));
+    got.forEach(x => x && list.push(x));
+  }
   await useFiles(list, true, dir.name);
 }
 // 이미 잰 곡은 바로 쓰고, 새 곡만 뒤에서 잰다
@@ -810,38 +815,66 @@ async function useFiles(list, persistent, folderName) {
   }
   mine.forEach(t => t.url && URL.revokeObjectURL(t.url));
   mine = []; const todo = [];
+  const savedAll = await savedTracks();                 // 잰 값은 한 번에 읽어 둔다(곡마다 따로 묻지 않음)
   for (const it of list) {
     const key = `${it.path}|${it.file.size}|${it.file.lastModified}`;
     const t = {...nameOf(it.file.name), key, fh: it.fh || null, f: it.fh ? null : it.file};
     if (!it.fh) t.url = URL.createObjectURL(it.file);
-    const saved = await idbS('tracks', 'readonly', q => q.get(key));
+    const saved = savedAll.get(key);
     if (saved) Object.assign(t, saved); else todo.push(t);
     mine.push(t);
   }
+  for (let i = todo.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [todo[i], todo[j]] = [todo[j], todo[i]]; }   // 여러 가수·앨범이 고루 먼저 잡히게
   build();
   const head = (folderName ? `「${folderName}」 폴더 · ` : '') + `곡 ${mine.length}개`;
   $('pickState').textContent = head + (todo.length ? ` · 새 곡 ${todo.length}개를 재는 중…` : ' · 모두 재 두었어요.');
   measure(todo, head, persistent);
 }
+async function savedTracks() {
+  const d = await db, m = new Map();
+  if (!d) return m;
+  return new Promise(res => {
+    try {
+      const q = d.transaction('tracks', 'readonly').objectStore('tracks').openCursor();
+      q.onsuccess = () => { const c = q.result; if (c) { m.set(c.key, c.value); c.continue(); } else res(m); };
+      q.onerror = () => res(m);
+    } catch (e) { res(m); }
+  });
+}
+// 방송 하나를 채울 만큼 쟀는지(견본 곡 없이, 길이가 3분 안쪽으로 맞음)
+const showReady = () => EP && info && !info.sample && prog.length && Math.abs(talkSec() + info.songSec - +$('len').value * 60) < 180;
 async function measure(todo, head, persistent) {
   const run = ++measuring;
-  const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
-  for (let k = 0; k < todo.length; k++) {
-    if (run !== measuring) return;                 // 새로 고르면 앞의 일은 멈춤
-    const t = todo[k];
-    $('pickState').textContent = `${head} · 새 곡 재는 중 ${k + 1}/${todo.length}`;
+  let ready = false, done = 0, next = 0;
+  const t0 = Date.now();
+  const show = () => {
+    const eta = done >= 6 ? Math.ceil((Date.now() - t0) / done * (todo.length - done) / 60000) : 0;
+    $('pickState').textContent = `${head} · ` + (ready ? `오늘 방송은 준비됐어요. 나머지 곡은 뒤에서 재는 중 ${done}/${todo.length}` : `새 곡 재는 중 ${done}/${todo.length}`) +
+      (eta > 1 ? ` (약 ${eta}분 남음)` : '');
+  };
+  const one = async t => {
     try {
       const file = t.f || await t.fh.getFile();
-      const buf = await file.arrayBuffer();
-      Object.assign(t, tagsOf(buf));
-      const ab = await new AC(1, 2, 11025).decodeAudioData(buf);
-      Object.assign(t, Tempo.analyze(ab.getChannelData(0), ab.sampleRate), {dur: ab.duration});
+      const r = await Clip.read(file);             // 곡 전체가 아니라 빠르기를 재는 1분만 풀어 잰다
+      Object.assign(t, tagsOf(r.head.buffer), Tempo.analyze(r.x, r.sr, {clip: r.clip}), {dur: r.dur});
     } catch (err) { t.err = true; }
     delete t.f;
     await idbS('tracks', 'readwrite', q => q.put(slim(t), t.key));
-    if (k % 10 === 9) build();
-    await new Promise(r => setTimeout(r, 20));
-  }
+  };
+  // 두 곡씩 함께 잰다: 한 곡을 푸는 동안(브라우저가 다른 스레드에서) 다른 곡의 빠르기를 계산
+  const lane = async () => {
+    while (next < todo.length && run === measuring) {
+      await one(todo[next++]);
+      done++;
+      if (run !== measuring) return;
+      if (!ready && (done < 40 || done % 5 === 0)) { build(); ready = showReady(); }   // 방송을 채울 때까지는 자주 다시 짬
+      else if (done % 25 === 0) build();
+      show();
+      await new Promise(r => setTimeout(r, st.playing ? 300 : 10));   // 방송 중에는 천천히
+    }
+  };
+  show();
+  await Promise.all([lane(), lane()]);
   if (run !== measuring) return;
   build();
   const ok = mine.filter(t => t.bpm && !t.err).length, bad = mine.filter(t => t.err).length;
