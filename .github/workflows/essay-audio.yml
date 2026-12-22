@@ -33,6 +33,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main     # 예약 실행이 늦게 돌아도 방금 만든 음성까지 있는 상태에서 시작
 
       - uses: actions/setup-python@v5
         with:
