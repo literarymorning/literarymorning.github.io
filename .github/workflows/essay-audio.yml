@@ -13,6 +13,11 @@ on:
   schedule:
     - cron: '20 8 * * *'
   workflow_dispatch:
+    inputs:
+      backfill:
+        description: '지난 글 바꾸기에 쓸 제미나이 요청 수(비우면 자동)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -51,6 +56,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TTS_MODE: ${{ github.event_name == 'push' && 'new' || 'all' }}
           TTS_CACHE: .tts-cache
+          BACKFILL: ${{ github.event.inputs.backfill }}
         run: python3 tools/essay_audio.py
 
       - name: 조각 보관
