@@ -342,6 +342,9 @@ class Gemini:
                 return data, cand.get('finishReason')
             msg = ((j.get('error') or {}).get('message') or body)[:300]
             if code == 429:
+                # 어느 한도인지(하루·1분, 요청·토큰)와 그 값을 기록에 남긴다
+                lim = re.findall(r'"(quotaId|quotaValue|quotaMetric|model|retryDelay)":\s*"([^"]+)"', body)
+                print('  429 한도:', ' · '.join(f'{k}={v}' for k, v in lim) or body[:600].replace('\n', ' '), flush=True)
                 if re.search(r'per.?day|PerDay|daily', body, re.I):
                     self.out_for_day = True
                     raise QuotaDay(msg)
