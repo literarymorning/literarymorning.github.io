@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Literary Morning</title>
-<meta name="description" content="월·수·금 아침에는 공모·당선·지원금·신간·칼럼·이슈·해외 문학 소식을, 화·목·토 아침에는 소설 한 편의 공간을 읽는 비평을, 일요일 아침에는 작가 한 사람을 읽는 작가론을 싣는 문학 조간.">
+<meta name="description" content="월·수·금 아침에는 공모·당선·지원금·신간·칼럼·이슈·해외 문학 소식을, 토요일 아침에는 소설 한 편의 공간을 읽는 비평을, 일요일 아침에는 작가 한 사람을 읽는 작가론을 싣는 문학 조간.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Literary Morning">
-<meta property="og:description" content="월·수·금 아침 문학 소식(소설 공모와 당선 결과, 지원금·레지던시, 신간, 칼럼, 문단 이슈, 해외 문학)과 화·목·토 아침 '공간으로 읽는 소설', 일요일 아침 작가론 '이 작가가 궁금하다'.">
+<meta property="og:description" content="월·수·금 아침 문학 소식(소설 공모와 당선 결과, 지원금·레지던시, 신간, 칼럼, 문단 이슈, 해외 문학)과 토요일 아침 '공간으로 읽는 소설', 일요일 아침 작가론 '이 작가가 궁금하다'.">
 <meta name="theme-color" content="#2f4a3a">
 <link rel="icon" type="image/png" href="icons/favicon-64.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -553,7 +553,7 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
   .jump-btn { align-self: center; }
 }
 
-/* 공간으로 읽는 소설: 화·목·토 아침의 비평 한 편. 지면 한 장을 통째로 쓰는 긴 글 */
+/* 공간으로 읽는 소설: 토요일 아침의 비평 한 편. 지면 한 장을 통째로 쓰는 긴 글 */
 .essay { display: flex; flex-direction: column; gap: 22px; }
 .essay > * { max-width: none; box-sizing: border-box; }
 .essay-work {
@@ -1639,7 +1639,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   var months = {};
   var latestFull = null;
 
-  /* 공간으로 읽는 소설: 화·목·토 아침의 비평(장편은 3부 연재). 글은 essays/YYYY-MM-DD.json, 주소는 #essay-YYYY-MM-DD */
+  /* 공간으로 읽는 소설: 토요일 아침의 비평(장편은 2부 연재, 2026-12 『천 마리 학』까지는 3부). 글은 essays/YYYY-MM-DD.json, 주소는 #essay-YYYY-MM-DD */
   var ESSAY_LABEL = "공간으로 읽는 소설";
   /* 이 작가가 궁금하다: 일요일 아침의 작가론. 글은 authors/YYYY-MM-DD.json, 주소는 #author-YYYY-MM-DD */
   var AUTHOR_LABEL = "이 작가가 궁금하다";
@@ -1652,7 +1652,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     return "제" + n + "회";
   }
   var CORNERS = {
-    space: { label: ESSAY_LABEL, dir: "essays/", prefix: "essay-", note: "화·목·토 아침, 소설 한 편을 골라 공간의 배치와 쓰임과 변화가 인물의 욕망과 관계를 어떻게 움직이는지 읽습니다. 장편은 세 부로 나누어 화·목·토에 잇달아 싣습니다. 장면과 인용은 모두 아래에 밝힌 판본에서 확인했습니다." },
+    space: { label: ESSAY_LABEL, dir: "essays/", prefix: "essay-", note: "토요일 아침, 소설 한 편을 골라 공간의 배치와 쓰임과 변화가 인물의 욕망과 관계를 어떻게 움직이는지 읽습니다. 장편은 두 부로 나누어 두 주에 걸쳐 싣습니다. 장면과 인용은 모두 아래에 밝힌 판본에서 확인했습니다." },
     author: { label: AUTHOR_LABEL, dir: "authors/", prefix: "author-", note: "일요일 아침, 작가 한 사람을 골라 대표작을 함께 읽으며 그 작품 세계를 작가론으로 짚습니다. 장면과 인용은 아래에 밝힌 판본에서 확인했고, 판본을 읽지 못한 작품은 평론과 자료로만 다룹니다." }
   };
   function cornerOf(x) { return CORNERS[(x && x.corner) || "space"] || CORNERS.space; }
@@ -2157,7 +2157,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       return a.kind === b.kind ? 0 : (a.kind === "issue" ? -1 : 1);
     });
     if (!timeline.length) {
-      renderNoData("첫 호를 기다리고 있습니다", "월·수·금 아침에는 문학 소식이, 화·목·토 아침에는 공간으로 읽는 소설이, 일요일 아침에는 이 작가가 궁금하다가 이 자리에 올라옵니다.");
+      renderNoData("첫 호를 기다리고 있습니다", "월·수·금 아침에는 문학 소식이, 토요일 아침에는 공간으로 읽는 소설이, 일요일 아침에는 이 작가가 궁금하다가 이 자리에 올라옵니다.");
       return;
     }
     var fresh = seenBefore ? timeline.filter(function (i) { return i.date > seenBefore; }).length : 0;

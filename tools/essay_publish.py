@@ -33,11 +33,11 @@ for r in refs:
 sr = meta.get('series')
 if sr:
     need(isinstance(sr, dict) and re.fullmatch(r'[a-z0-9][a-z0-9-]{2,60}', str(sr.get('id', ''))), 'series.id는 영문 소문자·숫자·하이픈(예: great-gatsby)')
-    need(sr.get('of') == 3 and sr.get('part') in (1, 2, 3), 'series.part는 1~3, series.of는 3')
+    need(sr.get('of') == 2 and sr.get('part') in (1, 2), 'series.part는 1~2, series.of는 2')
     need(sr.get('title') and sr.get('range'), 'series에 title(예: 『위대한 개츠비』 읽기)과 range(이번 부가 다루는 범위, 예: 1~3장)가 있어야 함')
     need(w.get('form') == '장편소설', '연재(series)는 장편소설만')
 else:
-    need(w.get('form') != '장편소설', '장편소설은 series(3부 연재)로만 싣는다')
+    need(w.get('form') != '장편소설', '장편소설은 series(2부 연재)로만 싣는다')
 q = meta.get('quote')
 if q:
     need(isinstance(q, dict) and q.get('text') and len(q['text']) <= 150 and https(q.get('url')), 'quote는 {text(150자 이내), author, work, url(https)}')

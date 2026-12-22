@@ -7,7 +7,7 @@
 #   나중 실행에서 제미나이로 바꾼다.
 # - 실행 방식(TTS_MODE): 'new'(글이 올라올 때) — 음성이 없거나 원고가 바뀐 글만 만든다.
 #   'all'(매일 한도 초기화 직후·수동 실행) — 그다음 edge 목소리로 남아 있는 지난 글을 최근 것부터 제미나이로 바꾼다.
-#   다음 날 아침이 새 글 날(화·목·토)이면 그 몫(RESERVE번)을 남기고 쓴다(backfill_budget).
+#   다음 날 아침이 새 글 날(토요일)이면 그 몫(RESERVE번)을 남기고 쓴다(backfill_budget).
 # - 만든 조각(wav)은 TTS_CACHE에 두어(워크플로가 actions/cache로 다음 실행에 넘김) 한도에 걸려 멈춘 글도 이어 만든다.
 # - 만든 파일은 audio/YYYY-MM-DD.mp3 에 두고(사이트가 audio/mpeg로 내보내 휴대폰에서 바로 재생됨), 글 파일에 audio 정보를 적는다.
 # - 사이트 용량(1GB)을 넘지 않게 최근 KEEP편만 audio/에 두고, 그보다 오래된 파일은 저장소 릴리스(audio-archive)로 옮긴다.
@@ -28,7 +28,7 @@ PITCH = '+0Hz'
 PACING = 'v2'
 PAUSE = 0.7          # v1: 문단 사이 쉼(초)
 BITRATE = '32k'      # 말소리용 단일 채널. 15분에 약 3.6MB
-KEEP = 45            # audio/에 남겨 둘 최근 편수(약 석 달)
+KEEP = 45            # audio/에 남겨 둘 최근 편수(주 1회면 열 달 남짓)
 TAG = 'audio-archive'
 REPO = os.environ.get('GITHUB_REPOSITORY', 'literarymorning/literarymorning.github.io')
 
@@ -49,7 +49,7 @@ GEMINI_BITRATE = '48k'
 CHUNK_GAP = 1.4              # 조각 사이 쉼(초). 조각은 늘 문단 끝에서 나뉜다
 DAILY = int(os.environ.get('GEMINI_DAILY', '10'))         # 하루 무료 한도
 RESERVE = 4                  # 새 글이 올라올 아침 몫으로 남겨 둘 요청 수(한 편 3번 + 다시 만들기 1번)
-ESSAY_DAYS = {1, 3, 5}       # 화·목·토(월=0) 아침에 새 글
+ESSAY_DAYS = {5}             # 토요일(월=0) 아침에 새 글
 CACHE = os.environ.get('TTS_CACHE', '.tts-cache')
 MODE = os.environ.get('TTS_MODE', 'all')
 
