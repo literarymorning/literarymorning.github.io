@@ -53,6 +53,15 @@ ESSAY_DAYS = {5}             # 토요일(월=0) 아침에 새 글
 CACHE = os.environ.get('TTS_CACHE', '.tts-cache')
 MODE = os.environ.get('TTS_MODE', 'all')
 
+# ---------- 시그널 음악 ----------
+# 낭독 앞뒤에 붙이는 여는·닫는 음악. 완성된 mp3에 섞으므로 목소리를 다시 만들지 않는다(제미나이 한도와 상관없음).
+# 글 파일의 audio.signal이 없는 음성에만 한 번 붙인다. 이미 붙은 파일에는 다시 붙이지 않으므로, 음악을 바꾸면 그 뒤에 만든 음성부터 바뀐다.
+SIGNAL = 'v1'
+SIGNAL_OPEN = 'tools/signal/space-open.mp3'
+SIGNAL_CLOSE = 'tools/signal/space-close.mp3'
+SIGNAL_LEAD = 4.2            # 여는 음악이 끝나기 몇 초 전에 낭독 파일이 시작할지(잦아드는 음악 위로 목소리가 들어온다. 파일 앞 0.6초는 쉼)
+SIGNAL_UNDER = 3.0           # 닫는 음악이 마지막 말 밑에서 떠오르기 시작하는 때(말이 끝나기 몇 초 전)
+
 failed = []
 
 
@@ -482,8 +491,49 @@ def has_file(e):
     return str(a.get('url', '')).startswith('https://') or os.path.exists(f"audio/{e['date']}.mp3")
 
 
+def add_signal(local):
+    """낭독 mp3의 앞뒤에 시그널 음악을 섞는다. 실패하면 원래 파일을 그대로 둔다."""
+    out = local + '.sig.mp3'
+    try:
+        start = wav_seconds(SIGNAL_OPEN) - SIGNAL_LEAD
+        n = wav_seconds(local)
+        if start <= 0 or n <= 0 or wav_seconds(SIGNAL_CLOSE) <= 0:
+            raise RuntimeError('소리 길이를 읽지 못함')
+        a, b = round(start * 1000), round((start + n - 1.5 - SIGNAL_UNDER) * 1000)   # 낭독 끝 1.5초는 쉼
+        fmt = 'aresample=24000,aformat=sample_fmts=fltp:channel_layouts=mono'
+        run('ffmpeg', '-loglevel', 'error', '-y', '-i', local, '-i', SIGNAL_OPEN, '-i', SIGNAL_CLOSE, '-filter_complex',
+            f'[0:a]{fmt},adelay={a}[v];[1:a]{fmt}[o];[2:a]{fmt},adelay={b}[c];'
+            '[v][o][c]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95:level=0[m]',
+            '-map', '[m]', '-map_metadata', '0', '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', GEMINI_BITRATE, out)
+        os.replace(out, local)
+        return True
+    except Exception as err:
+        print('  시그널을 붙이지 못함', local, err, file=sys.stderr, flush=True)
+        failed.append(f'{local} 시그널: {str(err)[:200]}')
+        return False
+    finally:
+        if os.path.exists(out):
+            os.remove(out)
+
+
+def signal_past(items):
+    """시그널이 없는 지난 음성(audio/에 있는 것)에 붙인다."""
+    for p, e in items:
+        a = e.get('audio') or {}
+        local = f"audio/{e['date']}.mp3"
+        if a.get('url') != local or a.get('signal') or not os.path.exists(local):
+            continue
+        if add_signal(local):
+            a.update(seconds=seconds(local), bytes=os.path.getsize(local), signal=SIGNAL)
+            save(p, e)
+            print('시그널', local, a['seconds'], '초', flush=True)
+
+
 def set_audio(p, e, local, engine, voice, h):
+    sig = add_signal(local)
     e['audio'] = {'url': local, 'seconds': seconds(local), 'bytes': os.path.getsize(local), 'engine': engine, 'voice': voice, 'hash': h}
+    if sig:
+        e['audio']['signal'] = SIGNAL
     save(p, e)
     print('완료', local, engine, voice, e['audio']['seconds'], '초', e['audio']['bytes'], 'B', flush=True)
 
@@ -598,6 +648,7 @@ def main():
         left = sum(1 for _, e in items if (e.get('audio') or {}).get('engine') != 'gemini')
         print(f'edge 목소리로 남은 글: {left}편', flush=True)
     prune_cache()
+    signal_past(items)
 
     # 오래된 음성은 릴리스로 옮긴다
     old = sorted(glob.glob('audio/*.mp3'), reverse=True)[KEEP:]
