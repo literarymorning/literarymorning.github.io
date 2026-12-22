@@ -1141,7 +1141,8 @@
    "author": "김멜라",
    "url": "https://munjang.or.kr/board.es?act=view&bid=0003&list_no=2213&mid=a20101000000",
    "year": 2019,
-   "checked": "2026-12-11"
+   "checked": "2026-12-23",
+   "featured": "2026-12-23"
   },
   {
    "id": "munjang-2163",
@@ -1162,7 +1163,8 @@
    "url": "https://www.guernicamag.com/go-for-it/",
    "year": 2026,
    "originalLanguage": "일본어",
-   "checked": "2026-12-14"
+   "checked": "2026-12-23",
+   "featured": "2026-12-23"
   },
   {
    "id": "guernica-running",
@@ -1220,6 +1222,69 @@
    "url": "https://www.guernicamag.com/nairs-nightmares/",
    "year": 2026,
    "checked": "2026-12-18"
+  },
+  {
+   "id": "munjang-114281",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "쿨 하트 웜 헤드",
+   "author": "김근희",
+   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&list_no=114281&act=view",
+   "year": 2026,
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "munjang-114282",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "크눔",
+   "author": "김세정",
+   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&list_no=114282&act=view",
+   "year": 2026,
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "munjang-114283",
+   "side": "국내",
+   "source": "문장웹진",
+   "title": "워크인 게스트",
+   "author": "이정원",
+   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&list_no=114283&act=view",
+   "year": 2026,
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "wwb-squash-blossom-fritters-lahiri-sinha",
+   "side": "해외",
+   "source": "Words Without Borders",
+   "title": "Squash Blossom Fritters",
+   "author": "Kallol Lahiri",
+   "url": "https://wordswithoutborders.org/read/article/2026-12/squash-blossom-fritters-lahiri-sinha/",
+   "year": 2026,
+   "originalLanguage": "벵골어",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "wwb-from-station-to-station-tavares-kawasaki-driver",
+   "side": "해외",
+   "source": "Words Without Borders",
+   "title": "From Station to Station",
+   "author": "Rafaela Tavares Kawasaki",
+   "url": "https://wordswithoutborders.org/read/article/2026-12/from-station-to-station-tavares-kawasaki-driver/",
+   "year": 2026,
+   "originalLanguage": "포르투갈어",
+   "checked": "2026-12-23"
+  },
+  {
+   "id": "wwb-red-devil-dazo-bengan",
+   "side": "해외",
+   "source": "Words Without Borders",
+   "title": "Red Devil",
+   "author": "R. Joseph Dazo",
+   "url": "https://wordswithoutborders.org/read/article/2026-11/red-devil-dazo-bengan/",
+   "year": 2026,
+   "originalLanguage": "세부아노어",
+   "checked": "2026-12-23"
   }
  ]
 }

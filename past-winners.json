@@ -592,17 +592,19 @@
    "links": [
     {
      "label": "당선작 읽기",
-     "url": "https://knnews.co.kr/news/articleView.php?idxno=1450301&gubun="
+     "url": "https://www.knnews.co.kr/news/articleView.php?idxno=1450301"
     },
     {
      "label": "당선 소감",
-     "url": "https://knnews.co.kr/news/articleView.php?idxno=1450306&gubun="
+     "url": "https://www.knnews.co.kr/news/articleView.php?idxno=1450306"
     },
     {
      "label": "심사평",
      "url": "https://knnews.co.kr/news/articleView.php?idxno=1450307&gubun="
     }
-   ]
+   ],
+   "checked": "2026-12-23",
+   "featured": "2026-12-23"
   },
   {
    "id": "2025-경상일보-단편소설",
