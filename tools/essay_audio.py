@@ -6,7 +6,8 @@
 # - 제미나이를 쓸 수 없으면(키 없음, 하루 한도 다 씀, 오류) 예전처럼 edge-tts(마이크로소프트 음성)로 만들어 글에 소리가 빠지지 않게 하고,
 #   나중 실행에서 제미나이로 바꾼다.
 # - 실행 방식(TTS_MODE): 'new'(글이 올라올 때) — 음성이 없거나 원고가 바뀐 글만 만든다.
-#   'all'(매일 한도 초기화 직후·수동 실행) — 그다음 edge 목소리로 남아 있는 지난 글을 최근 것부터 제미나이로 바꾼다.
+#   'all'(매일 한도 초기화 직후·수동 실행) — 그다음 edge 목소리로 남아 있는 지난 글을 오래된 것부터(1회부터, 2026-12-23 운영자 요청) 제미나이로 바꾼다.
+#   한 편을 다 만들 횟수가 안 남아도 남은 만큼 조각을 만들어 보관해 두고 다음 실행에서 잇는다.
 #   다음 날 아침이 새 글 날(토요일)이면 그 몫(RESERVE번)을 남기고 쓴다(backfill_budget).
 # - 만든 조각(wav)은 TTS_CACHE에 두어(워크플로가 actions/cache로 다음 실행에 넘김) 한도에 걸려 멈춘 글도 이어 만든다.
 # - 만든 파일은 audio/YYYY-MM-DD.mp3 에 두고(사이트가 audio/mpeg로 내보내 휴대폰에서 바로 재생됨), 글 파일에 audio 정보를 적는다.
@@ -286,6 +287,7 @@ class Gemini:
         self.last = 0.0
         self.requests = 0       # 이번 실행에서 한도에 잡힌(소리를 받은) 요청 수
         self.out_for_day = False
+        self.cap = None         # 이번 실행에서 더 쓰지 않을 요청 수(지난 글 바꾸기)
 
     def _wait(self):
         d = self.last + GEMINI_GAP - time.time()
@@ -319,6 +321,8 @@ class Gemini:
 
     def say(self, text, voice, style):
         """한 조각을 읽혀 (wav 바이트, finishReason)을 돌려준다."""
+        if self.cap is not None and self.requests >= self.cap:
+            raise QuotaDay("이번 실행에 쓰기로 한 횟수를 다 씀")
         net = 0
         minute = 0
         while True:
@@ -632,19 +636,18 @@ def main():
             continue
         try_edge(p, e, local)
 
-    # 2) 지난 글을 제미나이로 바꾸기('all' 실행에서만, 최근 글부터, 정한 횟수 안에서 끝낼 수 있는 글만)
+    # 2) 지난 글을 제미나이로 바꾸기('all' 실행에서만, 오래된 글부터, 정한 횟수까지. 다 못 만든 글은 조각을 보관해 다음 실행에서 잇는다)
     if g and MODE == 'all' and later:
         start = g.requests
         budget = backfill_budget()
         print(f'지난 글 바꾸기: 이번에 {budget}번까지', flush=True)
-        for p, e in later:
-            if g.out_for_day:
-                break
-            need = gemini_need(e)
-            if g.requests - start + need > budget:
-                print(f"지난 글 바꾸기는 여기까지(이번 실행 {g.requests - start}번, 다음 글 {e['date']}에 {need}번 필요)", flush=True)
+        g.cap = start + budget
+        for p, e in sorted(later, key=lambda x: x[1]['date']):
+            if g.out_for_day or (g.requests >= g.cap and gemini_need(e)):
                 break
             try_gemini(g, p, e, f"audio/{e['date']}.mp3")
+        g.cap = None
+        print(f'지난 글 바꾸기에 {g.requests - start}번 씀', flush=True)
         left = sum(1 for _, e in items if (e.get('audio') or {}).get('engine') != 'gemini')
         print(f'edge 목소리로 남은 글: {left}편', flush=True)
     prune_cache()
