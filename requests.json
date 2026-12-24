@@ -2427,7 +2427,8 @@
    },
    "requestedAt": "2026-12-07",
    "notBefore": "2026-12-25",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2026-12-25"
   },
   {
    "topic": "추리소설가 열전 ⑤ 레이먼드 챈들러",
