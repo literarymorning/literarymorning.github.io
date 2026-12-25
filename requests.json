@@ -68,7 +68,7 @@
   {
    "name": "엘레나 페란테",
    "hint": "Elena Ferrante. 이탈리아 소설가(필명), 『나의 눈부신 친구』 등 나폴리 4부작, 『버려진 사랑』",
-   "requestedAt": "2026-12-06",
+   "requestedAt": "2026-12-05",
    "status": "pending",
    "queueNote": "사용자 요청으로 순서 조정(실제 요청일 2026-12-21)"
   },
@@ -89,8 +89,9 @@
   {
    "name": "앤드루 포터",
    "hint": "Andrew Porter. 미국 소설가, 소설집 『빛과 물질에 관한 이론』(플래너리 오코너상) 『사라진 것들』, 장편 『어떤 날들』 『상상 속의 삶』. 같은 이름의 다른 인물(음악 평론가 등)과 혼동하지 않는다",
-   "requestedAt": "2026-12-25",
-   "status": "pending"
+   "requestedAt": "2026-12-06",
+   "status": "pending",
+   "queueNote": "사용자 요청으로 순서 조정(실제 요청일 2026-12-25)"
   }
  ],
  "featuresAbout": "'특집' 요청 대기열. 아침 발행 작업이 status가 pending이고 notBefore가 없거나 오늘 이하인 요청 가운데 requestedAt이 가장 이른 한 건을 그날 호 '특집' 꼭지(id feature)로 싣고 done으로 바꾼다. 처리 방법은 tools/feature-guide.md. prepared가 있으면 미리 써 둔 원고이므로 그대로 싣고 새 진전만 덧붙인다.",
