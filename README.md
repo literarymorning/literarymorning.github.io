@@ -8,7 +8,7 @@
 - `issues/YYYY-MM.json` 한 달치 호를 날짜별로 묶은 파일
 - `requests.json` ‘이 작가가 궁금하다’(일요일 작가론, 초기 1~5회는 호 안의 특집) 요청 대기열과 특집 요청 대기열
 - `craft-log.json` 화·금 ‘쓰는 사람’ 꼭지(창작 에세이·인터뷰)의 출처 목록과 소개한 글 기록
-- `essays.json` ‘공간으로 읽는 소설’ 목록과 독자 요청, `essays/YYYY-MM-DD.json` 글 전문(본문·핵심 논점·낭독용 원고·참고문헌), `audio/` 낭독 mp3
+- `essays.json` ‘공간으로 읽는 소설’ 목록과 독자 요청, `essays/YYYY-MM-DD.json` 글 전문(본문·핵심 논점·낭독용 원고·참고문헌), `audio/` 낭독 mp3(작가론은 `author-날짜.mp3`)
 
 ## 공간으로 읽는 소설
 

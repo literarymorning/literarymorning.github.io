@@ -3,6 +3,8 @@
 import json, os, re, sys
 R = os.environ.get('R', '/home/claude/site'); T = os.environ.get('T', '/home/claude/author')
 errs, warns = [], []
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from readaloud import check as check_read
 def need(ok, msg):
     if not ok: errs.append(msg)
 def isdate(s): return isinstance(s, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', s) is not None
@@ -76,6 +78,12 @@ elif body and not 10000 <= nbody <= 16000: warns.append(f'본문 {nbody}자 (권
 nq = sum(len(b.get('q', '')) for s in body for b in s['blocks'])
 if body and nq > nbody * 0.08: warns.append(f'인용 {nq}자가 본문의 {round(nq * 100 / nbody)}% — 저작권이 살아 있는 작품은 작품마다 한 번, 15어절 미만')
 
+rp = f'{T}/read-aloud.txt'
+ra, e2, w2 = check_read(open(rp, encoding='utf-8').read() if os.path.exists(rp) else '', '이 작가가 궁금하다.')
+errs += e2; warns += w2
+nar = meta.get('narrator')
+need(nar in ('남성', '여성'), "meta.json에 narrator('남성' 또는 '여성')가 있어야 함 — 작가의 성별로 낭독 목소리를 고른다(지침 4-1장)")
+
 ap = f'{R}/authors.json'
 lst = json.load(open(ap, encoding='utf-8')) if os.path.exists(ap) else {'about': '이 작가가 궁금하다 — 일요일 아침의 작가론 목록. 글 전체는 authors/YYYY-MM-DD.json.', 'essays': []}
 items = [x for x in lst.get('essays', []) if x.get('date') != meta.get('date')]
@@ -86,11 +94,16 @@ no = max([x.get('no', 0) for x in items] + [prior]) + 1
 if errs:
     print('고칠 곳:'); [print(' -', e) for e in errs]; sys.exit(1)
 out = {'date': meta['date'], 'no': no, 'generatedAt': meta['generatedAt'], 'title': meta['title'], 'dek': meta['dek'],
-       'writer': w, 'editions': eds}
+       'writer': w, 'editions': eds, 'narrator': nar}
 for k in ('editionNote', 'quote'):
     if meta.get(k): out[k] = meta[k]
-out.update({'body': body, 'readingList': rl, 'points': pts, 'references': refs, 'tags': meta.get('tags', []),
-            'stats': {'bodyChars': nbody}})
+out.update({'body': body, 'readingList': rl, 'points': pts, 'readAloud': ra, 'references': refs, 'tags': meta.get('tags', []),
+            'stats': {'bodyChars': nbody, 'readChars': len(ra)}})
+# 낭독용 원고가 그대로면 이미 만든 음성 정보를 이어받는다(바뀌었으면 GitHub Actions가 다시 만든다)
+try:
+    prev = json.load(open(f'{R}/authors/{meta["date"]}.json', encoding='utf-8'))
+    if prev.get('audio') and prev.get('readAloud') == ra and prev.get('narrator') == nar: out['audio'] = prev['audio']
+except (OSError, ValueError): pass
 os.makedirs(f'{R}/authors', exist_ok=True)
 json.dump(out, open(f'{R}/authors/{meta["date"]}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 entry = {'date': meta['date'], 'no': no, 'title': meta['title'], 'dek': meta['dek'], 'author': w['name'],
@@ -101,4 +114,4 @@ json.dump(lst, open(ap, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for f in (ap, f'{R}/authors/{meta["date"]}.json'): json.load(open(f, encoding='utf-8'))
 size = os.path.getsize(f'{R}/authors/{meta["date"]}.json')
 for x in warns: print('주의:', x)
-print(f'ok 이 작가가 궁금하다 제{no}회 {meta["date"]} {w["name"]} 본문 {nbody}자, 파일 {size}B')
+print(f'ok 이 작가가 궁금하다 제{no}회 {meta["date"]} {w["name"]} 본문 {nbody}자, 낭독용 {len(ra)}자, 파일 {size}B')

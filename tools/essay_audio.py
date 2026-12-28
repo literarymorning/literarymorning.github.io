@@ -1,4 +1,4 @@
-# 공간으로 읽는 소설: essays/*.json 의 낭독용 원고(readAloud)로 mp3를 만든다. GitHub Actions(.github/workflows/essay-audio.yml)에서 실행한다.
+# 공간으로 읽는 소설(essays/*.json)과 이 작가가 궁금하다(authors/*.json)의 낭독용 원고(readAloud)로 mp3를 만든다. GitHub Actions(.github/workflows/essay-audio.yml)에서 실행한다.
 # - 목소리 1순위: 구글 제미나이 음성 합성(2026-12-21 운영자가 "제미나이가 자연스럽다"며 바꿈). 저장소 비밀값 GEMINI_API_KEY가 있을 때만 쓴다.
 #   RADIODIO와 다른 프로젝트의 키라 한도가 따로다(무료: 1분 3번, 하루 10번, 한국 시간 오후 5시 무렵 초기화).
 #   원고를 문단 경계에서 GEMINI_CHUNK자 안팎으로 나눠(한 편 약 6천 자 → 3번) 읽히고 이어 붙인다.
@@ -10,7 +10,7 @@
 #   한 편을 다 만들 횟수가 안 남아도 남은 만큼 조각을 만들어 보관해 두고 다음 실행에서 잇는다.
 #   다음 날 아침이 새 글 날(토요일)이면 그 몫(RESERVE번)을 남기고 쓴다(backfill_budget).
 # - 만든 조각(wav)은 TTS_CACHE에 두어(워크플로가 actions/cache로 다음 실행에 넘김) 한도에 걸려 멈춘 글도 이어 만든다.
-# - 만든 파일은 audio/YYYY-MM-DD.mp3 에 두고(사이트가 audio/mpeg로 내보내 휴대폰에서 바로 재생됨), 글 파일에 audio 정보를 적는다.
+# - 만든 파일은 audio/YYYY-MM-DD.mp3(작가론은 audio/author-YYYY-MM-DD.mp3) 에 두고(사이트가 audio/mpeg로 내보내 휴대폰에서 바로 재생됨), 글 파일에 audio 정보를 적는다.
 # - 사이트 용량(1GB)을 넘지 않게 최근 KEEP편만 audio/에 두고, 그보다 오래된 파일은 저장소 릴리스(audio-archive)로 옮긴다.
 # - 원고나 설정이 바뀌면(hash가 달라지면) 다시 만든다. 실패한 글은 건너뛰고 /tmp/audio_failed 에 적는다(한도에 걸린 것은 실패로 치지 않음).
 # - tools/voice_sample.py 가 이 파일의 build()·build_gemini()로 목소리 견본을 만든다.
@@ -29,7 +29,7 @@ PITCH = '+0Hz'
 PACING = 'v2'
 PAUSE = 0.7          # v1: 문단 사이 쉼(초)
 BITRATE = '32k'      # 말소리용 단일 채널. 15분에 약 3.6MB
-KEEP = 45            # audio/에 남겨 둘 최근 편수(주 1회면 열 달 남짓)
+KEEP = 45            # audio/에 남겨 둘 최근 편수(주 2회면 다섯 달 남짓, 300MB 안팎)
 TAG = 'audio-archive'
 REPO = os.environ.get('GITHUB_REPOSITORY', 'literarymorning/literarymorning.github.io')
 
@@ -50,7 +50,7 @@ GEMINI_BITRATE = '48k'
 CHUNK_GAP = 1.4              # 조각 사이 쉼(초). 조각은 늘 문단 끝에서 나뉜다
 DAILY = int(os.environ.get('GEMINI_DAILY', '10'))         # 하루 무료 한도
 RESERVE = 4                  # 새 글이 올라올 아침 몫으로 남겨 둘 요청 수(한 편 3번 + 다시 만들기 1번)
-ESSAY_DAYS = {5}             # 토요일(월=0) 아침에 새 글
+ESSAY_DAYS = {5, 6}          # 토요일(공간)·일요일(작가론) 아침에 새 글(월=0)
 CACHE = os.environ.get('TTS_CACHE', '.tts-cache')
 MODE = os.environ.get('TTS_MODE', 'all')
 
@@ -86,6 +86,18 @@ def voice_of(e):
     return VOICES.get(e.get('narrator')) or VOICES[DEFAULT_NARRATOR]
 
 
+def is_author(e):
+    return 'writer' in e
+
+
+def local_of(e):
+    return f"audio/{'author-' if is_author(e) else ''}{e['date']}.mp3"
+
+
+def corner_of(e):
+    return '이 작가가 궁금하다' if is_author(e) else '공간으로 읽는 소설'
+
+
 def narrator_of(e):
     return e.get('narrator') if e.get('narrator') in GEMINI_VOICES else DEFAULT_NARRATOR
 
@@ -95,7 +107,8 @@ def gemini_voice_of(e):
 
 
 def gemini_style_of(e):
-    return GEMINI_STYLE.format(voice=GEMINI_TONE[narrator_of(e)])
+    style = GEMINI_STYLE.format(voice=GEMINI_TONE[narrator_of(e)])
+    return style.replace('a short essay about a novel aloud', "a short essay about a novelist's work aloud") if is_author(e) else style
 
 
 def text_hash(e):
@@ -164,12 +177,12 @@ def encode(e, parts, tmp, out, bitrate, af=None):
     with open(f'{tmp}/list.txt', 'w') as fh:
         for f in parts:
             fh.write(f"file '{f}'\n")
-    title = f"공간으로 읽는 소설 제{e.get('no')}회 — {e.get('title', '')}"
+    title = f"{corner_of(e)} 제{e.get('no')}회 — {e.get('title', '')}"
     run('ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'{tmp}/list.txt',
         *(['-af', af] if af else []),
         '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', bitrate,
         '-metadata', f'title={title}', '-metadata', 'artist=The Literary Morning',
-        '-metadata', 'album=공간으로 읽는 소설', '-metadata', f"date={e['date'][:4]}", out)
+        '-metadata', f'album={corner_of(e)}', '-metadata', f"date={e['date'][:4]}", out)
 
 
 async def build(e, out, voice=None, rate=None, pitch=None, pacing=None):
@@ -487,12 +500,12 @@ def seconds(path):
 
 def save(p, e):
     with open(p, 'w', encoding='utf-8') as fh:
-        fh.write(json.dumps(e, ensure_ascii=False))
+        fh.write(json.dumps(e, ensure_ascii=False, indent=1 if is_author(e) else None))
 
 
 def has_file(e):
     a = e.get('audio') or {}
-    return str(a.get('url', '')).startswith('https://') or os.path.exists(f"audio/{e['date']}.mp3")
+    return str(a.get('url', '')).startswith('https://') or os.path.exists(local_of(e))
 
 
 def add_signal(local):
@@ -524,7 +537,7 @@ def signal_past(items):
     """시그널이 없는 지난 음성(audio/에 있는 것)에 붙인다."""
     for p, e in items:
         a = e.get('audio') or {}
-        local = f"audio/{e['date']}.mp3"
+        local = local_of(e)
         if a.get('url') != local or a.get('signal') or not os.path.exists(local):
             continue
         if add_signal(local):
@@ -615,7 +628,7 @@ def main():
     if not g:
         print('GEMINI_API_KEY가 없어 edge-tts로만 만든다', flush=True)
     items = []
-    for p in sorted(glob.glob('essays/*.json'), reverse=True):   # 최근 글부터
+    for p in sorted(glob.glob('essays/*.json') + glob.glob('authors/*.json'), key=os.path.basename, reverse=True):   # 최근 글부터
         e = json.load(open(p, encoding='utf-8'))
         if e.get('readAloud'):
             items.append((p, e))
@@ -624,7 +637,7 @@ def main():
     later = []
     for p, e in items:
         a = e.get('audio') or {}
-        local = f"audio/{e['date']}.mp3"
+        local = local_of(e)
         ok_g = g and a.get('hash') == gemini_hash(e) and has_file(e)
         ok_e = a.get('hash') == text_hash(e) and has_file(e)
         if ok_g or (not g and ok_e):
@@ -645,7 +658,7 @@ def main():
         for p, e in sorted(later, key=lambda x: x[1]['date']):
             if g.out_for_day or (g.requests >= g.cap and gemini_need(e)):
                 break
-            try_gemini(g, p, e, f"audio/{e['date']}.mp3")
+            try_gemini(g, p, e, local_of(e))
         g.cap = None
         print(f'지난 글 바꾸기에 {g.requests - start}번 씀', flush=True)
         left = sum(1 for _, e in items if (e.get('audio') or {}).get('engine') != 'gemini')
@@ -654,7 +667,7 @@ def main():
     signal_past(items)
 
     # 오래된 음성은 릴리스로 옮긴다
-    old = sorted(glob.glob('audio/*.mp3'), reverse=True)[KEEP:]
+    old = sorted(glob.glob('audio/*.mp3'), key=lambda f: f[-14:], reverse=True)[KEEP:]
     if old:
         if subprocess.run(['gh', 'release', 'view', TAG], capture_output=True).returncode != 0:
             run('gh', 'release', 'create', TAG, '--title', '공간으로 읽는 소설 음성 보관',
@@ -662,7 +675,7 @@ def main():
         for f in old:
             name = os.path.basename(f)
             run('gh', 'release', 'upload', TAG, f, '--clobber')
-            p = f'essays/{name[:-4]}.json'
+            p = f'authors/{name[7:-4]}.json' if name.startswith('author-') else f'essays/{name[:-4]}.json'
             if os.path.exists(p):
                 e = json.load(open(p, encoding='utf-8'))
                 if e.get('audio'):

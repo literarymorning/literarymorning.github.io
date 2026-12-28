@@ -1,4 +1,4 @@
-# 공간으로 읽는 소설: 글이 올라오면 낭독용 원고로 mp3를 만들어 audio/에 올린다(tools/essay_audio.py).
+# 공간으로 읽는 소설·이 작가가 궁금하다: 글이 올라오면 낭독용 원고로 mp3를 만들어 audio/에 올린다(tools/essay_audio.py).
 # 목소리는 제미나이(저장소 비밀값 GEMINI_API_KEY). 키가 없거나 하루 한도를 다 쓰면 edge-tts로 대신 만들고,
 # 매일 한도가 초기화된 직후(한국 시간 17:20) 다시 돌아 제미나이로 바꾸고, 남는 횟수로 지난 글도 오래된 것부터 바꾼다.
 name: 공간으로 읽는 소설 음성
@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - 'essays/**'
+      - 'authors/**'
       - 'tools/essay_audio.py'
       - '.github/workflows/essay-audio.yml'
   schedule:
@@ -73,9 +74,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A audio essays
+          git add -A audio essays authors
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
-          git commit -q -m "공간으로 읽는 소설 음성"
+          git commit -q -m "낭독 음성"
           for i in 1 2 3; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
             sleep 10
