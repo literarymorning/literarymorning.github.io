@@ -428,5 +428,14 @@
  "stats": {
   "bodyChars": 12464,
   "readChars": 5178
+ },
+ "audio": {
+  "url": "audio/author-2026-12-27.mp3",
+  "seconds": 919,
+  "bytes": 5515083,
+  "engine": "gemini",
+  "voice": "Sulafat",
+  "hash": "48f01b77b616d15f",
+  "signal": "v1"
  }
 }
