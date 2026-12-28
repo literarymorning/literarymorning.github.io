@@ -380,7 +380,11 @@
    "side": "국내",
    "source": "문장웹진",
    "title": "없는 순간",
-   "url": "https://munjang.or.kr/board.es?mid=a21300000000&bid=0003&act=view&list_no=2212"
+   "url": "https://munjang.or.kr/board.es?act=view&bid=0003&c_page=&c_type=A&list_no=2212&mid=a21300000000&nPage=1&ord=B",
+   "author": "박송아",
+   "year": 2019,
+   "checked": "2026-12-29",
+   "featured": "2026-12-29"
   },
   {
    "id": "munjang-2178",
@@ -1226,7 +1230,8 @@
    "author": "Pravasan Pillay",
    "url": "https://www.guernicamag.com/nairs-nightmares/",
    "year": 2026,
-   "checked": "2026-12-18"
+   "checked": "2026-12-29",
+   "featured": "2026-12-29"
   },
   {
    "id": "munjang-114281",
