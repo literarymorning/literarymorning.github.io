@@ -3,7 +3,7 @@
  "about": "2016~2026년 신문사 신춘문예 소설(단편·중편) 당선작 목록. 가작·장편은 넣지 않는다. 링크는 당선작이 실린 신문사 기사.",
  "range": [
   2016,
-  2026
+  2027
  ],
  "papers": [
   "강원일보",
@@ -2862,6 +2862,69 @@
    "linkNote": "당선 소감과 심사평(이시백·한창훈)이 같은 기사에 실림",
    "checked": "2026-10-28",
    "featured": "2026-10-28"
+  },
+  {
+   "id": "2027-경향신문-단편소설",
+   "year": 2027,
+   "paper": "경향신문",
+   "category": "단편소설",
+   "title": "거위 농장",
+   "author": "구본우",
+   "links": [
+    {
+     "label": "당선작 읽기",
+     "url": "https://www.khan.co.kr/article/202701010600045/"
+    },
+    {
+     "label": "심사평",
+     "url": "https://www.khan.co.kr/article/202701010600065/"
+    },
+    {
+     "label": "당선 소감",
+     "url": "https://www.khan.co.kr/article/202701010600055/"
+    }
+   ],
+   "checked": "2027-01-01",
+   "featured": "2027-01-01"
+  },
+  {
+   "id": "2027-세계일보-단편소설",
+   "year": 2027,
+   "paper": "세계일보",
+   "category": "단편소설",
+   "title": "무하가",
+   "author": "이정은",
+   "links": [
+    {
+     "label": "당선 소감",
+     "url": "https://www.segye.com/newsView/20261231510765"
+    }
+   ],
+   "checked": "2027-01-01"
+  },
+  {
+   "id": "2027-매일신문-단편소설",
+   "year": 2027,
+   "paper": "매일신문",
+   "category": "단편소설",
+   "title": "먹기 그리고 강아지",
+   "author": "장유나",
+   "links": [
+    {
+     "label": "당선작 읽기",
+     "url": "https://www.imaeil.com/page/view/2026121510055599077"
+    },
+    {
+     "label": "심사평",
+     "url": "https://www.imaeil.com/page/view/2026121510242046568"
+    },
+    {
+     "label": "당선 소감",
+     "url": "https://www.imaeil.com/page/view/2026121614363698338"
+    }
+   ],
+   "checked": "2027-01-01",
+   "featured": "2027-01-01"
   }
  ],
  "domains": {

@@ -2464,7 +2464,8 @@
    },
    "requestedAt": "2026-12-07",
    "notBefore": "2026-12-30",
-   "status": "pending"
+   "status": "done",
+   "publishedIn": "2027-01-01"
   },
   {
    "topic": "추리소설가 열전 ⑦ 에도가와 란포",
