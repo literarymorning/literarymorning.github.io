@@ -7,7 +7,11 @@
    "file": "Boulevard du Temple by Daguerre.jpg",
    "title": "탕플 대로",
    "by": "루이 다게르",
-   "year": "1838"
+   "year": "1838",
+   "w": 1920,
+   "h": 1380,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple_by_Daguerre.jpg"
   },
   {
    "id": "inwang",
@@ -15,7 +19,11 @@
    "file": "Inwangjesaekdo.jpg",
    "title": "인왕제색도",
    "by": "정선",
-   "year": "1751"
+   "year": "1751",
+   "w": 1920,
+   "h": 1116,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Inwangjesaekdo.jpg"
   },
   {
    "id": "monk",
@@ -23,7 +31,11 @@
    "file": "Caspar David Friedrich - Der Mönch am Meer - Google Art Project.jpg",
    "title": "바닷가의 수도사",
    "by": "카스파르 다비트 프리드리히",
-   "year": "1808~1810"
+   "year": "1808~1810",
+   "w": 1920,
+   "h": 1222,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Der_M%C3%B6nch_am_Meer_-_Google_Art_Project.jpg"
   },
   {
    "id": "motes",
@@ -31,7 +43,11 @@
    "file": "Hammershøi Dust motes dancing.jpg",
    "title": "햇살 속에 춤추는 먼지",
    "by": "빌헬름 하메르스회",
-   "year": "1900"
+   "year": "1900",
+   "w": 1610,
+   "h": 1890,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Hammersh%C3%B8i_Dust_motes_dancing.jpg"
   },
   {
    "id": "marey",
@@ -39,7 +55,11 @@
    "file": "Marey - birds.jpg",
    "title": "새의 날갯짓",
    "by": "에티엔쥘 마레",
-   "year": "1882년 무렵"
+   "year": "1882년 무렵",
+   "w": 1583,
+   "h": 786,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Marey_-_birds.jpg"
   },
   {
    "id": "turner",
@@ -47,7 +67,11 @@
    "file": "Turner - Rain, Steam and Speed - National Gallery file.jpg",
    "title": "비, 증기, 속도",
    "by": "윌리엄 터너",
-   "year": "1844"
+   "year": "1844",
+   "w": 1920,
+   "h": 1434,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg"
   },
   {
    "id": "earthrise",
@@ -55,7 +79,11 @@
    "file": "NASA-Apollo8-Dec24-Earthrise.jpg",
    "title": "지구돋이",
    "by": "빌 앤더스(아폴로 8호)",
-   "year": "1968"
+   "year": "1968",
+   "w": 1920,
+   "h": 1920,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg"
   },
   {
    "id": "crows",
@@ -63,7 +91,11 @@
    "file": "Vincent van Gogh - Wheatfield with crows - Google Art Project.jpg",
    "title": "까마귀 나는 밀밭",
    "by": "빈센트 반 고흐",
-   "year": "1890"
+   "year": "1890",
+   "w": 1920,
+   "h": 914,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Wheatfield_with_crows_-_Google_Art_Project.jpg"
   },
   {
    "id": "monet",
@@ -71,7 +103,11 @@
    "file": "Claude Monet, Impression, soleil levant.jpg",
    "title": "인상, 해돋이",
    "by": "클로드 모네",
-   "year": "1872"
+   "year": "1872",
+   "w": 1600,
+   "h": 1246,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_Impression,_soleil_levant.jpg"
   },
   {
    "id": "whistler",
@@ -79,7 +115,11 @@
    "file": "Whistler-Nocturne in black and gold.jpg",
    "title": "검정과 금빛의 야상곡",
    "by": "제임스 휘슬러",
-   "year": "1875"
+   "year": "1875",
+   "w": 1506,
+   "h": 2000,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Whistler-Nocturne_in_black_and_gold.jpg"
   },
   {
    "id": "horse",
@@ -87,7 +127,11 @@
    "file": "The Horse in Motion high res.jpg",
    "title": "움직이는 말",
    "by": "에드워드 머이브리지",
-   "year": "1878"
+   "year": "1878",
+   "w": 1920,
+   "h": 1184,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg"
   },
   {
    "id": "atake",
@@ -95,7 +139,11 @@
    "file": "Hiroshige Atake sous une averse soudaine.jpg",
    "title": "아타케 다리의 소나기",
    "by": "우타가와 히로시게",
-   "year": "1857"
+   "year": "1857",
+   "w": 920,
+   "h": 1435,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Hiroshige_Atake_sous_une_averse_soudaine.jpg"
   },
   {
    "id": "legras",
@@ -103,7 +151,11 @@
    "file": "View from the Window at Le Gras, Joseph Nicéphore Niépce.jpg",
    "title": "르 그라 창밖 풍경",
    "by": "니세포르 니엡스",
-   "year": "1826~1827"
+   "year": "1826~1827",
+   "w": 1920,
+   "h": 1334,
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:View_from_the_Window_at_Le_Gras,_Joseph_Nic%C3%A9phore_Ni%C3%A9pce.jpg"
   }
  ]
 }
