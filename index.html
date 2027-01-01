@@ -2182,7 +2182,7 @@ body.rd main [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   function renderCornerNav() {
     var nav = $("corner-nav");
     nav.replaceChildren();
-    [["issue", "Morning"], ["night", "Stories"], ["drive", "Culture"], ["space", "Spaces"], ["author", "Authors"]].forEach(function (c) {
+    [["issue", "News"], ["night", "Stories"], ["drive", "Culture"], ["space", "Spaces"], ["author", "Authors"]].forEach(function (c) {
       var t = timeline.filter(function (x) { return c[0] === "issue" ? x.kind === "issue" : x.corner === c[0]; })[0];
       var b = el("button", null, c[1]), here = (timeline.filter(function (x) { return x.id === currentId; })[0] || {});
       b.type = "button"; b.lang = "en";

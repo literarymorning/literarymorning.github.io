@@ -8,7 +8,7 @@
    - 영화·애니메이션·만화·미술·음악·건축·스포츠·사건사고 → **Drive**: `topics.json`에 channel "drive", field는 여덟 갈래 가운데 하나.
    - 소설 한 편 → **Night**: `topics.json`에 channel "night". 장편이면 form "장편소설"(장편 주간에 쓴다). 그 소설의 집·방·길이 이야기의 핵심이면 **Spaces**: `essays.json`의 requests(README 참고).
    - 작가 한 사람 → **Authors**: `requests.json`의 writers.
-   - 여러 작품을 묶는 주제, 문단의 일 → **Morning 특집**: `requests.json`의 features.
+   - 여러 작품을 묶는 주제, 문단의 일 → **News 특집**: `requests.json`의 features.
    - 둘에 걸치면 가장 깊어질 곳 하나로. 만화 원작 애니메이션은 작가가 말한 쪽으로.
 3. 이미 다룬 것인지 본다(nights.json, drives.json, essays.json, authors.json). 다뤘으면 그렇다고 알리고 다른 각도를 제안한다.
 4. 저장하고 main에 푸시한 뒤, 무엇을 어디에 넣었고 언제쯤 나오는지 한두 문장으로 알린다.
