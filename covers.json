@@ -18,6 +18,21 @@
    "tone": "#b86959"
   },
   {
+   "id": "essay-2027-01-02",
+   "file": "Kuindzhi Moonlit night on the Dnieper 1880 grm x2.jpg",
+   "title": "드네프르강의 달밤",
+   "by": "아르히프 쿠인지",
+   "year": "1880",
+   "focus": "45% 30%",
+   "w": 1920,
+   "h": 1394,
+   "light": "#ebf2de",
+   "dark": "#060605",
+   "tone": "#6b8650",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Kuindzhi_Moonlit_night_on_the_Dnieper_1880_grm_x2.jpg"
+  },
+  {
    "id": "issue-2027-01-01",
    "file": "Hiroshige Atake sous une averse soudaine.jpg",
    "title": "아타케 다리의 소나기",
