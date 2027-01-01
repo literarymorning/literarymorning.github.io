@@ -10,9 +10,10 @@ jobs:
     steps:
       - run: |
           command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          U='https://upload.wikimedia.org/wikipedia/commons/7/78/Nosferatu_%281922%29.webm'
-          mkdir f; for t in $(seq 4560 12 5400); do ffmpeg -nostdin -loglevel error -user_agent 'TheLiteraryMorning/1.0 (https://literarymorning.github.io)' -ss $t -i "$U" -frames:v 1 -vf "scale=240:-2,drawtext=text=$t:fontsize=22:fontcolor=yellow:x=4:y=4" f/$t.jpg || true; done
-          ffmpeg -loglevel error -pattern_type glob -i 'f/*.jpg' -vf tile=9x8 -frames:v 1 sheet.jpg
+          U='https://upload.wikimedia.org/wikipedia/commons/transcoded/7/78/Nosferatu_%281922%29.webm/Nosferatu_%281922%29.webm.240p.vp9.webm'
+          A='TheLiteraryMorning/1.0 (https://literarymorning.github.io)'
+          curl -sSL -A "$A" -o n.webm "$U"; ls -la n.webm; ffprobe -v error -show_entries format=duration n.webm
+          ffmpeg -nostdin -loglevel error -ss 4700 -i n.webm -t 720 -vf "fps=1/8,scale=200:-2,drawtext=text='%{eif\\:t+4700\\:d}':fontsize=18:fontcolor=yellow:x=4:y=4,tile=10x9" -frames:v 1 sheet.jpg
       - uses: actions/checkout@v4
         with: {ref: cover-draft, path: r, sparse-checkout: tools}
       - run: |
