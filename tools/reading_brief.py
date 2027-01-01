@@ -7,7 +7,7 @@ D = datetime.date.fromisoformat(today)
 WD = '월화수목금토일'
 START = datetime.date(2027, 1, 4)          # 새 편성의 첫 월요일
 SOURCES = ['내 서재', '문장웹진', '해외 단편', '구텐베르크', '신춘문예']
-FIELDS = ['영화', '미술', '스포츠', '애니메이션', '건축', '음악', '사건사고', '만화']
+FIELDS = ['영화', '사건사고', '미술', '스포츠', '애니메이션', '건축', '음악', '만화']
 
 
 def load(name, key, default=None):
@@ -91,6 +91,7 @@ if 'drive' in todo:
     print('>>> 갈래의 차례:', ' → '.join(f"{f}({last[f] or '아직'})" for f in order))
     print('    앞 갈래에서 마땅한 대상을 못 찾으면 다음 갈래로')
     if order[0] == '사건사고': print('    사건사고의 날: 오랫동안 후속 보도가 이어진 사건을 고르고, 사회적 배경과 심리학으로 깊이 들어간다. 피해자를 구경거리로 만들지 않는다. 시대는 기록이 남은 가장 오래된 때부터, 결론이 나지 않은 일은 여러 관점을 나란히(지침 5장)')
+    if order[0] == '사건사고' and not last['사건사고']: print('    첫 사건사고 회: 점토판·파피루스·항해 일지 같은 아주 오래된 기록에서 고른다(작가가 기대하고 있다)')
     print('-- 지금까지 다룬 대상:')
     for e in V[:40]: print(f"    {e['date']} [{e.get('field')}] {e.get('subject')} — {e.get('by')} | {e.get('question')}")
 print('\n두 글의 물음과 소재가 서로 겹치지 않게 한다.')
