@@ -546,7 +546,9 @@ main { grid-area: main; min-width: 0; display: flex; flex-direction: column; gap
 }
 
 /* 본문 양쪽 정렬 */
-main p, main blockquote, .lede, .results .s { text-align: justify; word-break: normal; line-break: strict; }
+/* 글은 모두 양쪽 정렬(운영자 결정 2027-01-01). 제목, 단추, 일정의 짧은 줄만 왼쪽 */
+main p, main blockquote, main cite, main li, .lede, .results .s { text-align: justify; word-break: normal; line-break: strict; }
+main h1, main h2, main h3, main h4, main .sources, main .rd-sub { text-align: start; word-break: keep-all; }
 .quote, .quote blockquote, .quote figcaption, .empty, .empty * { text-align: center; }
 
 /* 본문 단 너비 통일: 기사 본문, 상자, 책 카드의 좌우 끝을 단 너비에 맞춘다. 단 폭은 한 줄 40자 안팎 */
@@ -623,9 +625,8 @@ body.rd .rail-archive { margin-top: 44px; }
 .rd-series nav { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 4px; }
 .rd-series nav a, .rd-series nav span { display: inline-flex; align-items: center; min-height: 40px; }
 .rd-series nav [aria-current] { color: var(--ink); font-weight: 700; }
-.rd-q { max-width: 17em; margin: 68px 0 0; font-size: clamp(1.625rem, 3.4vw, 2.5rem); font-weight: 300; line-height: 1.5; letter-spacing: -0.035em; color: var(--accent); word-break: keep-all; text-wrap: pretty; }
+.rd-q { max-width: 17em; margin: 68px 0 0; font-size: clamp(1.625rem, 3.4vw, 2.5rem); font-weight: 300; line-height: 1.5; letter-spacing: -0.035em; color: var(--accent); }
 .rd-open + .rd-strip { margin-top: 64px; }
-body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , body.rd main :is(.rd-seeds, .rd-note, .rd-series, .listen) p { text-align: start; word-break: keep-all; }
 /* 듣기 */
 .rd-listen { margin: 34px 0 0; max-width: 30em; }
 .rd-play { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; align-items: center; }
@@ -652,26 +653,27 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
 .rd-part h3 { margin: 1.9em 0 0.7em; font-size: 1.1875rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.025em; word-break: keep-all; }
 .rd-part p, .rd-part li { margin: 0 0 1.35em; font-size: 1.09375rem; line-height: 1.9; text-align: justify; word-break: normal; line-break: strict; }
 .rd-part > div > :last-child { margin-bottom: 0; }
-.rd-part [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
-.rd-part blockquote { margin: 0 0 1.5em; font-size: 1.1875rem; line-height: 1.75; color: var(--accent); word-break: keep-all; white-space: pre-line; }
+body.rd main [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
+.rd-part blockquote { margin: 0 0 1.5em; font-size: 1.1875rem; line-height: 1.75; color: var(--accent); white-space: pre-line; }
 .rd-part cite { display: block; margin-top: 6px; font-style: normal; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
 .rd-list { border-top: 1px solid var(--rule); }
 .rd-list ol { margin: 0; padding: 0; list-style: none; }
-.rd-list li { font-size: 1.0625rem; line-height: 1.75; text-align: start; word-break: keep-all; }
+.rd-list li { font-size: 1.0625rem; line-height: 1.75; }
 .rd-list li + li { padding-top: 1.1em; border-top: 1px solid var(--rule); }
+.rd-list li > div { text-align: start; word-break: keep-all; }
 .rd-list li b { font-weight: 700; }
 .rd-list li small { font-size: 0.9375rem; color: var(--muted); }
 /* 가져갈 만한 것 */
 .rd-seeds { margin-inline: calc(50% - 50vw); padding: 72px max(20px, calc(50vw - 560px)) 84px; background: var(--c-dark, #14161a); color: var(--c-light, #f3f1ec); }
 .rd-seeds h2 { margin: 0 0 44px; font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; opacity: .7; }
-.rd-seeds p { max-width: 21em; margin: 0 0 52px; font-size: clamp(1.375rem, 2.7vw, 2rem); font-weight: 400; line-height: 1.58; letter-spacing: -0.03em; word-break: keep-all; text-wrap: pretty; }
+.rd-seeds p { max-width: 21em; margin: 0 0 52px; font-size: clamp(1.375rem, 2.7vw, 2rem); font-weight: 400; line-height: 1.58; letter-spacing: -0.03em; }
 .rd-seeds p:last-child { margin-bottom: 0; }
 /* 출처 */
 .rd-src { border-bottom: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.65; }
 .rd-src summary { min-height: 44px; padding: 22px 0; font-weight: 650; cursor: pointer; }
-.rd-src ul { display: grid; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; word-break: keep-all; }
+.rd-src ul { display: grid; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; }
 .rd-src li span { margin-right: 8px; color: var(--muted); }
-.rd-note { display: grid; gap: 6px; padding: 22px 0 0; font-size: 0.875rem; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+.rd-note { display: grid; gap: 6px; padding: 22px 0 0; font-size: 0.875rem; line-height: 1.65; color: var(--muted); }
 .rd-note p { margin: 0; }
 .rd-src li a, .rd-note a, .rd-sub a { color: inherit; text-decoration-thickness: 1px; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); }
 .rd-sub a { color: var(--accent); }
@@ -2065,8 +2067,8 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
 
     var books = asArray(e.readingList).filter(function (r) { return r && r.title; });
     if (books.length) main.appendChild(renderList("꼭 읽어 볼 소설", books.map(function (r) {
-      var li = line("li", r.step ? el("small", null, r.step + "  ") : null, el("b", null, r.title), r.original ? " (" + r.original + ")" : "", r.ko ? el("small", null, "  " + r.ko) : null);
-      if (r.why) { li.appendChild(el("br")); li.appendChild(document.createTextNode(r.why)); }
+      var li = line("li", line("div", r.step ? el("small", null, r.step + "  ") : null, el("b", null, r.title), r.original ? " (" + r.original + ")" : "", r.ko ? el("small", null, "  " + r.ko) : null));
+      if (r.why) li.appendChild(mixedText("span", null, r.why));
       if (safeUrl(r.url)) { li.appendChild(document.createTextNode(" ")); li.appendChild(out("책 정보 ↗", r.url)); }
       return li;
     })));
