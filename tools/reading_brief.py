@@ -35,6 +35,15 @@ for ch, d in targets:
     print(f">>> {name}: {d} {WD[d.weekday()]}요일 회" + (' — 이미 있음, 건너뛴다' if done else f' — 미리 써 둔 원고가 있다: {pre}/ (작업 폴더로 복사해 그대로 발행한다. 새로 쓰지 않는다)' if os.path.isdir(f'{R}/{pre}') else ' — 쓴다'))
     if not done: todo.append(ch)
 
+T = sorted([x for x in load('topics.json', 'topics') if x.get('status') == 'pending' and x.get('notBefore', '') <= today], key=lambda x: x.get('askedAt', ''))
+
+
+def given(items, label):                   # 작가가 준 소재: 차례보다 먼저, 받은 순서대로
+    for i, x in enumerate(items):
+        print(('>>> 작가가 준 소재가 먼저다' + label + ': ' if not i else '    그다음: ') + f"[{x['id']}] {x.get('field') or x.get('form', '')} {x['title']} — {x.get('by', '')}")
+        if not i: print('    ' + json.dumps({k: x[k] for k in ('titleOriginal', 'said', 'notes', 'leads', 'care', 'urls', 'reason') if x.get(k)}, ensure_ascii=False)); print('    쓰는 법은 tools/topics-guide.md. meta에 "topic": "' + x['id'] + '"')
+
+
 if 'night' in todo:
     print('\n== Night')
     mon = D - datetime.timedelta(D.weekday())
@@ -51,6 +60,10 @@ if 'night' in todo:
         order = sorted(SOURCES, key=lambda s: (last[s], SOURCES.index(s)))
         print('>>> 단편. 샘의 차례:', ' → '.join(f"{s}({last[s] or '아직'})" for s in order))
         print('    신춘문예는 말할 거리가 뚜렷한 작품이 있을 때만. 다음 장편 주간:', START + datetime.timedelta(7 * (week + (3 - week % 4) % 4 or 4)) if not novel_week else '4주 뒤')
+    nt = [x for x in T if x['channel'] == 'night']
+    long_ = lambda x: '장편' in str(x.get('form'))
+    if novel_week and D.weekday() == 0: given([x for x in nt if long_(x)], '(장편 주간)')
+    elif not novel_week: given([x for x in nt if not long_(x)], '')
     ok = lambda x: not x.get('featured') and x.get('status') not in ('dead', 'needs_link')
     es, pw = load('established.json', 'entries'), load('past-winners.json', 'entries')
     for side in ('국내', '해외'):
@@ -72,6 +85,7 @@ if 'night' in todo:
 
 if 'drive' in todo:
     print('\n== Drive')
+    given([x for x in T if x['channel'] == 'drive'], '')
     last = {f: next((e['date'] for e in V if e.get('field') == f), '') for f in FIELDS}
     order = sorted(FIELDS, key=lambda f: (last[f], FIELDS.index(f)))
     print('>>> 갈래의 차례:', ' → '.join(f"{f}({last[f] or '아직'})" for f in order))

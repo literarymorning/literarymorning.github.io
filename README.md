@@ -10,6 +10,7 @@
 - `craft-log.json` 금요일 ‘쓰는 사람’ 꼭지(창작 에세이·인터뷰)의 출처 목록과 소개한 글 기록
 - `essays.json` ‘공간으로 읽는 소설’ 목록과 독자 요청, `essays/YYYY-MM-DD.json` 글 전문(본문·핵심 논점·낭독용 원고·참고문헌), `audio/` 낭독 mp3(작가론은 `author-날짜.mp3`)
 
+- `topics.json` 작가가 준 소재(Night·Drive에서 차례보다 먼저 쓴다). 받아서 나누는 법은 `tools/topics-guide.md`
 - `nights.json`·`drives.json` Night·Drive 목록, `nights/`·`drives/` 글 전문, `nights/plans/` 장편 주간의 설계도, `prepared/` 미리 써 둔 원고
 - `covers.json`·`covers/` 표지 그림
 

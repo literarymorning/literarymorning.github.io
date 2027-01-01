@@ -165,6 +165,11 @@ put(f'{RADIO}/episodes/{CH}/{date}.json', ep, 1)
 ip = f'{RADIO}/episodes/{CH}/index.json'
 idx = [e for e in json.load(open(ip, encoding='utf-8')) if e['date'] != date] + [{'date': date, 'corner': corner, 'title': meta['radioTitle']}]
 put(ip, sorted(idx, key=lambda e: e['date'], reverse=True), 1)
+if meta.get('topic'):                      # 작가가 준 소재(topics.json)
+    p = f'{R}/topics.json'; d = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'topics': []}
+    hit = [x for x in d['topics'] if x.get('id') == meta['topic']]
+    if hit: hit[0].update(status='done', publishedIn=f'{CH}-{date}'); put(p, d, 1)
+    else: print('참고: topics.json에 없는 소재', meta['topic'])
 pool = meta.get('pool') or {}
 if pool.get('file') in ('established.json', 'past-winners.json') and pool.get('id'):
     p = f"{R}/{pool['file']}"; raw = open(p, encoding='utf-8').read(); d = json.loads(raw)
