@@ -78,6 +78,9 @@ elif body and not 10000 <= nbody <= 16000: warns.append(f'본문 {nbody}자 (권
 nq = sum(len(b.get('q', '')) for s in body for b in s['blocks'])
 if body and nq > nbody * 0.08: warns.append(f'인용 {nq}자가 본문의 {round(nq * 100 / nbody)}% — 저작권이 살아 있는 작품은 작품마다 한 번, 15어절 미만')
 
+import covers
+e2, w2 = covers.check(meta.get('cover'), R, f"author-{meta.get('date')}")
+errs += e2; warns += w2
 rp = f'{T}/read-aloud.txt'
 ra, e2, w2 = check_read(open(rp, encoding='utf-8').read() if os.path.exists(rp) else '', '이 작가가 궁금하다.')
 errs += e2; warns += w2
@@ -97,6 +100,7 @@ out = {'date': meta['date'], 'no': no, 'generatedAt': meta['generatedAt'], 'titl
        'writer': w, 'editions': eds, 'narrator': nar}
 for k in ('editionNote', 'quote'):
     if meta.get(k): out[k] = meta[k]
+if meta.get('cover'): out['cover'] = covers.clean(meta['cover'])
 out.update({'body': body, 'readingList': rl, 'points': pts, 'readAloud': ra, 'references': refs, 'tags': meta.get('tags', []),
             'stats': {'bodyChars': nbody, 'readChars': len(ra)}})
 # 낭독용 원고가 그대로면 이미 만든 음성 정보를 이어받는다(바뀌었으면 GitHub Actions가 다시 만든다)

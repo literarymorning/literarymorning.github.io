@@ -1710,7 +1710,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   var essays = [];     // 공간으로 읽는 소설(essays.json)
   var authors = [];    // 이 작가가 궁금하다(authors.json)
   var nights = [];     // Night(nights.json): 평일 밤, 소설 한 편
-  var drives = [];     // Drive(drives.json): 평일 아침, 영화·미술·음악·스포츠·사건
+  var drives = [];     // Drive(drives.json): 평일, 영화·미술·음악·스포츠·사건
   var timeline = [];   // 모두 날짜순으로 합친 지난 호 목록
   var months = {};
   var latestFull = null;
@@ -1733,7 +1733,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   };
   /* Night·Drive: 라디오 앱 RADIODIO의 방송과 같은 원고. 글은 nights|drives/YYYY-MM-DD.json, 주소는 #night-날짜, #drive-날짜 */
   CORNERS.night = { label: "Night · 오늘의 소설", short: "Night", dir: "nights/", prefix: "night-", note: "평일 밤, 소설 한 편을 물음 하나로 펼쳐 다섯 가지를 발견합니다. 네 주에 한 번은 장편 한 편을 닷새에 걸쳐 읽습니다. 장면은 모두 아래에 밝힌 판본에서 확인했습니다." };
-  CORNERS.drive = { label: "Drive · 오늘의 장면", short: "Drive", dir: "drives/", prefix: "drive-", note: "평일 아침, 영화·애니메이션·미술·건축·만화·음악·스포츠·사건사고에서 한 장면을 골라 철학과 인문학, 심리학으로 읽습니다." };
+  CORNERS.drive = { label: "Drive · 오늘의 장면", short: "Drive", dir: "drives/", prefix: "drive-", note: "평일, 영화·애니메이션·미술·건축·만화·음악·스포츠·사건사고에서 한 장면을 골라 철학과 인문학, 심리학으로 읽습니다." };
   function driveName(x) { return [x.field, textOf(x.subject) + (x.by ? " — " + x.by : "")].filter(Boolean).join(" · "); }
   /* 소리는 저장소의 readings-audio 가지에 있다(tools/reading_audio.py). 목록 하나로 어느 글에 mp3가 있는지 안다 */
   var READING_AUDIO = "https://raw.githubusercontent.com/literarymorning/literarymorning.github.io/readings-audio/index.json";
@@ -2142,7 +2142,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     dl.appendChild(el("span", null, entry.corner === "night" || entry.corner === "drive" ? cornerOf(entry).short : cornerOf(entry).label));
     dl.appendChild(el("strong", null, longDate(entry.date)));
     var t = e && e.generatedAt ? kstTime(e.generatedAt) : null;
-    dl.appendChild(el("span", null, t && entry.corner !== "drive" ? t + " 발행" : ""));   // Drive는 전날 오후에 미리 쓴다
+    dl.appendChild(el("span", null, t ? t + " 발행" : ""));
     renderCornerNav();
     renderCover(entry);
     var h = $("headline"), l = $("lede");
@@ -2172,17 +2172,11 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     }
   }
 
-  /* 표지 그림(covers.json): 그 글의 것(night-날짜, drive-날짜) → 같은 날 Drive의 것 → 돌려 쓰는 그림 */
+  /* 표지 그림(covers.json): 글마다 하나, 한 번 쓴 그림은 다시 쓰지 않는다. 이름표는 issue|essay|author|night|drive-날짜 */
   var covers = [], coverSeen = false;
   function coverOf(entry) {
-    var ok = covers.filter(function (c) { return c && c.w && /^[\w-]+$/.test(c.id); });
-    var by = function (id) { return ok.filter(function (c) { return c.id === id; })[0]; };
-    var c = by(entry.corner ? cornerOf(entry).prefix + entry.date : "") || (entry.corner === "night" ? null : by("drive-" + entry.date));
-    if (c) return c;
-    var pool = ok.filter(function (x) { return x.pool; });
-    if (!pool.length) return null;
-    var n = Math.floor(Date.parse(entry.date + "T00:00:00Z") / 86400000) * 2 + (entry.corner === "night" ? 1 : 0);
-    return pool[n % pool.length];
+    var id = (entry.corner ? cornerOf(entry).prefix : "issue-") + entry.date;
+    return covers.filter(function (c) { return c && c.w && c.id === id; })[0] || null;
   }
   function renderCover(entry) {
     var box = $("cover"), img = $("cover-img"), cr = $("cover-credit"), c = coverOf(entry);
@@ -2326,7 +2320,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     var aj = await authorsReq;
     authors = asArray(aj && aj.essays).filter(function (x) { return x && isDate(x.date) && x.title; });
     covers = asArray((await coversReq || {}).covers);
-    // Drive는 하루 앞서 올라오므로 그날이 되어야 보인다
+    // 앞날 날짜로 올라온 글은 그날이 되어야 보인다
     var tk = kstToday(), shown = function (x) { return x && isDate(x.date) && x.title && x.date <= tk; };
     nights = asArray((await nightsReq || {}).readings).filter(shown);
     drives = asArray((await drivesReq || {}).readings).filter(shown);
@@ -2347,13 +2341,15 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       renderNoData("첫 호를 기다리고 있습니다", "평일에는 Night와 Drive가, 화·금 아침에는 문학 소식이, 토요일 아침에는 공간으로 읽는 소설이, 일요일 아침에는 이 작가가 궁금하다가 이 자리에 올라옵니다.");
       return;
     }
-    var fresh = seenBefore ? timeline.filter(function (i) { return i.date > seenBefore; }).length : 0;
+    // 하루에 여러 번 올라오므로(아침 조간, 오후 Night·Drive) 마지막으로 본 날의 개수까지 견준다
+    var sameDay = function (d) { return timeline.filter(function (i) { return i.date === d; }).length; };
+    var fresh = seenBefore ? timeline.filter(function (i) { return i.date > seenBefore; }).length + (seenCount ? Math.max(0, sameDay(seenBefore) - seenCount) : 0) : 0;
     if (fresh > 0) {
       var sinceEl = $("since");
       sinceEl.textContent = "지난 방문 이후 새로 실린 호·글 " + fresh + "개";
       sinceEl.hidden = false;
     }
-    try { localStorage.setItem(SEEN_KEY, timeline[0].date); } catch (e) {}
+    try { localStorage.setItem(SEEN_KEY, timeline[0].date); localStorage.setItem(SEEN_KEY + "N", sameDay(timeline[0].date)); } catch (e) {}
     if (index.length) { try { latestFull = await getIssue(index[0].id); } catch (e) { latestFull = null; } }
     var want = null;
     try { want = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
@@ -2362,8 +2358,8 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   }
 
   var SEEN_KEY = "tlm.lastSeen";
-  var seenBefore = null;
-  try { var sv = localStorage.getItem(SEEN_KEY); if (isDate(sv)) seenBefore = sv; } catch (e) {}
+  var seenBefore = null, seenCount = 0;
+  try { var sv = localStorage.getItem(SEEN_KEY); if (isDate(sv)) { seenBefore = sv; seenCount = +localStorage.getItem(SEEN_KEY + "N") || 0; } } catch (e) {}
 
   /* 홈 화면에 추가 */
   var deferredPrompt = null;

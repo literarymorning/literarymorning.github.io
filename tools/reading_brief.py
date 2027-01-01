@@ -1,5 +1,5 @@
-# Night(평일 밤, 소설)·Drive(평일 아침, 영화·미술·음악 등) 글: 오늘 쓸 것, 차례, 피할 것을 보여 준다. 지침은 tools/reading-guide.md
-# 라디오 앱이 가장 새 회를 바로 보여 주므로 하루보다 앞서 쓰지 않는다: Night는 그날(월~금), Drive는 다음 날이 월~금일 때(일~목).
+# Night(소설)·Drive(영화·미술·음악 등) 글: 오늘 쓸 것, 차례, 피할 것을 보여 준다. 지침은 tools/reading-guide.md
+# 둘 다 월~금, 그날 날짜로 쓴다(운영자 결정 2027-01-01. 그 전에는 Drive를 하루 앞서 썼다).
 import datetime, glob, json, os, random, subprocess
 R = os.environ.get('R', '/home/claude/site')
 today = os.environ.get('TODAY') or subprocess.run(['date', '+%F'], env={**os.environ, 'TZ': 'Asia/Seoul'}, capture_output=True, text=True).stdout.strip()
@@ -24,9 +24,7 @@ def lst(ch):
 N, V = lst('night'), lst('drive')
 print('오늘', today, WD[D.weekday()] + '요일')
 targets = []
-if D.weekday() < 5 and D >= START: targets.append(('night', D))
-t = D + datetime.timedelta(1)
-if t.weekday() < 5 and t >= START: targets.append(('drive', t))
+if D.weekday() < 5 and D >= START: targets = [('night', D), ('drive', D)]
 if not targets:
     print('>>> 오늘은 쓸 글이 없다'); raise SystemExit
 todo = []
@@ -81,3 +79,8 @@ if 'drive' in todo:
     print('-- 지금까지 다룬 대상:')
     for e in V[:40]: print(f"    {e['date']} [{e.get('field')}] {e.get('subject')} — {e.get('by')} | {e.get('question')}")
 print('\n두 글의 물음과 소재가 서로 겹치지 않게 한다.')
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import covers
+u = covers.used(R); st = [s for s in covers.load(R, 'covers-stock.json').get('stock', []) if not s.get('for') and (covers.norm(s['file']), s.get('at')) not in u]
+if len(st) < 25: print(f'>>> 표지 여분 {len(st)}장 — cover-guide.md 「여분 채우기」대로 열 장을 더한다(covers-stock.json도 커밋)')

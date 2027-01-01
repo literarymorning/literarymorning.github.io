@@ -51,6 +51,10 @@
 - "points": 핵심 논점 4~6개(한 항목 한두 문장), "references": [{"kind": "판본"|"자료"|"평론"|"인터뷰", "text", "url"}] — 맨 앞에 읽은 판본, 모두 실제로 연 것만, "tags": 나라·언어·작가 이름·주제 3~5개.
 - "quote"(선택): 전문을 읽은 판본의 서술 문장 하나 {"text", "author", "work", "url"} — 15어절 미만, 대사·결말 제외, 글자 그대로. 판본 text.txt에서 그대로 있는지 확인한 것만. 이 문장은 그 작품의 직접 인용 한 번으로 센다.
 
+## 5-1. 표지 그림 (2027-01-01)
+
+회마다 새 그림 하나를 골라 meta.json의 "cover"에 넣는다. 고르는 법과 형식은 `tools/cover-guide.md`. 살아 있는 작가의 얼굴 사진은 쓰지 않는다. 그 작가의 소설이 놓인 도시, 시대, 되풀이되는 사물에서 고른다.
+
 ## 6. 발행
 - `cd /home/claude/site && python3 tools/author_publish.py` — 형식이 어긋나면 고칠 곳을 알려 주고 아무것도 쓰지 않는다. 고쳐서 다시 실행한다. 성공하면 authors/YYYY-MM-DD.json과 authors.json이 생긴다.
 - `python3 tools/jtool.py set requests.json writers name "<name>" '{"status": "done", "publishedIn": 오늘}'`.

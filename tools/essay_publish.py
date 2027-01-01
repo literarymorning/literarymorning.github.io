@@ -1,6 +1,8 @@
 # 공간으로 읽는 소설: /home/claude/essay 의 meta.json, body/1.txt~6.txt, read-aloud.txt 를 합쳐
 # essays/YYYY-MM-DD.json 을 만들고 essays.json 목록 맨 앞에 넣는다. 형식이 어긋나면 고칠 곳을 알려 주고 아무것도 쓰지 않는다.
 import json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import covers
 R = os.environ.get('R', '/home/claude/site'); T = os.environ.get('T', '/home/claude/essay')
 errs, warns = [], []
 def need(ok, msg):
@@ -41,6 +43,9 @@ else:
 q = meta.get('quote')
 if q:
     need(isinstance(q, dict) and q.get('text') and len(q['text']) <= 150 and https(q.get('url')), 'quote는 {text(150자 이내), author, work, url(https)}')
+
+e2, w2 = covers.check(meta.get('cover'), R, f"essay-{meta.get('date')}")
+errs += e2; warns += w2
 
 # 본문 여섯 부분
 def parse(path):
@@ -142,6 +147,7 @@ doc = {'date': d, 'no': no, 'generatedAt': meta['generatedAt'], 'title': meta['t
        'work': w, 'edition': ed, 'narrator': nar}
 if sr: doc['series'] = {k: sr[k] for k in ('id', 'title', 'part', 'of', 'range')}
 if q: doc['quote'] = q
+if meta.get('cover'): doc['cover'] = covers.clean(meta['cover'])
 doc.update({'body': body, 'points': pts, 'readAloud': ra, 'references': refs, 'tags': (meta.get('tags') or [])[:5],
             'stats': {'bodyChars': nbody, 'readChars': nra, 'readMinutes': minutes}})
 # 낭독용 원고가 그대로면 이미 만든 음성(mp3) 정보를 이어받는다. 바뀌었으면 비워 두어 GitHub Actions가 다시 만들게 한다

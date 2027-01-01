@@ -1,0 +1,887 @@
+{
+ "about": "표지 그림의 여분. for가 있으면 그 글의 것, 없으면 그림을 고르지 않은 글에 차례로 걸린다. 한 번 걸린 것은 다시 쓰지 않는다(쓴 것은 covers.json). 채우는 법은 tools/cover-guide.md",
+ "stock": [
+  {
+   "file": "Steichen flatiron.jpg",
+   "for": "issue-2026-12-29",
+   "title": "플랫아이언",
+   "by": "에드워드 스타이컨",
+   "year": "1904",
+   "focus": "45% 40%"
+  },
+  {
+   "file": "Alfred Stieglitz Winter Fifth Avenue 1892.jpg",
+   "for": "issue-2026-12-25",
+   "title": "겨울, 5번가",
+   "by": "앨프리드 스티글리츠",
+   "year": "1893",
+   "focus": "45% 50%"
+  },
+  {
+   "file": "Kawanabe kyosai karasu.JPG",
+   "for": "issue-2026-12-18",
+   "title": "까마귀",
+   "by": "가와나베 교사이",
+   "year": "19세기",
+   "focus": "40% 18%"
+  },
+  {
+   "file": "Ledoux, Theatre of Besançon.jpg",
+   "for": "issue-2026-12-16",
+   "title": "극장을 비추는 눈",
+   "by": "클로드니콜라 르두",
+   "year": "1804",
+   "focus": "48% 62%",
+   "trim": "3 3 3 3"
+  },
+  {
+   "file": "Geumgangjeondo.jpg",
+   "for": "issue-2026-12-14",
+   "title": "금강전도",
+   "by": "정선",
+   "year": "1734",
+   "focus": "50% 30%"
+  },
+  {
+   "file": "Edvard Munch - Starry Night (1893 Getty).jpg",
+   "for": "issue-2026-12-11",
+   "title": "별밤",
+   "by": "에드바르 뭉크",
+   "year": "1893",
+   "focus": "75% 45%"
+  },
+  {
+   "file": "The Blue Marble, AS17-148-22727.jpg",
+   "for": "issue-2026-12-09",
+   "title": "푸른 구슬",
+   "by": "아폴로 17호",
+   "year": "1972",
+   "focus": "50% 45%"
+  },
+  {
+   "file": "\"The Concourse of the Birds\", Folio 11r from a Mantiq al-tair (Language of the Birds) MET DT227734.jpg",
+   "for": "issue-2026-12-06",
+   "title": "새들의 회의",
+   "by": "하비발라",
+   "year": "1600년 무렵",
+   "focus": "45% 42%",
+   "trim": "3 3 3 3"
+  },
+  {
+   "file": "Levitan nad vech pok28.jpg",
+   "for": "issue-2026-12-04",
+   "title": "영원한 평화 위로",
+   "by": "이사크 레비탄",
+   "year": "1894",
+   "focus": "30% 60%"
+  },
+  {
+   "file": "Gustav klimt birch forest100550).jpg",
+   "for": "issue-2026-12-02",
+   "title": "자작나무 숲",
+   "by": "구스타프 클림트",
+   "year": "1903",
+   "focus": "40% 40%"
+  },
+  {
+   "file": "Odilon Redon - Le Cyclope.jpeg",
+   "for": "issue-2026-11-30",
+   "title": "키클롭스",
+   "by": "오딜롱 르동",
+   "year": "1914년 무렵",
+   "focus": "40% 22%"
+  },
+  {
+   "file": "1890 Vrubel Daemon sitzend anagoria.JPG",
+   "for": "issue-2026-11-28",
+   "title": "앉아 있는 악마",
+   "by": "미하일 브루벨",
+   "year": "1890",
+   "focus": "45% 25%"
+  },
+  {
+   "file": "Maria Sibylla Merian Banana Flower and Fruit, from Metamorphosis insectorum Surinamensium 1705.jpg",
+   "for": "issue-2026-11-26",
+   "title": "수리남 곤충의 변태",
+   "by": "마리아 지빌라 메리안",
+   "year": "1705",
+   "focus": "55% 25%"
+  },
+  {
+   "file": "Guiseppe Arcimboldo, copy?, after? - The Librarian - Google Art Project.jpg",
+   "for": "issue-2026-11-24",
+   "title": "사서",
+   "by": "주세페 아르침볼도 추정",
+   "year": "1566년 무렵",
+   "focus": "45% 32%"
+  },
+  {
+   "file": "Alfred Stieglitz - The Terminal - 2015.218 - Cleveland Museum of Art.tif",
+   "for": "issue-2026-11-22",
+   "title": "종착역",
+   "by": "앨프리드 스티글리츠",
+   "year": "1893",
+   "focus": "55% 45%",
+   "trim": "3 3 3 3"
+  },
+  {
+   "file": "Ju Lian - Bird on A Rock after Bada Shanren (undated).jpg",
+   "for": "issue-2026-11-20",
+   "title": "바위 위의 새",
+   "by": "쥐롄",
+   "year": "19세기",
+   "focus": "55% 25%"
+  },
+  {
+   "file": "Redon - The Eye, Like a Strange Balloon Moves Towards Infinity, plate one from To Edgar Poe, 1920.1570.jpg",
+   "for": "issue-2026-11-18",
+   "title": "기구처럼 떠오르는 눈",
+   "by": "오딜롱 르동",
+   "year": "1882",
+   "focus": "52% 28%"
+  },
+  {
+   "file": "Sánchez Cotán (Bodegón con membrillo, repollo, melón y pepino).jpg",
+   "for": "issue-2026-11-16",
+   "title": "모과, 양배추, 멜론, 오이",
+   "by": "후안 산체스 코탄",
+   "year": "1602",
+   "focus": "35% 55%"
+  },
+  {
+   "file": "Melies color Voyage dans la lune.jpg",
+   "for": "issue-2026-11-14",
+   "title": "달세계 여행",
+   "by": "조르주 멜리에스",
+   "year": "1902",
+   "focus": "48% 40%",
+   "trim": "4 3 4 4"
+  },
+  {
+   "file": "NASA-HS201427a-HubbleUltraDeepField2014-20140603.jpg",
+   "for": "issue-2026-11-12",
+   "title": "허블 울트라 딥 필드",
+   "by": "허블 우주망원경",
+   "year": "2014",
+   "focus": "50% 50%"
+  },
+  {
+   "file": "Antonello da Messina - St Jerome in his study - National Gallery London.jpg",
+   "for": "issue-2026-11-10",
+   "title": "서재의 성 히에로니무스",
+   "by": "안토넬로 다 메시나",
+   "year": "1475년 무렵",
+   "focus": "52% 55%"
+  },
+  {
+   "file": "Ejiri in the Suruga province.jpg",
+   "for": "issue-2026-11-09",
+   "title": "슨슈 에지리의 바람",
+   "by": "가쓰시카 호쿠사이",
+   "year": "1832년 무렵",
+   "focus": "40% 45%"
+  },
+  {
+   "file": "Louis-Emile Durandelle, The Eiffel Tower - State of the Construction, 1888.jpg",
+   "for": "issue-2026-11-08",
+   "title": "공사 중인 에펠탑",
+   "by": "루이에밀 뒤랑델",
+   "year": "1888",
+   "focus": "50% 40%"
+  },
+  {
+   "file": "Giovanni Battista Piranesi - The Drawbridge - Google Art Project.jpg",
+   "for": "issue-2026-11-07",
+   "title": "상상의 감옥",
+   "by": "조반니 바티스타 피라네시",
+   "year": "1761",
+   "focus": "50% 40%"
+  },
+  {
+   "file": "The Bookworm - Grohmann Museum.jpg",
+   "for": "issue-2026-11-06",
+   "title": "책벌레",
+   "by": "카를 슈피츠베크",
+   "year": "1850년 무렵",
+   "focus": "52% 30%"
+  },
+  {
+   "file": "The Abbey in the Oakwood by Caspar David Friedrich.jpg",
+   "for": "issue-2026-11-05",
+   "title": "떡갈나무 숲의 수도원",
+   "by": "카스파르 다비트 프리드리히",
+   "year": "1810",
+   "focus": "50% 65%"
+  },
+  {
+   "file": "Gustave Caillebotte-Floor-scrapers (1876).jpg",
+   "for": "issue-2026-11-04",
+   "title": "마루를 깎는 사람들",
+   "by": "귀스타브 카유보트",
+   "year": "1876",
+   "focus": "45% 35%"
+  },
+  {
+   "file": "Soap Bubbles MET DP356133.jpg",
+   "for": "issue-2026-11-03",
+   "title": "비눗방울",
+   "by": "장 시메옹 샤르댕",
+   "year": "1734년 무렵",
+   "focus": "55% 45%",
+   "trim": "4 2 4 2"
+  },
+  {
+   "file": "Cheonsang-yeolcha-bunya-jido (woodcut version).png",
+   "for": "issue-2026-11-02",
+   "title": "천상열차분야지도 목판본",
+   "by": "조선",
+   "year": "원각 1395",
+   "focus": "45% 35%",
+   "trim": "6 4 6 4"
+  },
+  {
+   "file": "Harald Sohlberg - Winter Night in the Mountains - NG.M.01185 - National Museum of Art, Architecture and Design.jpg",
+   "for": "issue-2026-11-01",
+   "title": "산속의 겨울밤",
+   "by": "하랄 솔베르그",
+   "year": "1914",
+   "focus": "55% 45%"
+  },
+  {
+   "file": "Goya Dog.jpg",
+   "for": "issue-2026-10-31",
+   "title": "개",
+   "by": "프란시스코 고야",
+   "year": "1823년 무렵",
+   "focus": "40% 82%"
+  },
+  {
+   "file": "Neptune and Triton - Voyager 2 (43406970055).png",
+   "for": "issue-2026-10-30",
+   "title": "해왕성과 트리톤",
+   "by": "보이저 2호",
+   "year": "1989",
+   "focus": "18% 60%"
+  },
+  {
+   "file": "Claude Monet - The Magpie - Google Art Project.jpg",
+   "for": "issue-2026-10-28",
+   "title": "까치",
+   "by": "클로드 모네",
+   "year": "1869",
+   "focus": "20% 45%"
+  },
+  {
+   "file": "Eugène Atget - Magasin, Avenue des Gobelins - Google Art Project.jpg",
+   "for": "issue-2026-10-27",
+   "title": "고블랭 거리의 진열창",
+   "by": "외젠 아제",
+   "year": "1925",
+   "focus": "60% 30%"
+  },
+  {
+   "file": "Loie Fuller Dancing MET DP267664.jpg",
+   "for": "issue-2026-10-26",
+   "title": "춤추는 로이 풀러",
+   "by": "새뮤얼 베킷",
+   "year": "1900년 무렵",
+   "focus": "50% 60%",
+   "trim": "6 8 6 6"
+  },
+  {
+   "file": "Katsushika Hokusai, published by Nishimuraya Yohachi (Eijudō) - Fine Wind, Clear Weather (Gaifū kaisei), also known as Red Fuji, from the series Thirty-six Views o... - Google Art Project - Cropped.jpg",
+   "for": "issue-2026-10-25",
+   "title": "맑은 아침의 산들바람",
+   "by": "가쓰시카 호쿠사이",
+   "year": "1831년 무렵",
+   "focus": "80% 35%"
+  },
+  {
+   "file": "Henri-Julien-Félix Rousseau, French - Carnival Evening - Google Art Project.jpg",
+   "for": "essay-2026-12-22",
+   "title": "카니발의 저녁",
+   "by": "앙리 루소",
+   "year": "1886",
+   "focus": "45% 70%"
+  },
+  {
+   "file": "Hasegawa Tohaku - Pine Trees (Shōrin-zu byōbu) - left hand screen.jpg",
+   "for": "essay-2026-12-19",
+   "title": "송림도 병풍",
+   "by": "하세가와 도하쿠",
+   "year": "16세기 말",
+   "focus": "30% 45%",
+   "trim": "2 4 2 4"
+  },
+  {
+   "file": "KORIN-Irises-L.jpg",
+   "for": "essay-2026-12-17",
+   "title": "제비붓꽃 병풍",
+   "by": "오가타 고린",
+   "year": "1701년 무렵",
+   "focus": "55% 60%"
+  },
+  {
+   "file": "Plum garden at Kameido (Kameido umeyashiki) (CBL J 2693).jpg",
+   "for": "essay-2026-12-15",
+   "title": "가메이도의 매화",
+   "by": "우타가와 히로시게",
+   "year": "1857",
+   "focus": "55% 40%",
+   "trim": "5 5 6 4"
+  },
+  {
+   "file": "MarsSunset.jpg",
+   "for": "essay-2026-12-12",
+   "title": "화성의 해넘이",
+   "by": "스피릿 탐사차",
+   "year": "2005",
+   "focus": "57% 80%"
+  },
+  {
+   "file": "Guo Xi - Early Spring, upscaled.jpg",
+   "for": "essay-2026-12-10",
+   "title": "조춘도",
+   "by": "곽희",
+   "year": "1072",
+   "focus": "50% 25%"
+  },
+  {
+   "file": "Louvre-peinture-francaise-p1020324.jpg",
+   "for": "essay-2026-12-08",
+   "title": "폐허가 된 루브르 상상도",
+   "by": "위베르 로베르",
+   "year": "1796",
+   "focus": "60% 40%"
+  },
+  {
+   "file": "Interior. Strandgade 30 (SM 2402).png",
+   "for": "essay-2026-12-07",
+   "title": "실내, 스트란드가데 30번지",
+   "by": "빌헬름 하메르스회",
+   "year": "1900년대 초",
+   "focus": "45% 45%"
+  },
+  {
+   "file": "P.S. Krøyer - Summer evening on Skagen's Beach. Anna Ancher and Marie Krøyer walking together. - Google Art Project.jpg",
+   "for": "author-2026-12-27",
+   "title": "스카겐 남쪽 해변의 여름 저녁",
+   "by": "페데르 세베린 크뢰위에르",
+   "year": "1893",
+   "focus": "32% 45%"
+  },
+  {
+   "file": "Vassily Kandinsky, 1926 - Several Circles, Gugg 0910 25.jpg",
+   "for": "author-2026-12-20",
+   "title": "여러 개의 원",
+   "by": "바실리 칸딘스키",
+   "year": "1926",
+   "focus": "42% 40%"
+  },
+  {
+   "file": "Kuindzhi Moonlit night on the Dnieper 1880 grm x2.jpg",
+   "title": "드네프르강의 달밤",
+   "by": "아르히프 쿠인지",
+   "year": "1880",
+   "focus": "45% 30%"
+  },
+  {
+   "file": "Albrecht Dürer - Hare, 1502 - Google Art Project retuschiert.jpg",
+   "title": "산토끼",
+   "by": "알브레히트 뒤러",
+   "year": "1502",
+   "focus": "50% 35%",
+   "trim": "2 2 2 2"
+  },
+  {
+   "file": "Claude Monet, Impression, soleil levant.jpg",
+   "title": "인상, 해돋이",
+   "by": "클로드 모네",
+   "year": "1872",
+   "focus": "60% 30%"
+  },
+  {
+   "file": "Alvin Langdon Coburn - The Octopus, New York - Google Art Project.jpg",
+   "title": "문어, 뉴욕",
+   "by": "앨빈 랭던 코번",
+   "year": "1909",
+   "focus": "50% 55%"
+  },
+  {
+   "file": "Georges de La Tour - The Magdalen with the Smoking Flame - Google Art Project.jpg",
+   "title": "연기 나는 불꽃 앞의 막달라 마리아",
+   "by": "조르주 드 라투르",
+   "year": "1640년 무렵",
+   "focus": "45% 25%"
+  },
+  {
+   "file": "Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg",
+   "title": "파리, 비 오는 날",
+   "by": "귀스타브 카유보트",
+   "year": "1877",
+   "focus": "62% 45%"
+  },
+  {
+   "file": "Grotto in an iceberg, Herbert George Ponting, original.jpg",
+   "title": "빙산의 동굴",
+   "by": "허버트 폰팅",
+   "year": "1911",
+   "focus": "65% 45%"
+  },
+  {
+   "file": "Frederic Edwin Church - Aurora Borealis - Google Art Project.jpg",
+   "title": "북극광",
+   "by": "프레더릭 처치",
+   "year": "1865",
+   "focus": "50% 35%"
+  },
+  {
+   "file": "Vincent van Gogh - Wheatfield with crows - Google Art Project.jpg",
+   "title": "까마귀 나는 밀밭",
+   "by": "빈센트 반 고흐",
+   "year": "1890",
+   "focus": "50% 40%"
+  },
+  {
+   "file": "Félix Vallotton - The Ball - Google Art Project.jpg",
+   "title": "공",
+   "by": "펠릭스 발로통",
+   "year": "1899",
+   "focus": "65% 60%"
+  },
+  {
+   "file": "Hiroshige, New Year's Eve foxfires at the changing tree, Oji, 1857.jpg",
+   "title": "섣달그믐 밤의 여우불",
+   "by": "우타가와 히로시게",
+   "year": "1857",
+   "focus": "45% 62%",
+   "trim": "4 6 4 5"
+  },
+  {
+   "file": "Adriaen Coorte - Asperges en rode aalbessen op een sokkel.jpg",
+   "title": "아스파라거스",
+   "by": "아드리안 코르터",
+   "year": "1697",
+   "focus": "50% 45%"
+  },
+  {
+   "file": "Caspar David Friedrich - Das Eismeer - Hamburger Kunsthalle - 02.jpg",
+   "title": "얼음 바다",
+   "by": "카스파르 다비트 프리드리히",
+   "year": "1824",
+   "focus": "50% 40%"
+  },
+  {
+   "file": "PIA17172 Saturn eclipse mosaic bright crop.jpg",
+   "title": "해를 가린 토성",
+   "by": "카시니 탐사선",
+   "year": "2013",
+   "focus": "50% 50%"
+  },
+  {
+   "file": "Inwangjesaekdo.jpg",
+   "title": "인왕제색도",
+   "by": "정선",
+   "year": "1751",
+   "focus": "50% 40%"
+  },
+  {
+   "file": "John Constable - Cloud Study - Google Art Project (2442698).jpg",
+   "title": "구름 습작",
+   "by": "존 컨스터블",
+   "year": "1822",
+   "focus": "50% 45%"
+  },
+  {
+   "file": "Pieter Bruegel the Elder - The Tower of Babel (Vienna) - Google Art Project - edited.jpg",
+   "title": "바벨탑",
+   "by": "피터르 브뤼헐",
+   "year": "1563",
+   "focus": "48% 40%"
+  },
+  {
+   "file": "Endurance night 1915 SLNSW.jpg",
+   "title": "밤의 인듀어런스호",
+   "by": "프랭크 헐리",
+   "year": "1915",
+   "focus": "45% 40%"
+  },
+  {
+   "file": "Gustave Doré - Dante Alighieri - Inferno - Plate 1 (I found myself within a forest dark...).jpg",
+   "title": "숲",
+   "by": "귀스타브 도레",
+   "year": "1861",
+   "focus": "60% 45%",
+   "trim": "4 3 4 11"
+  },
+  {
+   "file": "Eugène Atget, Staircase, Hôtel de Brinvilliers, rue Charles V - Getty Museum.jpg",
+   "title": "계단",
+   "by": "외젠 아제",
+   "year": "1905년 무렵",
+   "focus": "45% 40%"
+  },
+  {
+   "file": "Boulevard du Temple by Daguerre.jpg",
+   "title": "탕플 대로",
+   "by": "루이 다게르",
+   "year": "1838",
+   "focus": "40% 60%"
+  },
+  {
+   "file": "Böcklin - Die Toteninsel (Erste Fassung), GKS588, Kunstmuseum Basel.jpg",
+   "title": "죽음의 섬",
+   "by": "아르놀트 뵈클린",
+   "year": "1880",
+   "focus": "48% 40%"
+  },
+  {
+   "file": "ETH-BIB-Nebula in Andromeda-Ans 02775-132.tif",
+   "title": "안드로메다은하",
+   "by": "아이작 로버츠",
+   "year": "1888",
+   "focus": "48% 50%",
+   "trim": "2 2 2 2"
+  },
+  {
+   "file": "The Wounded Angel - Hugo Simberg.jpg",
+   "title": "부상당한 천사",
+   "by": "후고 심베리",
+   "year": "1903",
+   "focus": "55% 35%"
+  },
+  {
+   "file": "Hornsgatan by Night (Eugène Jansson) - Nationalmuseum - 18873.tif",
+   "title": "밤의 호른스가탄",
+   "by": "에우옌 얀손",
+   "year": "1902",
+   "focus": "40% 55%"
+  },
+  {
+   "file": "Albrecht Dürer - The Large Piece of Turf, 1503 - Google Art Project.jpg",
+   "title": "풀밭",
+   "by": "알브레히트 뒤러",
+   "year": "1503",
+   "focus": "50% 45%"
+  },
+  {
+   "file": "Caspar David Friedrich - Der Mönch am Meer - Google Art Project.jpg",
+   "title": "바닷가의 수도사",
+   "by": "카스파르 다비트 프리드리히",
+   "year": "1808~1810",
+   "focus": "50% 80%"
+  },
+  {
+   "file": "Mikalojus Konstantinas Ciurlionis - FAIRY TALE (FAIRY TALE OF KINGS) - 1909.jpg",
+   "title": "왕들의 동화",
+   "by": "미칼로유스 치우를리오니스",
+   "year": "1909",
+   "focus": "52% 55%"
+  },
+  {
+   "file": "El Greco - View of Toledo - Google Art Project.jpg",
+   "title": "톨레도 풍경",
+   "by": "엘 그레코",
+   "year": "1599년 무렵",
+   "focus": "60% 35%"
+  },
+  {
+   "file": "Paris 1910 Inondation avenue d'Antin.jpg",
+   "title": "물에 잠긴 당탱 대로",
+   "year": "1910",
+   "focus": "45% 50%",
+   "trim": "2 2 2 4"
+  },
+  {
+   "file": "Northeaster by Winslow Homer 1895.jpg",
+   "title": "북동풍",
+   "by": "윈즐로 호머",
+   "year": "1895",
+   "focus": "30% 40%"
+  },
+  {
+   "file": "Albrecht Dürer - Der Flügel einer Blauracke (ca. 1500).jpg",
+   "title": "파랑새의 날개",
+   "by": "알브레히트 뒤러",
+   "year": "1500년 무렵",
+   "focus": "50% 45%"
+  },
+  {
+   "file": "NASA-Apollo8-Dec24-Earthrise.jpg",
+   "title": "지구돋이",
+   "by": "빌 앤더스(아폴로 8호)",
+   "year": "1968",
+   "focus": "50% 62%"
+  },
+  {
+   "file": "Moonlight Marine MET DT240273.jpg",
+   "title": "달빛 바다",
+   "by": "앨버트 핑컴 라이더",
+   "year": "1870~1890",
+   "focus": "65% 50%",
+   "trim": "2 2 2 2"
+  },
+  {
+   "file": "Haeckel Discomedusae 8.jpg",
+   "title": "원반해파리",
+   "by": "에른스트 헤켈",
+   "year": "1904",
+   "focus": "60% 40%"
+  },
+  {
+   "file": "Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg",
+   "title": "눈 속의 사냥꾼",
+   "by": "피터르 브뤼헐",
+   "year": "1565",
+   "focus": "45% 45%"
+  },
+  {
+   "file": "Pale Blue Dot from Voyager 1 - PIA23645.tiff",
+   "title": "창백한 푸른 점",
+   "by": "보이저 1호",
+   "year": "1990",
+   "focus": "65% 40%"
+  },
+  {
+   "file": "Claude Monet - Arrival of the Normandy Train, Gare Saint-Lazare - Google Art Project.jpg",
+   "title": "노르망디 기차의 도착, 생라자르역",
+   "by": "클로드 모네",
+   "year": "1877",
+   "focus": "55% 45%"
+  },
+  {
+   "file": "Marey - birds.jpg",
+   "title": "새의 날갯짓",
+   "by": "에티엔쥘 마레",
+   "year": "1882년 무렵",
+   "focus": "60% 50%"
+  },
+  {
+   "file": "Sehando - detail.jpg",
+   "title": "세한도",
+   "by": "김정희",
+   "year": "1844",
+   "focus": "30% 50%",
+   "trim": "2 4 2 6"
+  },
+  {
+   "file": "Edvard Munch - The Sun - MM.M.00362 - Munch Museum.jpg",
+   "title": "태양",
+   "by": "에드바르 뭉크",
+   "year": "1910~1913",
+   "focus": "43% 35%",
+   "trim": "3 2 3 3"
+  },
+  {
+   "file": "Étienne-Louis Boullée, Cénotaphe de Newton - 02 - Élévation perspective.jpg",
+   "title": "뉴턴 기념관 설계도",
+   "by": "에티엔루이 불레",
+   "year": "1784",
+   "focus": "50% 45%",
+   "trim": "1 2 1 2"
+  },
+  {
+   "file": "Schoenen - s0011V1962 - Van Gogh Museum.jpg",
+   "title": "구두",
+   "by": "빈센트 반 고흐",
+   "year": "1886",
+   "focus": "50% 45%"
+  },
+  {
+   "file": "Pillars of creation 2014 HST WFC3-UVIS full-res denoised.jpg",
+   "title": "창조의 기둥",
+   "by": "허블 우주망원경",
+   "year": "2014",
+   "focus": "35% 45%"
+  },
+  {
+   "file": "View from the Window at Le Gras, Joseph Nicéphore Niépce.jpg",
+   "title": "르 그라 창밖 풍경",
+   "by": "니세포르 니엡스",
+   "year": "1826~1827",
+   "focus": "50% 50%"
+  },
+  {
+   "file": "Paul Klee, Swiss - Fish Magic - Google Art Project.jpg",
+   "title": "물고기 마술",
+   "by": "파울 클레",
+   "year": "1925",
+   "focus": "50% 45%"
+  },
+  {
+   "file": "1886 Georges-Pierre Seurat Evening Honfleurs anagoria IMG 6409a.JPG",
+   "title": "옹플뢰르의 저녁",
+   "by": "조르주 쇠라",
+   "year": "1886",
+   "focus": "30% 60%"
+  },
+  {
+   "file": "Fireworks at Ryogoku Bridge Guimet EO1841.jpg",
+   "title": "료고쿠의 불꽃놀이",
+   "by": "우타가와 히로시게",
+   "year": "1858",
+   "focus": "45% 45%",
+   "trim": "3 3 3 3"
+  },
+  {
+   "file": "Starry Night by Jean-François Millet.jpeg",
+   "title": "별이 빛나는 밤",
+   "by": "장프랑수아 밀레",
+   "year": "1850~1865",
+   "focus": "45% 35%"
+  },
+  {
+   "file": "Starry Night Over the Rhone.jpg",
+   "title": "론강의 별밤",
+   "by": "빈센트 반 고흐",
+   "year": "1888",
+   "focus": "55% 40%"
+  },
+  {
+   "file": "Leonardo da Vinci - A deluge - Google Art Project.jpg",
+   "title": "대홍수",
+   "by": "레오나르도 다빈치",
+   "year": "1517년 무렵",
+   "focus": "45% 50%"
+  },
+  {
+   "file": "PIA19048 realistic color Europa mosaic edited.jpg",
+   "title": "유로파의 얼음",
+   "by": "갈릴레오 탐사선",
+   "year": "1990년대 후반",
+   "focus": "50% 40%"
+  },
+  {
+   "file": "Pieter Bruegel the Elder - Landscape with the Fall of Icarus - Brussels, Royal Museums of Fine Arts of Belgium - Google Arts & Culture.jpg",
+   "title": "이카로스의 추락",
+   "by": "피터르 브뤼헐 추정",
+   "year": "1560년 무렵",
+   "focus": "45% 50%"
+  },
+  {
+   "file": "Snowflake - By Wilson Bentley ca. 1905 - MoPA.jpg",
+   "title": "눈송이",
+   "by": "윌슨 벤틀리",
+   "year": "1905년 무렵",
+   "focus": "50% 48%",
+   "trim": "7 4 7 4"
+  },
+  {
+   "file": "Caspar David Friedrich - Mondaufgang am Meer - Google Art Project.jpg",
+   "title": "바다 위의 월출",
+   "by": "카스파르 다비트 프리드리히",
+   "year": "1822",
+   "focus": "45% 50%"
+  },
+  {
+   "file": "Ad Parnassum, Paul Klee (1932, 274).jpg",
+   "title": "파르나소스에 이르다",
+   "by": "파울 클레",
+   "year": "1932",
+   "focus": "65% 30%"
+  },
+  {
+   "file": "Ma Yuan - Water Album - The Yellow River Breaches its Course.jpg",
+   "title": "거슬러 흐르는 황허",
+   "by": "마원",
+   "year": "13세기",
+   "focus": "60% 65%"
+  },
+  {
+   "file": "First medical X-ray by Wilhelm Röntgen of his wife Anna Bertha Ludwig's hand - 18951222.jpg",
+   "title": "손의 첫 엑스선 사진",
+   "by": "빌헬름 뢴트겐",
+   "year": "1895",
+   "focus": "45% 40%",
+   "trim": "12 14 11 13"
+  },
+  {
+   "file": "Gray Tree 1911.jpg",
+   "title": "회색 나무",
+   "by": "피트 몬드리안",
+   "year": "1911",
+   "focus": "50% 50%"
+  },
+  {
+   "file": "Hovhannes Aivazovsky - The Ninth Wave - Google Art Project.jpg",
+   "title": "아홉 번째 파도",
+   "by": "이반 아이바좁스키",
+   "year": "1850",
+   "focus": "65% 45%"
+  },
+  {
+   "file": "Equivalent, Set C2 No. 1 MET DP223958.jpg",
+   "title": "등가물",
+   "by": "앨프리드 스티글리츠",
+   "year": "1920년대",
+   "focus": "40% 60%",
+   "trim": "4 4 4 4"
+  },
+  {
+   "file": "P S Krøyer 1899 - Sommeraften ved Skagens strand. Kunstneren og hans hustru.jpg",
+   "title": "스카겐 해변의 여름 저녁, 화가와 아내",
+   "by": "페데르 세베린 크뢰위에르",
+   "year": "1899",
+   "focus": "68% 45%"
+  },
+  {
+   "file": "Fra Mauro World Map, c.1450 (1806 copy).jpg",
+   "title": "세계 지도",
+   "by": "프라 마우로",
+   "year": "1450년 무렵",
+   "focus": "50% 50%",
+   "trim": "3 3 3 3"
+  },
+  {
+   "file": "Vincent van Gogh - De slaapkamer - Google Art Project.jpg",
+   "title": "아를의 침실",
+   "by": "빈센트 반 고흐",
+   "year": "1888",
+   "focus": "50% 40%"
+  },
+  {
+   "file": "Iss072e147641 (Nov 9, 2024) -- A green and red aurora streaks through Earth's atmosphere as the International Space Station orbited 258 miles above Winnipeg.jpg",
+   "title": "우주에서 본 오로라",
+   "by": "국제우주정거장",
+   "year": "2024",
+   "focus": "60% 35%"
+  },
+  {
+   "file": "Carta Marina.jpeg",
+   "title": "바다 지도",
+   "by": "올라우스 망누스",
+   "year": "1539",
+   "focus": "30% 40%",
+   "trim": "2 3 2 2"
+  },
+  {
+   "file": "Ferdinand Hodler - Der Genfersee von Chexbres aus.jpg",
+   "title": "셰브르에서 본 레만호",
+   "by": "페르디난트 호들러",
+   "year": "1905",
+   "focus": "50% 45%"
+  },
+  {
+   "file": "Itō Jakuchū - Black rooster and nandin (Colorful Realm of Living Beings).jpg",
+   "title": "남천과 수탉",
+   "by": "이토 자쿠추",
+   "year": "18세기",
+   "focus": "50% 40%",
+   "trim": "8 8 8 6"
+  },
+  {
+   "file": "Gespenst by Hokusai.jpg",
+   "title": "초롱 유령",
+   "by": "가쓰시카 호쿠사이",
+   "year": "1831년 무렵",
+   "focus": "35% 45%"
+  },
+  {
+   "file": "Daedongyeojido (Gyujanggak) 01-08.jpg",
+   "title": "대동여지도의 경조오부도",
+   "by": "김정호",
+   "year": "1861",
+   "focus": "55% 45%"
+  }
+ ]
+}

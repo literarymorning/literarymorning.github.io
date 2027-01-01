@@ -1,6 +1,8 @@
 # Night·Drive 원고 하나로 사이트 글(nights/·drives/)과 라디오 회(라디오 저장소 episodes/)를 함께 만든다. 지침은 tools/reading-guide.md
 # 쓰기: python3 tools/reading_publish.py night|drive     (환경 변수 R 사이트 저장소, RADIO 라디오 저장소, W 작업 폴더)
-import datetime, json, os, re, shutil, subprocess, sys
+import datetime, json, os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import covers
 CH = sys.argv[1]
 assert CH in ('night', 'drive')
 R = os.environ.get('R', '/home/claude/site'); RADIO = os.environ.get('RADIO', '/home/claude/radio')
@@ -79,6 +81,10 @@ bad = [m for m in meta.get('moods') or [] if m not in MOODS]
 if bad or not 1 <= len(meta.get('moods') or []) <= 3: err(f'meta.moods는 {", ".join(MOODS)} 가운데 1~3개')
 if CH == 'night' and 'intense' in (meta.get('moods') or []): err('Night의 moods에 intense는 쓰지 않음')
 if len(meta.get('seeds') or []) != 3: err('meta.seeds는 셋')
+for s in meta.get('seeds') or []:
+    m = re.search(r'해 보[자세라]|하면 좋|할 수 있다|기술|방법|효과|활용|독자|시점|구성|묘사|드러[낸내]|보여 ?[준주]|배[우울운]|글쓰기', s)
+    if m: err(f'seeds가 가르치는 말투("{m.group(0)}"): {s[:40]}… — 지침 2장 「가져갈 만한 것」')
+    if len(s) > 120: warn(f'seeds 한 줄이 김({len(s)}자): {s[:30]}…')
 refs = meta.get('references') or []
 if len(refs) < 3: err('meta.references는 셋 이상')
 for r in refs:
@@ -96,19 +102,10 @@ else:
     for k in ('title', 'by'):
         if not (meta.get('subject') or {}).get(k): err(f'meta.subject.{k}이 없음')
 
-# 표지 그림: covers.json에 적어 두면 GitHub Actions(covers.yml)가 커먼즈에서 받아 온다
-cid, cp, cover = f'{CH}-{date}', f'{R}/covers.json', meta.get('cover')
-C = json.load(open(cp, encoding='utf-8'))
-old = next((c for c in C['covers'] if c['id'] == cid), None)
-if cover:
-    for k in ('file', 'title', 'year'):
-        if not str(cover.get(k) or '').strip(): err(f'meta.cover.{k}이 없음')
-    if str(cover.get('file', '')).startswith('File:'): cover['file'] = cover['file'][5:]
-    if not re.search(r'\.(jpe?g|png|tiff?|webp|gif|webm|ogv)$', str(cover.get('file', '')), re.I): err('meta.cover.file은 커먼즈의 그림·동영상 파일 이름(확장자까지)')
-    if re.search(r'\.(webm|ogv)$', str(cover.get('file', '')), re.I) and cover.get('at') is None: err('meta.cover.at(동영상에서 뽑을 초)이 없음')
-    if cover.get('focus') and not re.match(r'^\d+% \d+%$', cover['focus']): err('meta.cover.focus는 "50% 30%" 꼴')
-elif CH == 'drive' and not old: warn('meta.cover가 없음 — 대상과 이어지는 저작권이 끝난 그림을 찾지 못했을 때만. 돌려 쓰는 그림이 걸린다')
-
+# 표지 그림: 글에 "cover"로 남기면 GitHub Actions(covers.yml)가 커먼즈에서 받아 온다
+cover = meta.get('cover')
+e2, w2 = covers.check(cover, R, f'{CH}-{date}')
+errs += e2; warns += w2
 q = meta.get('quote')
 if q:
     if CH != 'night' or not isinstance(q, dict) or not str(q.get('text') or '').strip(): err('meta.quote는 Night에만, {"text", "where"}')
@@ -137,12 +134,13 @@ no = next((e['no'] for e in L['readings'] if e['date'] == date), max([e.get('no'
 # 라디오 회: Night의 마지막 꼭지는 늘 close
 keys = (['open', 'a', 'b', 'close'] if series else ['open', 'a', 'b', 'c', 'close']) if CH == 'night' else ['s1', 's2', 's3', 's4', 's5']
 corner = ('Novel of the Week' if series else CORNER[meta['source']]) if CH == 'night' else FIELD[meta['field']]
-rt = [{'key': 'hi', 'stop': 'Good evening' if CH == 'night' else 'Good morning', 'paras': hi}] + [{'key': k, 'stop': t['stop'], 'paras': ps} for k, t, ps in zip(keys, talks, radio)]
+rt = [{'key': 'hi', 'stop': 'Good evening' if CH == 'night' else 'Hello', 'paras': hi}] + [{'key': k, 'stop': t['stop'], 'paras': ps} for k, t, ps in zip(keys, talks, radio)]
 src = [{'label': 'The Literary Morning — 글로 읽기', 'url': f'https://literarymorning.github.io/#{CH}-{date}'}] + [{'label': f"{r['kind']} — {r['text']}", 'url': r['url']} for r in refs if r.get('url')]
 ep = {'date': date, 'channel': CH, 'corner': corner, 'title': meta['radioTitle'], 'moods': meta['moods'], 'talks': rt, 'sources': src}
 # 사이트 글
 art = {k: meta[k] for k in ('title', 'dek', 'question', 'source', 'work', 'edition', 'readUrl', 'quote', 'series', 'field', 'subject', 'seeds', 'references', 'tags') if meta.get(k)}
 if art.get('quote'): art['quote'] = {'text': q['text'].strip(), 'author': w['author'], 'work': w['title'], **({'url': meta['readUrl']} if meta.get('readUrl') else {}), 'where': q.get('where', '')}
+if cover: art['cover'] = covers.clean(cover)
 art = {'date': date, 'no': no, 'channel': CH, 'generatedAt': now, **art, 'body': [{'heading': t['heading'], 'blocks': [{'p': p} for p in t['paras']]} for t in talks],
        'radio': {'title': meta['radioTitle'], 'corner': corner, 'chars': {t['key']: len(say(t['paras']).encode('utf-16-le')) // 2 for t in rt}}}
 ent = {'date': date, 'no': no, 'title': meta['title'], 'dek': meta['dek'], 'question': meta['question'], 'tags': meta['tags']}
@@ -159,7 +157,7 @@ def put(path, obj, indent=None):
 
 
 put(f'{R}/{CH}s/{date}.json', art)
-L.setdefault('about', 'Night: 평일 밤의 소설 읽기' if CH == 'night' else 'Drive: 평일 아침의 영화·미술·음악·스포츠·사건 읽기')
+L.setdefault('about', 'Night: 평일 밤의 소설 읽기' if CH == 'night' else 'Drive: 평일의 영화·미술·음악·스포츠·사건 읽기')
 L['updatedAt'] = now
 L['readings'] = sorted(prev + [ent], key=lambda e: e['date'], reverse=True)
 put(lp, L, 1)
@@ -167,12 +165,6 @@ put(f'{RADIO}/episodes/{CH}/{date}.json', ep, 1)
 ip = f'{RADIO}/episodes/{CH}/index.json'
 idx = [e for e in json.load(open(ip, encoding='utf-8')) if e['date'] != date] + [{'date': date, 'corner': corner, 'title': meta['radioTitle']}]
 put(ip, sorted(idx, key=lambda e: e['date'], reverse=True), 1)
-if cover and not (old and old.get('file') == cover['file'] and old.get('at') == cover.get('at')):
-    new = {'id': cid, **{k: cover[k] for k in ('file', 'at', 'title', 'by', 'year', 'focus') if cover.get(k) not in (None, '')}}
-    C['covers'] = [new] + [c for c in C['covers'] if c['id'] != cid]
-    for f in (f'{R}/covers/{cid}.jpg', f'{R}/covers/{cid}-s.jpg'):      # 그림을 바꾸면 새로 받게
-        if os.path.exists(f): os.remove(f)
-    put(cp, C, 1)
 pool = meta.get('pool') or {}
 if pool.get('file') in ('established.json', 'past-winners.json') and pool.get('id'):
     p = f"{R}/{pool['file']}"; raw = open(p, encoding='utf-8').read(); d = json.loads(raw)

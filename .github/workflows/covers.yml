@@ -1,10 +1,10 @@
-# 표지 그림(covers.json)을 위키미디어 커먼즈에서 받아 covers/에 둔다(tools/cover_fetch.py). 저작권이 끝난 그림만.
+# 표지가 없는 글마다 그림을 하나씩 받아 covers/에 둔다(tools/cover_fetch.py). 글이 고른 그림이 먼저, 없으면 covers-stock.json의 여분. 저작권이 끝난 그림만.
 name: 표지 그림
 
 on:
   push:
     branches: [main]
-    paths: ['covers.json', 'tools/cover_fetch.py', '.github/workflows/covers.yml']
+    paths: ['index.json', 'essays.json', 'authors.json', 'nights.json', 'drives.json', 'covers-stock.json', 'tools/cover_fetch.py', 'tools/covers.py', '.github/workflows/covers.yml']
   workflow_dispatch:
 
 permissions:
@@ -18,14 +18,19 @@ concurrency:
 jobs:
   covers:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref_name }}
+          ref: main
           sparse-checkout: |
             tools
             covers
+            issues
+            essays
+            authors
+            nights
+            drives
       - name: 도구 설치
         run: |
           for i in 1 2 3 4; do
@@ -43,10 +48,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse covers covers.json
+          git add --sparse -A covers covers.json
           git diff --cached --quiet && exit 0
           git commit -q -m "표지 그림"
-          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && { gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true; exit 0; }; sleep 8; done
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && { gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true; exit 0; }; sleep 8; done
           exit 1
       - name: 실패 확인
         run: if [ -s /tmp/cover_failed ]; then cat /tmp/cover_failed; exit 1; fi

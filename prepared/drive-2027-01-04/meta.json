@@ -4,36 +4,139 @@
  "radioTitle": "The film that was told to die",
  "dek": "1925년, 독일에서 영화 한 편을 모조리 없애라는 명령이 내려졌다. 『노스페라투』는 살아남았고, 이 영화가 지어낸 규칙 하나는 아무도 출처를 모르는 전설이 되었다.",
  "question": "법원이 없애라고 한 영화의 규칙을, 왜 우리는 옛날부터 내려온 전설로 기억할까?",
- "moods": ["dreamy", "wistful", "bright"],
+ "moods": [
+  "dreamy",
+  "wistful",
+  "bright"
+ ],
  "field": "영화",
- "subject": {"title": "노스페라투", "titleOriginal": "Nosferatu, eine Symphonie des Grauens", "by": "F. W. 무르나우", "when": "1922", "where": "독일"},
+ "subject": {
+  "title": "노스페라투",
+  "titleOriginal": "Nosferatu, eine Symphonie des Grauens",
+  "by": "F. W. 무르나우",
+  "when": "1922",
+  "where": "독일"
+ },
  "seeds": [
-  "남의 이야기에서 훔친 것은 다 들키고, 제 손으로 지어낸 단 하나는 남의 것으로 알려진 작가.",
-  "창고에서 색을 되찾자 낮이 밤으로 바뀌는 필름. 누군가 평생 낮으로 기억해 온 일이 실은 밤에 있었다.",
-  "상자 쉰 개 가운데 마흔아홉 개를 태운 사람이, 마지막 하나를 정말 찾고 싶은지 스스로 묻는 밤."
+  "흙이 든 상자를 마흔아홉 개 태운 사람이 쉰 번째 상자 앞에서 성냥을 도로 집어넣는다. 싹이 나 있다.",
+  "평생 대낮이었다고 기억해 온 일이 밤에 일어났던 거라면, 그날 창밖에서 들리던 아이들 소리는 누구였을까.",
+  "이름표를 뗀 외투. 입는 사람마다 왼쪽 주머니에서 같은 극장표가 나온다."
  ],
  "references": [
-  {"kind": "영화 자막", "text": "위키문헌, 『노스페라투』 영어 자막", "url": "https://en.wikisource.org/wiki/Nosferatu"},
-  {"kind": "영화 자막", "text": "위키인용집, 독일어 원자막 — 첫닭의 울음을 ‘잊게’ 한다는 대목", "url": "https://it.wikiquote.org/wiki/Nosferatu_il_vampiro"},
-  {"kind": "소송", "text": "EBSCO, 1925년 저작권 판결의 경위와 살아남은 필름들", "url": "https://www.ebsco.com/research-starters/film/nosferatu-found-have-violated-dracula-copyright"},
-  {"kind": "소송", "text": "Mental Floss, 세계로 퍼진 『노스페라투』", "url": "https://www.mentalfloss.com/entertainment/movies/how-nosferatu-vampire-movie-went-worldwide"},
-  {"kind": "소송", "text": "에모리대학교 Vampires, Nosferatu, Dracula, and the Law", "url": "https://scholarblogs.emory.edu/vampires/?p=10"},
-  {"kind": "복원", "text": "일 치네마 리트로바토, 2005/06년 복원의 바탕이 된 필름들", "url": "https://ilcinemaritrovato.it/en/film/nosferatu-eine-symphonie-des-grauens/"},
-  {"kind": "복원", "text": "Brenton Film, 에노 파탈라스의 복원 기록 — 물들인 필름과 사라진 밤", "url": "https://brentonfilm.com/nosferatu-chronicles-from-the-vaults"},
-  {"kind": "제작", "text": "Empire, 카메라 한 대와 쥐를 구하는 광고", "url": "https://empireonline.com/movies/features/why-1922-nosferatu-most-influential-horror-movies"},
-  {"kind": "비평", "text": "로저 이버트, 음화로 찍은 숲", "url": "https://www.rogerebert.com/?p=43228"},
-  {"kind": "비평", "text": "독일 연방정치교육원, 영화 정전 『노스페라투』", "url": "https://www.bpb.de/gesellschaft/bildung/filmbildung/filmkanon/43529/nosferatu-eine-symphonie-des-grauens"},
-  {"kind": "개작", "text": "Brenton Film, 1930년판 『열두 번째 시간』", "url": "https://brentonfilm.com/?p=18759"},
-  {"kind": "원작", "text": "브램 스토커 『드라큘라』 13장, 피커딜리의 백작", "url": "https://annotatingdracula.commons.gc.cuny.edu/?p=266"},
-  {"kind": "원작", "text": "브램 스토커 『드라큘라』 22장, 낮의 백작이 하지 못하는 일", "url": "https://pressbooks.library.torontomu.ca/dracula/chapter/22/"},
-  {"kind": "흡혈귀와 햇빛", "text": "내셔널 지오그래픽, 흡혈귀는 어떻게 해를 못 보게 되었나", "url": "https://www.nationalgeographic.com/history/article/vampires-daywalkers-versus-nightwalkers"},
-  {"kind": "흡혈귀와 햇빛", "text": "Snopes, 소설 속 드라큘라의 낮", "url": "https://www.snopes.com/fact-check/dracula/"},
-  {"kind": "1958년 『드라큘라』", "text": "영국영화협회, 커튼을 뜯어내는 마지막 장면", "url": "https://www.bfi.org.uk/features/why-i-love-dracula"},
-  {"kind": "심리학", "text": "Jacoby 외, Becoming Famous Overnight (1989)", "url": "https://www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/wintersemester2011-12/seminarsozialekognitionundattribution/jacoby_famous-overnight_1989.pdf"},
-  {"kind": "심리학", "text": "하버드 헬스, 칙센트미하이의 몰입과 시간 감각", "url": "https://www.health.harvard.edu/blog/go-with-the-flow-engagement-and-concentration-are-key-201307266516"},
-  {"kind": "생각", "text": "발터 벤야민, 기계 복제 시대의 예술작품", "url": "https://www.marxists.org/reference/subject/philosophy/works/ge/benjamin.htm"},
-  {"kind": "닭 울음", "text": "셰익스피어 『햄릿』 1막 1장", "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/1/"}
+  {
+   "kind": "영화 자막",
+   "text": "위키문헌, 『노스페라투』 영어 자막",
+   "url": "https://en.wikisource.org/wiki/Nosferatu"
+  },
+  {
+   "kind": "영화 자막",
+   "text": "위키인용집, 독일어 원자막 — 첫닭의 울음을 ‘잊게’ 한다는 대목",
+   "url": "https://it.wikiquote.org/wiki/Nosferatu_il_vampiro"
+  },
+  {
+   "kind": "소송",
+   "text": "EBSCO, 1925년 저작권 판결의 경위와 살아남은 필름들",
+   "url": "https://www.ebsco.com/research-starters/film/nosferatu-found-have-violated-dracula-copyright"
+  },
+  {
+   "kind": "소송",
+   "text": "Mental Floss, 세계로 퍼진 『노스페라투』",
+   "url": "https://www.mentalfloss.com/entertainment/movies/how-nosferatu-vampire-movie-went-worldwide"
+  },
+  {
+   "kind": "소송",
+   "text": "에모리대학교 Vampires, Nosferatu, Dracula, and the Law",
+   "url": "https://scholarblogs.emory.edu/vampires/?p=10"
+  },
+  {
+   "kind": "복원",
+   "text": "일 치네마 리트로바토, 2005/06년 복원의 바탕이 된 필름들",
+   "url": "https://ilcinemaritrovato.it/en/film/nosferatu-eine-symphonie-des-grauens/"
+  },
+  {
+   "kind": "복원",
+   "text": "Brenton Film, 에노 파탈라스의 복원 기록 — 물들인 필름과 사라진 밤",
+   "url": "https://brentonfilm.com/nosferatu-chronicles-from-the-vaults"
+  },
+  {
+   "kind": "제작",
+   "text": "Empire, 카메라 한 대와 쥐를 구하는 광고",
+   "url": "https://empireonline.com/movies/features/why-1922-nosferatu-most-influential-horror-movies"
+  },
+  {
+   "kind": "비평",
+   "text": "로저 이버트, 음화로 찍은 숲",
+   "url": "https://www.rogerebert.com/?p=43228"
+  },
+  {
+   "kind": "비평",
+   "text": "독일 연방정치교육원, 영화 정전 『노스페라투』",
+   "url": "https://www.bpb.de/gesellschaft/bildung/filmbildung/filmkanon/43529/nosferatu-eine-symphonie-des-grauens"
+  },
+  {
+   "kind": "개작",
+   "text": "Brenton Film, 1930년판 『열두 번째 시간』",
+   "url": "https://brentonfilm.com/?p=18759"
+  },
+  {
+   "kind": "원작",
+   "text": "브램 스토커 『드라큘라』 13장, 피커딜리의 백작",
+   "url": "https://annotatingdracula.commons.gc.cuny.edu/?p=266"
+  },
+  {
+   "kind": "원작",
+   "text": "브램 스토커 『드라큘라』 22장, 낮의 백작이 하지 못하는 일",
+   "url": "https://pressbooks.library.torontomu.ca/dracula/chapter/22/"
+  },
+  {
+   "kind": "흡혈귀와 햇빛",
+   "text": "내셔널 지오그래픽, 흡혈귀는 어떻게 해를 못 보게 되었나",
+   "url": "https://www.nationalgeographic.com/history/article/vampires-daywalkers-versus-nightwalkers"
+  },
+  {
+   "kind": "흡혈귀와 햇빛",
+   "text": "Snopes, 소설 속 드라큘라의 낮",
+   "url": "https://www.snopes.com/fact-check/dracula/"
+  },
+  {
+   "kind": "1958년 『드라큘라』",
+   "text": "영국영화협회, 커튼을 뜯어내는 마지막 장면",
+   "url": "https://www.bfi.org.uk/features/why-i-love-dracula"
+  },
+  {
+   "kind": "심리학",
+   "text": "Jacoby 외, Becoming Famous Overnight (1989)",
+   "url": "https://www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/wintersemester2011-12/seminarsozialekognitionundattribution/jacoby_famous-overnight_1989.pdf"
+  },
+  {
+   "kind": "심리학",
+   "text": "하버드 헬스, 칙센트미하이의 몰입과 시간 감각",
+   "url": "https://www.health.harvard.edu/blog/go-with-the-flow-engagement-and-concentration-are-key-201307266516"
+  },
+  {
+   "kind": "생각",
+   "text": "발터 벤야민, 기계 복제 시대의 예술작품",
+   "url": "https://www.marxists.org/reference/subject/philosophy/works/ge/benjamin.htm"
+  },
+  {
+   "kind": "닭 울음",
+   "text": "셰익스피어 『햄릿』 1막 1장",
+   "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/1/1/"
+  }
  ],
- "tags": ["노스페라투", "무르나우", "드라큘라", "복제와 원본", "기억"],
- "cover": {"file": "Nosferatu (1922).webm", "at": 5304, "title": "노스페라투", "by": "F. W. 무르나우", "year": "1922", "focus": "42% 20%"}
+ "tags": [
+  "노스페라투",
+  "무르나우",
+  "드라큘라",
+  "복제와 원본",
+  "기억"
+ ],
+ "cover": {
+  "file": "Nosferatu (1922).webm",
+  "at": 5304,
+  "title": "노스페라투",
+  "by": "F. W. 무르나우",
+  "year": "1922",
+  "focus": "42% 20%"
+ }
 }
