@@ -2,6 +2,22 @@
  "about": "표지 그림. id가 drive-날짜·night-날짜면 그 글의 표지, pool이 true면 짝이 없는 날에 돌려 쓴다. 저작권이 끝난 것만.",
  "covers": [
   {
+   "id": "drive-2027-01-04",
+   "at": 5299,
+   "file": "Nosferatu (1922).webm",
+   "title": "노스페라투",
+   "by": "F. W. 무르나우",
+   "year": "1922"
+  },
+  {
+   "id": "shadow",
+   "at": 5219,
+   "file": "Nosferatu (1922).webm",
+   "title": "노스페라투",
+   "by": "F. W. 무르나우",
+   "year": "1922"
+  },
+  {
    "id": "daguerre",
    "pool": true,
    "file": "Boulevard du Temple by Daguerre.jpg",
