@@ -751,7 +751,7 @@ body.rd main [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
           <button type="button" class="more-btn" data-v="" aria-pressed="true">전체</button>
           <button type="button" class="more-btn" data-v="night" aria-pressed="false">Night</button>
           <button type="button" class="more-btn" data-v="drive" aria-pressed="false">Drive</button>
-          <button type="button" class="more-btn" data-v="space" aria-pressed="false">Space</button>
+          <button type="button" class="more-btn" data-v="space" aria-pressed="false">Spaces</button>
           <button type="button" class="more-btn" data-v="author" aria-pressed="false">Authors</button>
           <button type="button" class="more-btn" data-v="feature" aria-pressed="false">특집</button>
           <button type="button" class="more-btn" data-v="shorts" aria-pressed="false">단편</button>
@@ -2182,7 +2182,7 @@ body.rd main [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   function renderCornerNav() {
     var nav = $("corner-nav");
     nav.replaceChildren();
-    [["issue", "Morning"], ["night", "Night"], ["drive", "Drive"], ["space", "Space"], ["author", "Authors"]].forEach(function (c) {
+    [["issue", "Morning"], ["night", "Night"], ["drive", "Drive"], ["space", "Spaces"], ["author", "Authors"]].forEach(function (c) {
       var t = timeline.filter(function (x) { return c[0] === "issue" ? x.kind === "issue" : x.corner === c[0]; })[0];
       var b = el("button", null, c[1]), here = (timeline.filter(function (x) { return x.id === currentId; })[0] || {});
       b.type = "button"; b.lang = "en";

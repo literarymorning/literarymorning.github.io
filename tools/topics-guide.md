@@ -6,7 +6,7 @@
 1. 무엇인지 검색해 확인한다. 같은 이름이 여럿이면 말한 맥락에 맞는 것으로 고르고, 그래도 갈리면 그때만 묻는다. 새 작품은 기억으로 단정하지 않는다.
 2. 갈 곳을 정한다.
    - 영화·애니메이션·만화·미술·음악·건축·스포츠·사건사고 → **Drive**: `topics.json`에 channel "drive", field는 여덟 갈래 가운데 하나.
-   - 소설 한 편 → **Night**: `topics.json`에 channel "night". 장편이면 form "장편소설"(장편 주간에 쓴다). 그 소설의 집·방·길이 이야기의 핵심이면 **Space**: `essays.json`의 requests(README 참고).
+   - 소설 한 편 → **Night**: `topics.json`에 channel "night". 장편이면 form "장편소설"(장편 주간에 쓴다). 그 소설의 집·방·길이 이야기의 핵심이면 **Spaces**: `essays.json`의 requests(README 참고).
    - 작가 한 사람 → **Authors**: `requests.json`의 writers.
    - 여러 작품을 묶는 주제, 문단의 일 → **Morning 특집**: `requests.json`의 features.
    - 둘에 걸치면 가장 깊어질 곳 하나로. 만화 원작 애니메이션은 작가가 말한 쪽으로.
