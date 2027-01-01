@@ -143,8 +143,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.masthead { display: flex; flex-direction: column; gap: 14px; padding-block: 10px 24px; }
-.band .nameplate-sub, .band .dateline { color: var(--band-muted); }
+.masthead { display: flex; flex-direction: column; gap: 14px; padding-block: 0 24px; }
+.masthead .quote:not([hidden]) { margin: 36px auto 12px; }
 /* 표지: 그날의 그림 한 장 위에 제호와 호수만. 글자색은 그림에서 가장 밝은 빛(--light), 아래쪽은 그림의 어둠(--dark)으로 잠긴다 */
 .cover {
   --light: #f3f1ec; --dark: #14161a; --focus: 50% 50%;
@@ -161,8 +161,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 }
 .flag span { display: block; }
 .cover-no { position: absolute; right: 0; top: 0; margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.0625rem; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.cover-credit { margin: 0; font-size: 0.75rem; color: var(--band-muted); text-align: right; }
-.cover-credit a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
 .mast-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .mast-tools .install { margin-top: 0; align-items: flex-start; }
 @media (min-width: 760px) {
@@ -177,21 +175,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .cover-img.dawn { animation: dawn 1.9s cubic-bezier(.2, .6, .2, 1) both; }
   @keyframes dawn { from { filter: brightness(.12) saturate(.5); } to { filter: none; } }
 }
-.nameplate-sub {
-  font-family: var(--font-display);
-  font-size: var(--step--1);
-  letter-spacing: 0.04em;
-}
-.dateline {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-  gap: 2px 14px;
-  font-size: var(--step--1);
-  font-variant-numeric: tabular-nums;
-  border-top: 3px double var(--ink);
-  border-bottom: 1px solid var(--ink);
-  padding-block: 6px;
-}
-.dateline strong { color: var(--ink); font-weight: 600; }
 .install { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 6px; }
 .install-btn {
   font: 600 0.6875rem var(--font-body);
@@ -213,10 +196,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   border-radius: 3px; background: var(--accent); color: var(--sheet);
   font-family: var(--font-body); font-size: 0.6875rem; font-weight: 600; line-height: 1.6;
 }
-@media (max-width: 560px) {
-  .dateline { justify-content: center; text-align: center; }
-}
-/* 오늘의 문장: 날짜 줄 아래, 그날 소개하는 단편에서 한 문장 */
+/* 오늘의 문장: 표지 바로 아래, 그날 소개하는 작품에서 한 문장 */
 .quote { margin: 4px auto 2px; max-width: 38em; text-align: center; display: flex; flex-direction: column; gap: 4px; }
 .quote blockquote {
   margin: 0;
@@ -620,11 +600,11 @@ body.tint .band { border-bottom: 0; }
 /* ===== 읽는 글: Night·Drive·공간·작가. 상자를 걷고, 표지를 조각내어 부분 사이에 둔다 ===== */
 body.rd { overflow-x: clip; }   /* 스크롤바가 자리를 차지하는 PC에서 100vw가 조금 넘치는 것을 자른다 */
 body.rd .masthead { gap: 0; padding-block: 0; }
+body.rd .masthead .quote:not([hidden]) { margin-bottom: 26px; }
 body.rd .wrap, body.rd .page { max-width: 1120px; }
 body.rd .page { padding-block: 0 72px; gap: 0; }
 body.rd .layout, body.rd main { display: block; max-width: none; }
-body.rd .rail-deadlines, body.rd .mast-tools, body.rd .dateline, body.rd .cover-credit, body.rd #headline, body.rd #lede { display: none; }
-body.rd #quote:not([hidden]) { margin: 36px 0 26px; }
+body.rd .rail-deadlines, body.rd .mast-tools, body.rd #headline, body.rd #lede { display: none; }
 body.rd .rail-archive { margin-top: 44px; }
 .rd-open { padding: 44px 0 0; }
 .rd-open { display: flex; flex-direction: column; } .rd-side, .rd-lead { display: contents; }
@@ -689,12 +669,13 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
 .rd-src li span { margin-right: 8px; color: var(--muted); }
 .rd-note { display: grid; gap: 6px; padding: 22px 0 0; font-size: 0.875rem; line-height: 1.65; color: var(--muted); word-break: keep-all; }
 .rd-note p { margin: 0; }
+body:not(.rd) .rd-note { padding-top: 18px; border-top: 1px solid var(--rule); }
 .rd-src li a, .rd-note a, .rd-sub a { color: inherit; text-decoration-thickness: 1px; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); }
 .rd-sub a { color: var(--accent); }
 @media (max-width: 759px) { body.rd .page, body.rd .wrap { padding-inline: 20px; } }
 @media (min-width: 900px) {
   .corner-nav:not([hidden]) { justify-content: flex-start; gap: 30px; }
-  body.rd #quote:not([hidden]) { max-width: none; margin-inline: 0; text-align: start; } body.rd #quote * { text-align: start; }
+  .masthead .quote:not([hidden]) { max-width: none; margin-inline: 0; text-align: start; } .masthead .quote * { text-align: start; }
   .rd-open, .rd-part { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 40rem); column-gap: 72px; justify-content: space-between; }
   .rd-open { padding-top: 72px; row-gap: 56px; }
   .rd-open h1 { grid-column: 1 / -1; font-size: clamp(3.5rem, 6.2vw, 5.5rem); line-height: 1.12; }
@@ -724,8 +705,6 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
 </div>
 <div class="band">
   <header class="masthead wrap">
-    <p class="cover-credit" id="cover-credit" hidden></p>
-    <div class="dateline" id="dateline"><span>브리핑을 불러오는 중입니다</span></div>
     <figure class="quote" id="quote" hidden><blockquote id="quote-text"></blockquote><figcaption id="quote-by"></figcaption></figure>
     <nav class="corner-nav" id="corner-nav" aria-label="코너마다 가장 새 글" hidden></nav>
     <p class="since" id="since" hidden></p>
@@ -837,26 +816,10 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
   function safeUrl(u) {
     return typeof u === "string" && /^https?:\/\//i.test(u) ? u : null;
   }
-  function kstTime(iso) {
-    try {
-      var d = new Date(iso);
-      if (isNaN(d)) return null;
-      return new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", hour: "numeric", minute: "2-digit" }).format(d);
-    } catch (e) { return null; }
-  }
   function asArray(v) { return Array.isArray(v) ? v : []; }
   function man(n) { return Number(n).toLocaleString("ko-KR") + "만 원"; }
   var REGIONS = ["영미권", "남미권", "유럽", "러시아", "중국", "일본", "아시아", "제3세계"];
   function regionRank(it) { var i = REGIONS.indexOf(it && it.region); return i < 0 ? REGIONS.length : i; }
-
-  function renderDateline(issue) {
-    var dl = $("dateline");
-    dl.replaceChildren();
-    dl.appendChild(el("span", null, "문학 조간"));
-    dl.appendChild(el("strong", null, longDate(issue.date)));
-    var t = issue.generatedAt ? kstTime(issue.generatedAt) : null;
-    dl.appendChild(el("span", null, t ? t + " 발행" : ""));
-  }
 
   // 오늘의 문장: issue.quote = { text, author, work, url }
   function renderQuote(issue) {
@@ -2129,7 +2092,7 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
     eds.forEach(function (x, i) { note.appendChild(line("p", i ? "" : "읽은 판본  ", out(x.name, x.url))); });
     var en = (e.edition && e.edition.note) || e.editionNote;
     if (en) note.appendChild(el("p", null, en));
-    if (c) note.appendChild(line("p", "표지  ", out([c.title, c.by, c.year].filter(Boolean).join(", "), c.page)));
+    if (c) note.appendChild(coverLine(c));
     if (e.audio) note.appendChild(el("p", null, e.channel ? "목소리  라디오 앱 RADIODIO의 방송에서 이야기만 이은 것. 구글 제미나이 음성 합성" : "목소리  낭독용 원고를 " + (e.audio.engine === "gemini" ? "구글 제미나이 음성 합성" : "자동 음성 합성") + "으로 읽은 것"));
     main.appendChild(note);
     if (firstRender) { main.classList.add("fresh"); firstRender = false; }
@@ -2148,12 +2111,6 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
     currentId = entry.id;
     setDay(entry.date);
     var today = kstToday();
-    var dl = $("dateline");
-    dl.replaceChildren();
-    dl.appendChild(el("span", null, entry.corner === "night" || entry.corner === "drive" ? cornerOf(entry).short : cornerOf(entry).label));
-    dl.appendChild(el("strong", null, longDate(entry.date)));
-    var t = e && e.generatedAt ? kstTime(e.generatedAt) : null;
-    dl.appendChild(el("span", null, t ? t + " 발행" : ""));
     renderCornerNav();
     renderCover(entry);
     var h = $("headline"), l = $("lede");
@@ -2206,11 +2163,11 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
     if (meta) meta.setAttribute("content", c.dark);
   }
   function renderCover(entry) {
-    var box = $("cover"), img = $("cover-img"), cr = $("cover-credit"), c = coverOf(entry);
+    var box = $("cover"), img = $("cover-img"), c = coverOf(entry);
     document.body.classList.toggle("rd", !!entry.corner);
     tint(c);
     $("cover-no").textContent = !entry.corner ? (entry.issue ? "제" + entry.issue + "호" : "") : (entry.no ? "제" + entry.no + "회" : "");
-    cr.hidden = img.hidden = !c;
+    img.hidden = !c;
     if (!c) { ["--light", "--dark", "--focus"].forEach(function (k) { box.style.removeProperty(k); }); return; }
     box.style.setProperty("--light", /^#[0-9a-f]{6}$/i.test(c.light) ? c.light : "#f3f1ec");
     box.style.setProperty("--dark", /^#[0-9a-f]{6}$/i.test(c.dark) ? c.dark : "#14161a");
@@ -2218,10 +2175,9 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
     img.classList.toggle("dawn", !coverSeen); coverSeen = true;
     var base = "covers/" + c.id;
     if (img.getAttribute("src") !== base + ".jpg") { img.srcset = base + "-s.jpg 1100w, " + base + ".jpg " + Math.max(1400, c.w) + "w"; img.sizes = "(min-width: 760px) 100vw, 900px"; img.src = base + ".jpg"; }
-    cr.replaceChildren(document.createTextNode("표지 "));
-    var t = [c.title, c.by, c.year].filter(Boolean).join(", "), u = safeUrl(c.page);
-    if (u) { var a = el("a", null, t); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; cr.appendChild(a); } else cr.appendChild(document.createTextNode(t));
   }
+
+  function coverLine(c) { return line("p", "표지  ", out([c.title, c.by, c.year].filter(Boolean).join(", "), c.page)); }
 
   /* 머리말 아래: 코너마다 가장 새 글 하나씩. 지금 보는 것은 눌린 모양 */
   function renderCornerNav() {
@@ -2289,7 +2245,6 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
     currentId = issue.id;
     setDay(issue.date);
     var today = kstToday();
-    renderDateline(issue);
     renderCornerNav();
     renderCover(issue);
     renderQuote(issue);
@@ -2300,6 +2255,10 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
     l.textContent = issue.lede || "";
     l.hidden = !issue.lede;
     renderSections(issue, today);
+    var foot = el("div", "rd-note"), cv = coverOf(issue);      // 날짜와 그림의 출처는 맨 끝에(운영자: 표지 밑의 날짜 줄은 없앤다)
+    foot.appendChild(el("p", null, longDate(issue.date)));
+    if (cv) foot.appendChild(coverLine(cv));
+    $("sections").appendChild(foot);
     renderDeadlines(today);
     if (view) markCurrent(); else if (!($("q").value.trim().length >= 2)) renderArchive();
     if (fromClick) {
@@ -2309,7 +2268,6 @@ body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , 
   }
 
   function renderNoData(title, detail) {
-    $("dateline").replaceChildren(el("span", null, "아직 발행된 호가 없습니다"));
     var main = $("sections");
     main.replaceChildren();
     var e = el("div", "empty");
