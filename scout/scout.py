@@ -1,0 +1,39 @@
+import io, json, os, re, time, urllib.parse, urllib.request, subprocess
+from concurrent.futures import ThreadPoolExecutor
+UA={'User-Agent':'TheLiteraryMorning/1.0 (https://literarymorning.github.io; cover images)'}
+API='https://commons.wikimedia.org/w/api.php?'
+def get(u,n=5):
+    for i in range(n):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60) as r: return r.read()
+        except Exception as e: err=e; time.sleep(3*(i+1))
+    raise err
+out=[]
+for ln in open('scout/q.txt',encoding='utf-8'):
+    q,t,by,y=ln.strip().split('|')
+    p={'action':'query','format':'json','formatversion':'2','generator':'search','gsrnamespace':'6','gsrsearch':q+' filetype:bitmap','gsrlimit':'9','prop':'imageinfo','iiprop':'url|size|mime|extmetadata','iiurlwidth':'330','iiextmetadatafilter':'LicenseShortName|Artist|DateTimeOriginal'}
+    try: pages=json.loads(get(API+urllib.parse.urlencode(p))).get('query',{}).get('pages',[])
+    except Exception as e: print('x',q,e); continue
+    n=0
+    for g in sorted(pages,key=lambda g:g.get('index',99)):
+        i=(g.get('imageinfo') or [{}])[0]; lic=i.get('extmetadata',{}).get('LicenseShortName',{}).get('value','')
+        if not re.search(r'public domain|^pd|cc0|no restrictions',lic,re.I) or i.get('width',0)<1500 or i.get('height',0)<1000 or not i.get('thumburl'): continue
+        out.append({'n':len(out),'file':g['title'][5:],'w':i['width'],'h':i['height'],'thumb':i['thumburl'],'title':t,'by':by,'year':y,'lic':lic}); n+=1
+        if n==3: break
+    print(len(out),q,n,flush=True); time.sleep(.3)
+os.makedirs('scout/t',exist_ok=True)
+def dl(o):
+    try: open(f"scout/t/{o['n']}.jpg",'wb').write(get(o['thumb']))
+    except Exception as e: print('thumb',o['n'],e)
+with ThreadPoolExecutor(3) as ex: list(ex.map(dl,out))
+json.dump(out,open('scout/list.json','w'),ensure_ascii=False,indent=0)
+from PIL import Image, ImageDraw
+CW,CH=300,250; C,R=8,6
+for s in range(0,len(out),C*R):
+    W=Image.new('RGB',(C*CW,R*CH),'#222'); d=ImageDraw.Draw(W)
+    for k,o in enumerate(out[s:s+C*R]):
+        x,y=(k%C)*CW,(k//C)*CH
+        try: im=Image.open(f"scout/t/{o['n']}.jpg").convert('RGB'); im.thumbnail((CW-6,CH-26)); W.paste(im,(x+3,y+22))
+        except Exception as e: pass
+        d.text((x+4,y+4),f"{o['n']}  {o['w']}x{o['h']}",fill='yellow')
+    W.save(f'scout/sheet{s//(C*R):02d}.jpg',quality=82)

@@ -1,0 +1,18 @@
+name: 그림 찾기
+on:
+  push:
+    branches: [cover-draft]
+    paths: ['scout/**', '.github/workflows/scout.yml']
+permissions:
+  contents: write
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: cover-draft}
+      - run: pip install -q pillow && python3 scout/scout.py
+      - run: |
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          rm -rf scout/t; git add scout; git commit -q -m sheets; git push -q origin HEAD:cover-draft
