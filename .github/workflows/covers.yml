@@ -1,0 +1,52 @@
+# 표지 그림(covers.json)을 위키미디어 커먼즈에서 받아 covers/에 둔다(tools/cover_fetch.py). 저작권이 끝난 그림만.
+name: 표지 그림
+
+on:
+  push:
+    branches: [main]
+    paths: ['covers.json', 'tools/cover_fetch.py', '.github/workflows/covers.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: covers
+  cancel-in-progress: false
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            tools
+            covers
+      - name: 도구 설치
+        run: |
+          for i in 1 2 3 4; do
+            command -v ffmpeg && command -v ffprobe && exit 0
+            sudo timeout -k 10 120 apt-get update -qq && sudo timeout -k 10 180 apt-get install -y -qq ffmpeg && exit 0
+            sudo dpkg --configure -a || true; sleep 5
+          done
+          exit 1
+      - name: 그림 받기
+        run: python3 tools/cover_fetch.py
+      # Actions가 올린 커밋만으로는 사이트가 새로 지어지지 않으므로, 올린 뒤 Pages에 한 번 지어 달라고 한다
+      - name: 올리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse covers covers.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "표지 그림"
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && { gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true; exit 0; }; sleep 8; done
+          exit 1
+      - name: 실패 확인
+        run: if [ -s /tmp/cover_failed ]; then cat /tmp/cover_failed; exit 1; fi

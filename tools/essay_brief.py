@@ -60,6 +60,8 @@ def _load(name, key):
 used = [f"{e.get('title')}({e.get('author')})" for e in _load('established.json', 'entries') if e.get('side') == '해외' and e.get('featured')]
 print("== 브리핑 '오늘의 단편'에서 이미 소개한 해외 단편", len(used), '편 — 고르지 않는다:', ' / '.join(used) or '없음')
 print('   (브리핑 후보 목록에만 있고 아직 소개되지 않은 작품은 골라도 된다. 발행 도구가 브리핑 쪽에도 소개한 것으로 표시한다)')
+nt = [f"{e.get('work')}({e.get('author')})" for e in _load('nights.json', 'readings')]
+print('== 평일 밤 Night가 다룬 작품', len(nt), '편 — 고르지 않는다:', ' / '.join(nt) or '없음')
 rq = [r for r in ess.get('requests', []) if r.get('status') == 'pending' and r.get('notBefore', '') <= today]
 print('== 오늘 다룰 수 있는 독자 요청', len(rq), '건' + (' (연재를 이어 싣는 날에는 다루지 않는다)' if open_series else ''))
 for r in sorted(rq, key=lambda r: r.get('requestedAt', ''))[:1]:

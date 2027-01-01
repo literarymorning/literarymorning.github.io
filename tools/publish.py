@@ -8,6 +8,11 @@ secs = [s for s in secs if s.get('items')]
 bad = [s['id'] for s in secs if s['id'] not in order]
 assert not bad, f'모르는 꼭지 id: {bad}'
 secs.sort(key=lambda s: order.index(s['id']))
+wd = datetime.date.fromisoformat(meta['date']).weekday()
+day = {1: {'feature', 'calls', 'results', 'grants', 'issues'}, 4: {'feature', 'results', 'craft', 'books', 'columns', 'world', 'calls', 'grants', 'issues'}}.get(wd)
+if day and meta['date'] >= '2027-01-05':
+    off = [s['id'] for s in secs if s['id'] not in day]
+    assert not off, f'오늘({"월화수목금토일"[wd]}요일) 몫이 아닌 꼭지: {off} — guide-news.md 0절. 그 sections 파일을 지우고 다시 실행'
 # books 형식 검사: 사이트는 synopsis와 reviews[].source·gist만 표시한다.
 errs, warns = [], []
 for s in secs:

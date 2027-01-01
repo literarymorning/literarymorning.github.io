@@ -1,0 +1,44 @@
+# Night·Drive 글이 올라오면 라디오가 만든 목소리를 받아 mp3 하나로 잇는다(tools/reading_audio.py).
+# 예약 실행(한국 시간 18:10, 20:30)은 그때까지 목소리가 늦은 글을 잇는 몫이다. 깃허브 예약은 몇 시간 늦게 돌 때가 있다.
+name: Night·Drive 음성
+
+on:
+  push:
+    branches: [main]
+    paths: ['nights/2*.json', 'drives/2*.json', 'tools/reading_audio.py', '.github/workflows/reading-audio.yml']
+  schedule:
+    - cron: '10 9 * * 0-5'
+    - cron: '30 11 * * 0-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reading-audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            tools
+            nights
+            drives
+      - name: 도구 설치
+        run: |
+          for i in 1 2 3 4; do
+            command -v ffmpeg && command -v ffprobe && exit 0
+            sudo timeout -k 10 120 apt-get update -qq && sudo timeout -k 10 180 apt-get install -y -qq ffmpeg && exit 0
+            sudo dpkg --configure -a || true; sleep 5
+          done
+          exit 1
+      - name: mp3 잇기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/reading_audio.py
