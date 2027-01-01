@@ -246,6 +246,22 @@
    "page": "https://commons.wikimedia.org/wiki/File:Geumgangjeondo.jpg"
   },
   {
+   "id": "essay-2026-12-12",
+   "file": "MarsSunset.jpg",
+   "trim": "0 58 0 2",
+   "title": "화성의 해넘이",
+   "by": "스피릿 탐사차",
+   "year": "2005",
+   "focus": "57% 50%",
+   "w": 1920,
+   "h": 590,
+   "light": "#dde7f3",
+   "dark": "#1c130f",
+   "tone": "#7391b5",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:MarsSunset.jpg"
+  },
+  {
    "id": "issue-2026-12-11",
    "file": "Edvard Munch - Starry Night (1893 Getty).jpg",
    "title": "별밤",
@@ -669,6 +685,22 @@
    "tone": "#3166aa",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Harald_Sohlberg_-_Winter_Night_in_the_Mountains_-_NG.M.01185_-_National_Museum_of_Art,_Architecture_and_Design.jpg"
+  },
+  {
+   "id": "issue-2026-10-31",
+   "file": "Goya Dog.jpg",
+   "trim": "0 58 0 0",
+   "title": "개",
+   "by": "프란시스코 고야",
+   "year": "1823년 무렵",
+   "focus": "40% 45%",
+   "w": 1797,
+   "h": 1282,
+   "light": "#f7eed9",
+   "dark": "#26190d",
+   "tone": "#ad945a",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Goya_Dog.jpg"
   },
   {
    "id": "issue-2026-10-30",
