@@ -5,10 +5,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Literary Morning</title>
-<meta name="description" content="평일에는 소설 한 편(Night)과 영화·미술·음악·건축의 한 장면(Drive)을, 화·금 아침에는 문학 소식을, 토요일 아침에는 소설 한 편의 공간을 읽는 비평을, 일요일 아침에는 작가 한 사람을 읽는 작가론을 싣는 문학 조간.">
+<meta name="description" content="평일에는 소설 한 편(Stories)과 영화·미술·음악·건축의 한 장면(Culture)을, 화·금 아침에는 문학 소식을, 토요일 아침에는 소설 한 편의 공간을 읽는 비평을, 일요일 아침에는 작가 한 사람을 읽는 작가론을 싣는 문학 조간.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The Literary Morning">
-<meta property="og:description" content="평일의 Night와 Drive, 화·금 아침 문학 소식(소설 공모와 당선 결과, 지원금·레지던시, 신간, 칼럼, 문단 이슈, 해외 문학)과 토요일 아침 '공간으로 읽는 소설', 일요일 아침 작가론 '이 작가가 궁금하다'.">
+<meta property="og:description" content="평일의 Stories와 Culture, 화·금 아침 문학 소식(소설 공모와 당선 결과, 지원금·레지던시, 신간, 칼럼, 문단 이슈, 해외 문학)과 토요일 아침 '공간으로 읽는 소설', 일요일 아침 작가론 '이 작가가 궁금하다'.">
 <meta name="theme-color" content="#2f4a3a">
 <link rel="icon" type="image/png" href="icons/favicon-64.png?v=2">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
@@ -749,8 +749,8 @@ body.rd main [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
         <p class="hint" id="q-hint" hidden></p>
         <div class="shorts-bar" id="view-bar" role="group" aria-label="갈래별로 모아 보기">
           <button type="button" class="more-btn" data-v="" aria-pressed="true">전체</button>
-          <button type="button" class="more-btn" data-v="night" aria-pressed="false">Night</button>
-          <button type="button" class="more-btn" data-v="drive" aria-pressed="false">Drive</button>
+          <button type="button" class="more-btn" data-v="night" aria-pressed="false">Stories</button>
+          <button type="button" class="more-btn" data-v="drive" aria-pressed="false">Culture</button>
           <button type="button" class="more-btn" data-v="space" aria-pressed="false">Spaces</button>
           <button type="button" class="more-btn" data-v="author" aria-pressed="false">Authors</button>
           <button type="button" class="more-btn" data-v="feature" aria-pressed="false">특집</button>
@@ -1339,7 +1339,7 @@ body.rd main [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
         writer: "독자가 궁금해한 작가 한 사람을 골라 등단부터 대표작, 문체, 평단의 시선, 처음 읽을 책까지 한자리에 모은 특집입니다. 지금은 일요일 아침의 작가론 '이 작가가 궁금하다'로 회차를 이어 갑니다.",
         calls: "소설 부문 상금이 300만 원 이상인 공모만 싣습니다. 500만 원 이상은 진하게 표시하고, 기성·신인 응모 여부와 원고 매수, 도착분·소인 기준을 함께 적습니다.",
         results: "공모와 같은 기준으로 소설 부문 결과만 싣습니다. 심사평과 당선작이 온라인에 올라오면 바로가기와 심사 경향 분석을 붙입니다.",
-        today: "2027년 1월 1일 호까지 실은 꼭지입니다. 그 뒤로는 평일 밤의 Night가 소설 한 편씩을 깊이 읽습니다. 광고가 많은 페이지는 브라우저의 읽기 모드로, 해외 작품은 브라우저 번역으로 읽으세요.",
+        today: "2027년 1월 1일 호까지 실은 꼭지입니다. 그 뒤로는 평일의 Stories가 소설 한 편씩을 깊이 읽습니다. 광고가 많은 페이지는 브라우저의 읽기 모드로, 해외 작품은 브라우저 번역으로 읽으세요.",
         world: "영미권·남미권·유럽·러시아·중국·일본·아시아(인도·동남아·중앙아시아 등)·제3세계(아프리카·중동) 소식을 현지 보도에서 찾아 우리말로 옮겨 싣습니다. 화요일은 영미권·일본·제3세계·러시아, 금요일은 유럽·중국·아시아·남미권을 살피고, 큰 국제 문학상 발표는 그날 바로 싣습니다. 작품 제목 풀이는 국내 번역본이 없으면 직역입니다."
       };
       if (NOTES[s.id]) sec.appendChild(el("p", "section-note", NOTES[s.id]));
@@ -1744,9 +1744,9 @@ body.rd main [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     space: { label: ESSAY_LABEL, dir: "essays/", prefix: "essay-", note: "토요일 아침, 소설 한 편을 골라 공간의 배치와 쓰임과 변화가 인물의 욕망과 관계를 어떻게 움직이는지 읽습니다. 장편은 두 부로 나누어 두 주에 걸쳐 싣습니다. 장면과 인용은 모두 아래에 밝힌 판본에서 확인했습니다." },
     author: { label: AUTHOR_LABEL, dir: "authors/", prefix: "author-", note: "일요일 아침, 작가 한 사람을 골라 대표작을 함께 읽으며 그 작품 세계를 작가론으로 짚습니다. 장면과 인용은 아래에 밝힌 판본에서 확인했고, 판본을 읽지 못한 작품은 평론과 자료로만 다룹니다." }
   };
-  /* Night·Drive: 라디오 앱 RADIODIO의 방송과 같은 원고. 글은 nights|drives/YYYY-MM-DD.json, 주소는 #night-날짜, #drive-날짜 */
-  CORNERS.night = { label: "Night · 오늘의 소설", short: "Night", dir: "nights/", prefix: "night-", note: "평일 밤, 소설 한 편을 물음 하나로 펼쳐 다섯 가지를 발견합니다. 네 주에 한 번은 장편 한 편을 닷새에 걸쳐 읽습니다. 장면은 모두 아래에 밝힌 판본에서 확인했습니다." };
-  CORNERS.drive = { label: "Drive · 오늘의 장면", short: "Drive", dir: "drives/", prefix: "drive-", note: "평일, 영화·애니메이션·미술·건축·만화·음악·스포츠·사건사고에서 한 장면을 골라 철학과 인문학, 심리학으로 읽습니다." };
+  /* Night·Drive: 라디오 앱 RADIODIO의 방송과 같은 원고. 사이트에 보이는 이름은 Stories와 Culture(운영자 2027-01-01), 코드와 주소는 night·drive 그대로. 글은 nights|drives/YYYY-MM-DD.json, 주소는 #night-날짜, #drive-날짜 */
+  CORNERS.night = { label: "Stories · 오늘의 소설", short: "Stories", dir: "nights/", prefix: "night-", note: "평일, 소설 한 편을 물음 하나로 펼쳐 다섯 가지를 발견합니다. 네 주에 한 번은 장편 한 편을 닷새에 걸쳐 읽습니다. 장면은 모두 아래에 밝힌 판본에서 확인했습니다." };
+  CORNERS.drive = { label: "Culture · 오늘의 장면", short: "Culture", dir: "drives/", prefix: "drive-", note: "평일, 영화·애니메이션·미술·건축·만화·음악·스포츠·사건사고에서 한 장면을 골라 철학과 인문학, 심리학으로 읽습니다." };
   function driveName(x) { return [x.field, textOf(x.subject) + (x.by ? " — " + x.by : "")].filter(Boolean).join(" · "); }
   /* 소리는 저장소의 readings-audio 가지에 있다(tools/reading_audio.py). 목록 하나로 어느 글에 mp3가 있는지 안다 */
   var READING_AUDIO = "https://raw.githubusercontent.com/literarymorning/literarymorning.github.io/readings-audio/index.json";
@@ -2182,7 +2182,7 @@ body.rd main [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   function renderCornerNav() {
     var nav = $("corner-nav");
     nav.replaceChildren();
-    [["issue", "Morning"], ["night", "Night"], ["drive", "Drive"], ["space", "Spaces"], ["author", "Authors"]].forEach(function (c) {
+    [["issue", "Morning"], ["night", "Stories"], ["drive", "Culture"], ["space", "Spaces"], ["author", "Authors"]].forEach(function (c) {
       var t = timeline.filter(function (x) { return c[0] === "issue" ? x.kind === "issue" : x.corner === c[0]; })[0];
       var b = el("button", null, c[1]), here = (timeline.filter(function (x) { return x.id === currentId; })[0] || {});
       b.type = "button"; b.lang = "en";
@@ -2320,7 +2320,7 @@ body.rd main [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       return (a.kind === "issue" ? 0 : R[a.corner] || 1) - (b.kind === "issue" ? 0 : R[b.corner] || 1);
     });
     if (!timeline.length) {
-      renderNoData("첫 호를 기다리고 있습니다", "평일에는 Night와 Drive가, 화·금 아침에는 문학 소식이, 토요일 아침에는 공간으로 읽는 소설이, 일요일 아침에는 이 작가가 궁금하다가 이 자리에 올라옵니다.");
+      renderNoData("첫 호를 기다리고 있습니다", "평일에는 Stories와 Culture가, 화·금 아침에는 문학 소식이, 토요일 아침에는 공간으로 읽는 소설이, 일요일 아침에는 이 작가가 궁금하다가 이 자리에 올라옵니다.");
       return;
     }
     // 하루에 여러 번 올라오므로(아침 조간, 오후 Night·Drive) 마지막으로 본 날의 개수까지 견준다
