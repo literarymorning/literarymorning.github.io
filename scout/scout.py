@@ -12,15 +12,20 @@ out=[]
 for ln in open('scout/q.txt',encoding='utf-8'):
     q,t,by,y=ln.strip().split('|')
     p={'action':'query','format':'json','formatversion':'2','generator':'search','gsrnamespace':'6','gsrsearch':q+' filetype:bitmap','gsrlimit':'9','prop':'imageinfo','iiprop':'url|size|mime|extmetadata','iiurlwidth':'330','iiextmetadatafilter':'LicenseShortName|Artist|DateTimeOriginal'}
-    try: pages=json.loads(get(API+urllib.parse.urlencode(p))).get('query',{}).get('pages',[])
-    except Exception as e: print('x',q,e); continue
+    pages=[]
+    for k in range(6):
+        r=json.loads(get(API+urllib.parse.urlencode(p)))
+        if 'error' in r or ('warnings' in r and not r.get('query')): print('!',q,json.dumps(r)[:200],flush=True); time.sleep(6*(k+1)); continue
+        pages=r.get('query',{}).get('pages',[])
+        if pages or k: break
+        print('-',q,json.dumps(r)[:160],flush=True); time.sleep(2)
     n=0
     for g in sorted(pages,key=lambda g:g.get('index',99)):
         i=(g.get('imageinfo') or [{}])[0]; lic=i.get('extmetadata',{}).get('LicenseShortName',{}).get('value','')
-        if not re.search(r'public domain|^pd|cc0|no restrictions',lic,re.I) or i.get('width',0)<1500 or i.get('height',0)<1000 or not i.get('thumburl'): continue
+        if not re.search(r'public domain|^pd|cc0|no restrictions',lic,re.I) or i.get('width',0)<1100 or i.get('height',0)<800 or not i.get('thumburl'): continue
         out.append({'n':len(out),'file':g['title'][5:],'w':i['width'],'h':i['height'],'thumb':i['thumburl'],'title':t,'by':by,'year':y,'lic':lic}); n+=1
         if n==3: break
-    print(len(out),q,n,flush=True); time.sleep(.3)
+    print(len(out),q,n,flush=True); time.sleep(1.2)
 os.makedirs('scout/t',exist_ok=True)
 def dl(o):
     try: open(f"scout/t/{o['n']}.jpg",'wb').write(get(o['thumb']))
