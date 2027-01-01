@@ -248,9 +248,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   grid-template-areas: "dl" "main" "ar";
   gap: 32px;
 }
-.layout.reading { grid-template-areas: "main" "dl" "ar"; }   /* Night·Drive는 글이 먼저, 마감 일정은 그 아래 */
 @media (min-width: 900px) {
-  .layout, .layout.reading {
+  .layout {
     grid-template-columns: minmax(0, 41rem) minmax(290px, 1fr);
     grid-template-areas: "main dl" "main ar";
     grid-template-rows: auto 1fr;
@@ -578,20 +577,6 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
 }
 
 /* 공간으로 읽는 소설: 토요일 아침의 비평 한 편. 지면 한 장을 통째로 쓰는 긴 글 */
-.essay { display: flex; flex-direction: column; gap: 22px; }
-.essay > * { max-width: none; box-sizing: border-box; }
-.essay-work {
-  background: var(--sheet);
-  border: 1.5px solid var(--grid);
-  border-top: 3px double var(--ink);
-  padding: 16px 18px 14px;
-  display: flex; flex-direction: column; gap: 6px;
-}
-@media (max-width: 420px) { .essay-work { padding: 14px 14px 12px; } }
-.essay-work-title { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.35; letter-spacing: -0.02em; }
-.essay-work-orig { display: block; margin-top: 2px; font-family: var(--font-body); font-size: var(--step--1); font-weight: 400; color: var(--muted); letter-spacing: 0; }
-.essay-work-meta, .essay-edition { margin: 0; font-size: var(--step--1); color: var(--muted); }
-.essay-edition a { color: var(--accent); }
 .listen {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
   padding: 12px 14px;
@@ -614,56 +599,118 @@ main .item > *, main .item-body, main .analysis, main .book, main .writer > *, m
 .listen-info { font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
 .listen-note { flex-basis: 100%; margin: 0; font-size: 0.75rem; color: var(--muted); }
 .listen-audio { flex-basis: 100%; width: 100%; height: 40px; }
-.listen-head { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; }
-.listen-head b { font-size: 0.875rem; font-weight: 600; }
-.essay-body h3 {
-  margin: 30px 0 12px;
-  font-family: var(--font-display); font-weight: 700;
-  font-size: var(--step-1); line-height: 1.45; letter-spacing: -0.022em;
-  padding-top: 12px; border-top: 1px solid var(--rule);
-  text-wrap: balance;
-}
-.essay-body h3:first-child { margin-top: 0; }
-.essay-body h4 { margin: 20px 0 8px; font-size: 1rem; font-weight: 600; }
-.essay-body p { margin: 0 0 1.05em; font-size: 1.03125rem; line-height: 1.9; }
-.essay-body blockquote {
-  margin: 2px 0 1.2em; padding: 2px 0 2px 14px;
-  border-left: 3px solid var(--grid);
-  font-family: var(--font-display); font-weight: 500; line-height: 1.75;
-  white-space: pre-line;
-}
-.essay-body blockquote cite { display: block; margin-top: 4px; font-style: normal; font-family: var(--font-body); font-weight: 400; font-size: 0.75rem; color: var(--muted); white-space: normal; }
-.essay-points { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; font-size: 0.9375rem; }
-.essay-refs h3 { margin: 0 0 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); }
-.essay-refs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 0.875rem; }
-.essay-refs .chip { margin-right: 6px; }
-.essay-refs a { white-space: nowrap; color: var(--muted); }
-.essay-refs a:hover { color: var(--accent); }
 .archive li.essay-entry .d { color: var(--accent); }
 /* Night·Drive */
-.reading-q { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--accent); font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); line-height: 1.55; letter-spacing: -0.015em; text-wrap: balance; }
-.reading-q small { display: block; margin-bottom: 4px; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; color: var(--accent); }
-main .essay .reading-q { text-align: start; }
-.essay-body h3 .n { display: inline-block; min-width: 1.35em; color: var(--accent); font-variant-numeric: tabular-nums; }
-.corner-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
-.corner-nav .more-btn { display: inline-flex; align-items: center; gap: 6px; margin-top: 0; min-height: 30px; padding: 0 10px; font-size: 0.75rem; }
-.corner-nav .more-btn[aria-pressed="true"] { background: var(--accent); color: var(--sheet); border-color: var(--accent); }
-.corner-nav .more-btn small { font-size: 0.6875rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
-@media (max-width: 520px) {
-  .corner-nav:not([hidden]) { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; }
-  .corner-nav .more-btn { flex-direction: column; justify-content: center; gap: 1px; min-height: 44px; padding: 0 2px; font-size: 0.8125rem; }
-}
-.essay-series { margin: 4px 0 0; font-size: var(--step--1); }
-.essay-series b { font-weight: 600; color: var(--accent); }
-.essay-series-nav { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.essay-series-nav a.chip { text-decoration: none; border: 1px solid var(--accent); color: var(--accent); background: transparent; }
-.essay-series-nav span.chip { font-weight: 600; }
-.essay-series-nav span.chip.pending { font-weight: 400; color: var(--muted); background: transparent; border: 1px dashed var(--grid); }
 /* 긴 글도 지면의 다른 기사처럼 양쪽 정렬한다. 원어(로마자) 구절은 하이픈으로 끊어 줄 끝 빈칸이 벌어지지 않게 한다 */
-main .essay p, main .essay blockquote, main .essay li { text-align: justify; word-break: normal; line-break: strict; }
-main .essay .essay-refs li { text-align: left; }
-main .essay cite, main .essay .essay-work-orig { text-align: start; }
-main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
+
+/* ===== 빛깔: 그날의 표지에서 온다. --c-light(가장 밝은 빛)·--c-dark(어둠)·--c-acc(빛깔, 바탕에서 읽히게 맞춘 것)는 renderCover가 넣는다 ===== */
+body.tint {
+  --paper: color-mix(in oklab, var(--c-light) 42%, #fff); --sheet: color-mix(in oklab, var(--c-light) 12%, #fff); --band: var(--paper);
+  --ink: color-mix(in oklab, var(--c-dark) 92%, var(--c-tone)); --muted: color-mix(in oklab, var(--ink) 64%, var(--paper)); --band-muted: var(--muted);
+  --accent: var(--c-acc); --rule: color-mix(in oklab, var(--ink) 15%, var(--paper)); --grid: color-mix(in oklab, var(--ink) 30%, var(--paper)); --grid-soft: var(--rule); --chip: color-mix(in oklab, var(--accent) 12%, var(--sheet));
+}
+body.tint .band { border-bottom: 0; }
+/* 코너: 글자만, 지금 있는 곳에 밑줄 */
+.corner-nav:not([hidden]) { display: flex; justify-content: space-between; margin: 0; padding: 4px 0; border-bottom: 1px solid var(--rule); }
+.corner-nav button { appearance: none; border: 0; border-radius: 0; background: none; padding: 0 2px; min-height: 48px; font: 500 0.9375rem/1 var(--font-body); letter-spacing: -0.01em; color: var(--muted); cursor: pointer; }
+.corner-nav button:hover { color: var(--ink); }
+.corner-nav button[aria-current="true"] { color: var(--ink); font-weight: 750; box-shadow: inset 0 -2px 0 var(--accent); }
+.corner-nav button:disabled { opacity: .5; cursor: default; }
+
+/* ===== 읽는 글: Night·Drive·공간·작가. 상자를 걷고, 표지를 조각내어 부분 사이에 둔다 ===== */
+body.rd .masthead { gap: 0; padding-block: 0; }
+body.rd .wrap, body.rd .page { max-width: 1120px; }
+body.rd .page { padding-block: 0 72px; gap: 0; }
+body.rd .layout, body.rd main { display: block; max-width: none; }
+body.rd .rail-deadlines, body.rd .mast-tools, body.rd .dateline, body.rd .cover-credit, body.rd #headline, body.rd #lede { display: none; }
+body.rd #quote:not([hidden]) { margin: 36px 0 26px; }
+body.rd .rail-archive { margin-top: 44px; }
+.rd-open { padding: 44px 0 0; }
+.rd-open { display: flex; flex-direction: column; } .rd-side, .rd-lead { display: contents; }
+.rd-dek { order: 1; } .rd-listen { order: 2; } .rd-q { order: 3; }
+.rd-open h1 { margin: 0; font-size: clamp(2.25rem, 9.6vw, 3.5rem); font-weight: 800; line-height: 1.16; letter-spacing: -0.05em; word-break: keep-all; text-wrap: balance; }
+.rd-sub { margin: 20px 0 0; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+.rd-sub b { color: var(--ink); font-weight: 650; }
+.rd-sub > span { display: block; }
+.rd-dek { max-width: 34em; margin: 26px 0 0; font-size: 1.0625rem; line-height: 1.8; }
+.rd-series { margin: 22px 0 0; font-size: 0.9375rem; line-height: 1.7; color: var(--muted); }
+.rd-series b { color: var(--ink); font-weight: 650; }
+.rd-series nav { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 4px; }
+.rd-series nav a, .rd-series nav span { display: inline-flex; align-items: center; min-height: 40px; }
+.rd-series nav [aria-current] { color: var(--ink); font-weight: 700; }
+.rd-q { max-width: 17em; margin: 68px 0 0; font-size: clamp(1.625rem, 3.4vw, 2.5rem); font-weight: 300; line-height: 1.5; letter-spacing: -0.035em; color: var(--accent); word-break: keep-all; text-wrap: pretty; }
+.rd-open + .rd-strip { margin-top: 64px; }
+body.rd main :is(.rd-q, .rd-dek, .rd-sub, .rd-series, .rd-note, .listen-note) , body.rd main :is(.rd-seeds, .rd-note, .rd-series, .listen) p { text-align: start; word-break: keep-all; }
+/* 듣기 */
+.rd-listen { margin: 34px 0 0; max-width: 30em; }
+.rd-play { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; align-items: center; }
+.rd-play > button { grid-row: 1 / 3; width: 64px; height: 64px; border: 0; border-radius: 50%; background: var(--accent); color: var(--paper); display: grid; place-items: center; cursor: pointer; }
+.rd-play > button:hover { filter: brightness(1.08); }
+.rd-play input { appearance: none; -webkit-appearance: none; width: 100%; height: 28px; margin: 0; background: none; cursor: pointer; align-self: end; }
+.rd-play input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(to right, var(--accent) var(--p, 0%), var(--rule) var(--p, 0%)); }
+.rd-play input::-moz-range-track { height: 2px; background: linear-gradient(to right, var(--accent) var(--p, 0%), var(--rule) var(--p, 0%)); }
+.rd-play input::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; background: var(--accent); opacity: 0; transition: opacity .2s; }
+.rd-play input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--accent); opacity: 0; transition: opacity .2s; }
+.rd-play.on input::-webkit-slider-thumb, .rd-play input:focus-visible::-webkit-slider-thumb { opacity: 1; }
+.rd-play.on input::-moz-range-thumb, .rd-play input:focus-visible::-moz-range-thumb { opacity: 1; }
+.rd-play input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rd-play div { display: flex; align-items: center; gap: 16px; align-self: start; font-size: 0.875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rd-play div span { margin-right: auto; }
+.rd-play div button, .rd-play div a { appearance: none; border: 0; background: none; padding: 4px 0; font: inherit; color: inherit; text-decoration: none; cursor: pointer; }
+.rd-play div button:hover, .rd-play div a:hover { color: var(--ink); }
+.rd-listen .listen { padding: 0; border: 0; background: none; }
+/* 부분 */
+.rd-strip { height: clamp(96px, 15vw, 190px); margin-inline: calc(50% - 50vw); background-size: cover; background-repeat: no-repeat; filter: brightness(var(--b, 1)); }
+.rd-part { padding: 36px 0 56px; }
+.rd-part h2 { margin: 0 0 26px; font-size: 1.625rem; font-weight: 750; line-height: 1.35; letter-spacing: -0.035em; word-break: keep-all; text-wrap: balance; }
+.rd-part h2 span { display: block; margin-bottom: 12px; font: 800 3.25rem/1 var(--font-flag); letter-spacing: -0.05em; color: var(--accent); }
+.rd-part h3 { margin: 1.9em 0 0.7em; font-size: 1.1875rem; font-weight: 700; line-height: 1.45; letter-spacing: -0.025em; word-break: keep-all; }
+.rd-part p, .rd-part li { margin: 0 0 1.35em; font-size: 1.09375rem; line-height: 1.9; text-align: justify; word-break: normal; line-break: strict; }
+.rd-part > div > :last-child { margin-bottom: 0; }
+.rd-part [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
+.rd-part blockquote { margin: 0 0 1.5em; font-size: 1.1875rem; line-height: 1.75; color: var(--accent); word-break: keep-all; white-space: pre-line; }
+.rd-part cite { display: block; margin-top: 6px; font-style: normal; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
+.rd-list { border-top: 1px solid var(--rule); }
+.rd-list ol { margin: 0; padding: 0; list-style: none; }
+.rd-list li { font-size: 1.0625rem; line-height: 1.75; text-align: start; word-break: keep-all; }
+.rd-list li + li { padding-top: 1.1em; border-top: 1px solid var(--rule); }
+.rd-list li b { font-weight: 700; }
+.rd-list li small { font-size: 0.9375rem; color: var(--muted); }
+/* 가져갈 만한 것 */
+.rd-seeds { margin-inline: calc(50% - 50vw); padding: 72px max(20px, calc(50vw - 560px)) 84px; background: var(--c-dark, #14161a); color: var(--c-light, #f3f1ec); }
+.rd-seeds h2 { margin: 0 0 44px; font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; opacity: .7; }
+.rd-seeds p { max-width: 21em; margin: 0 0 52px; font-size: clamp(1.375rem, 2.7vw, 2rem); font-weight: 400; line-height: 1.58; letter-spacing: -0.03em; word-break: keep-all; text-wrap: pretty; }
+.rd-seeds p:last-child { margin-bottom: 0; }
+/* 출처 */
+.rd-src { border-bottom: 1px solid var(--rule); font-size: 0.9375rem; line-height: 1.65; }
+.rd-src summary { min-height: 44px; padding: 22px 0; font-weight: 650; cursor: pointer; }
+.rd-src ul { display: grid; gap: 10px; margin: 0 0 28px; padding: 0; list-style: none; word-break: keep-all; }
+.rd-src li span { margin-right: 8px; color: var(--muted); }
+.rd-note { display: grid; gap: 6px; padding: 22px 0 0; font-size: 0.875rem; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+.rd-note p { margin: 0; }
+.rd-src li a, .rd-note a, .rd-sub a { color: inherit; text-decoration-thickness: 1px; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); }
+.rd-sub a { color: var(--accent); }
+@media (max-width: 759px) { body.rd .page, body.rd .wrap { padding-inline: 20px; } }
+@media (min-width: 900px) {
+  .corner-nav:not([hidden]) { justify-content: flex-start; gap: 30px; }
+  body.rd #quote:not([hidden]) { max-width: none; margin-inline: 0; text-align: start; } body.rd #quote * { text-align: start; }
+  .rd-open, .rd-part { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 40rem); column-gap: 72px; justify-content: space-between; }
+  .rd-open { padding-top: 72px; row-gap: 56px; }
+  .rd-open h1 { grid-column: 1 / -1; font-size: clamp(3.5rem, 6.2vw, 5.5rem); line-height: 1.12; }
+  .rd-open h1.long { font-size: clamp(3rem, 4.9vw, 4.25rem); }
+  .rd-side { grid-column: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .rd-lead { grid-column: 2; display: block; }
+  .rd-sub, .rd-series, .rd-listen, .rd-dek { margin: 0; }
+  .rd-q { margin: -10px 0 48px; max-width: 16em; }
+  .rd-open + .rd-strip { margin-top: 88px; }
+  .rd-part { padding: 64px 0 88px; }
+  .rd-part h2 { position: sticky; top: 40px; align-self: start; font-size: 1.875rem; }
+  .rd-part h2 span { margin-bottom: 18px; font-size: 5rem; }
+  .rd-seeds p:nth-of-type(2) { margin-left: auto; } .rd-seeds p:nth-of-type(3) { margin-inline: auto; }
+}
+@media (prefers-color-scheme: dark) { body.tint {
+  --paper: color-mix(in oklab, var(--c-dark) 94%, var(--c-tone)); --sheet: color-mix(in oklab, var(--c-dark) 86%, var(--c-tone)); --ink: color-mix(in oklab, var(--c-light) 88%, #fff); --muted: color-mix(in oklab, var(--ink) 64%, var(--paper));
+  --accent: var(--c-acc-night); --rule: color-mix(in oklab, var(--ink) 17%, var(--paper)); --grid: color-mix(in oklab, var(--ink) 30%, var(--paper)); --chip: color-mix(in oklab, var(--accent) 16%, var(--sheet)); } }
 </style>
 </head>
 <body>
@@ -718,8 +765,8 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
           <button type="button" class="more-btn" data-v="" aria-pressed="true">전체</button>
           <button type="button" class="more-btn" data-v="night" aria-pressed="false">Night</button>
           <button type="button" class="more-btn" data-v="drive" aria-pressed="false">Drive</button>
-          <button type="button" class="more-btn" data-v="space" aria-pressed="false">공간</button>
-          <button type="button" class="more-btn" data-v="author" aria-pressed="false">작가</button>
+          <button type="button" class="more-btn" data-v="space" aria-pressed="false">Space</button>
+          <button type="button" class="more-btn" data-v="author" aria-pressed="false">Writer</button>
           <button type="button" class="more-btn" data-v="feature" aria-pressed="false">특집</button>
           <button type="button" class="more-btn" data-v="shorts" aria-pressed="false">단편</button>
         </div>
@@ -1904,223 +1951,186 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     if (/^audio\/[\w.-]+\.mp3$/.test(u)) return u;
     return safeUrl(u);
   }
-  function renderAudio(e) {
-    var url = audioUrl(e.audio && e.audio.url);
-    var box = el("div", "listen");
-    box.setAttribute("role", "group");
-    box.setAttribute("aria-label", "이 글 듣기");
-    var head = el("div", "listen-head");
-    head.appendChild(el("b", null, "이 글 듣기"));
-    var sec = Number(e.audio.seconds) || 0;
-    var info = el("span", "listen-info", sec ? "약 " + Math.max(1, Math.round(sec / 60)) + "분 · mp3" : "mp3");
-    head.appendChild(info);
-    box.appendChild(head);
+  /* 듣기: 단추 하나와 선 하나. 꺼진 화면에서도 이어지고, 잠금 화면에는 그날의 표지가 뜬다 */
+  function clock(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
+  function renderAudio(e, entry) {
+    var url = audioUrl(e.audio && e.audio.url), total = Number(e.audio.seconds) || 0;
+    var box = el("div", "rd-listen"), p = el("div", "rd-play");
+    p.setAttribute("role", "group"); p.setAttribute("aria-label", "이 글 듣기");
     var a = document.createElement("audio");
-    a.className = "listen-audio";
-    a.controls = true;
-    a.preload = "metadata";
-    a.src = url;
-    box.appendChild(a);
-    if (e.channel) {
-      box.appendChild(el("p", "listen-note", "라디오 앱 RADIODIO의 " + CORNERS[e.channel].short + " 방송에서 이야기만 이은 파일입니다. 구글 제미나이 음성 합성(여성 목소리)으로 읽었습니다. 화면을 끄거나 다른 앱으로 넘어가도 계속 들을 수 있고, 재생기의 메뉴(⋮)에서 내려받을 수 있습니다."));
-    } else {
-    var how = e.audio.engine === "gemini"
-      ? "구글 제미나이 음성 합성(" + (e.narrator === "남성" ? "남성" : "여성") + " 목소리)"
-      : "자동 음성 합성(목소리 " + (e.narrator === "남성" ? "현수" : "선희") + ")";
-    box.appendChild(el("p", "listen-note", "낭독용 원고를 " + how + "으로 읽은 파일입니다. " + (e.writer ? "작가" : "소설 화자") + "의 성별에 따라 목소리를 고릅니다. 화면을 끄거나 다른 앱으로 넘어가도 계속 들을 수 있고, 재생기의 메뉴(⋮)에서 내려받을 수 있습니다."));
+    a.className = "listen-audio"; a.preload = "none"; a.src = url; a.hidden = true;
+    var b = el("button"), ICON = { play: "M7 4.5v19L23 14z", pause: "M7 5h5v18H7zM16 5h5v18h-5z" };
+    b.type = "button";
+    b.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor"/></svg>';
+    var bar = el("input"), row = el("div"), t = el("span", null, total ? Math.max(1, Math.round(total / 60)) + "분" : "듣기");
+    bar.type = "range"; bar.min = 0; bar.max = total || 100; bar.step = 1; bar.value = 0; bar.setAttribute("aria-label", "듣는 자리");
+    var rate = el("button", null, "1배속"), rates = [1, 1.15, 1.3, 1.5, 0.9];
+    rate.type = "button"; rate.setAttribute("aria-label", "읽는 속도 바꾸기");
+    var dl = el("a", null, "mp3"); dl.href = url; dl.target = "_blank"; dl.rel = "noopener"; dl.setAttribute("download", ""); dl.title = "mp3 파일 열기";
+    row.appendChild(t); row.appendChild(rate); row.appendChild(dl);
+    [b, bar, row, a].forEach(function (x) { p.appendChild(x); });
+    box.appendChild(p);
+    function paint() {
+      var on = !a.paused && !a.ended;
+      b.querySelector("path").setAttribute("d", on ? ICON.pause : ICON.play);
+      b.setAttribute("aria-label", on ? "멈춤" : "듣기");
+      if (!p.classList.contains("on")) return;
+      var d = isFinite(a.duration) && a.duration ? a.duration : total;
+      bar.max = Math.floor(d) || 100;
+      if (!bar.dataset.hold) bar.value = a.currentTime;
+      bar.style.setProperty("--p", (100 * bar.value / bar.max).toFixed(2) + "%");
+      bar.setAttribute("aria-valuetext", clock(bar.value));
+      t.textContent = clock(bar.value) + " / " + clock(d);
     }
+    b.addEventListener("click", function () { if (a.paused) { p.classList.add("on"); a.play().catch(function () {}); } else a.pause(); });
+    bar.addEventListener("input", function () { bar.dataset.hold = "1"; p.classList.add("on"); paint(); });
+    bar.addEventListener("change", function () {
+      var to = Number(bar.value); delete bar.dataset.hold;
+      if (a.readyState) a.currentTime = to; else { a.addEventListener("loadedmetadata", function () { a.currentTime = to; }, { once: true }); a.preload = "metadata"; a.load(); }
+    });
+    rate.addEventListener("click", function () { var r = rates[(rates.indexOf(a.playbackRate) + 1) % rates.length]; a.defaultPlaybackRate = a.playbackRate = r; rate.textContent = r + "배속"; });
+    ["play", "pause", "ended", "timeupdate", "loadedmetadata", "seeked"].forEach(function (n) { a.addEventListener(n, paint); });
     a.addEventListener("play", function () {
       stopSpeech(false);
       try {
         if ("mediaSession" in navigator && window.MediaMetadata) {
-          navigator.mediaSession.metadata = new MediaMetadata({ title: e.title || ESSAY_LABEL, artist: "The Literary Morning", album: (e.channel ? CORNERS[e.channel].label : e.writer ? AUTHOR_LABEL : ESSAY_LABEL) + (e.no ? " 제" + e.no + "회" : "") });
+          var c = coverOf(entry);
+          navigator.mediaSession.metadata = new MediaMetadata({ title: e.title || "", artist: "The Literary Morning", album: cornerOf(entry).label + (e.no ? " 제" + e.no + "회" : ""), artwork: c ? [{ src: new URL("covers/" + c.id + "-s.jpg", location.href).href, type: "image/jpeg" }] : [] });
         }
       } catch (er) {}
     });
     a.addEventListener("error", function () {
       if (!box.parentNode || !e.readAloud) return;
-      box.parentNode.replaceChild(renderListen(e, "음성 파일을 불러오지 못해 이 기기의 한국어 음성으로 대신 읽어 줍니다. 화면이 꺼지면 멈출 수 있습니다."), box);
+      box.replaceChildren(renderListen(e, "음성 파일을 불러오지 못해 이 기기의 한국어 음성으로 대신 읽어 줍니다. 화면이 꺼지면 멈출 수 있습니다."));
     });
+    paint();
     return box;
   }
   function stopAudio() {
     try { Array.prototype.forEach.call(document.querySelectorAll("audio.listen-audio"), function (x) { x.pause(); }); } catch (e) {}
   }
 
-  function linkLine(cls, label, name, url) {
-    var p = el("p", cls);
-    if (label) p.appendChild(document.createTextNode(label));
+  /* 읽는 글(Night·Drive·공간·작가) 한 편을 그린다 */
+  function out(text, url) {                      // 바깥 주소가 있으면 링크로
     var u = safeUrl(url);
-    if (u) { var a = el("a", null, name + " ↗"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; p.appendChild(a); }
-    else p.appendChild(document.createTextNode(name));
-    return p;
+    if (!u) return document.createTextNode(text);
+    var a = el("a", null, text); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; return a;
   }
-  function renderAuthorCard(e) {
-    var w = e.writer || {};
-    var card = el("div", "essay-work");
-    var wt = el("p", "essay-work-title", w.name || "");
-    if (w.nameOriginal) wt.appendChild(el("span", "essay-work-orig", w.nameOriginal));
-    card.appendChild(wt);
-    var meta = [w.origin, w.years, w.language].filter(Boolean).join(" · ");
-    if (meta) card.appendChild(el("p", "essay-work-meta", meta));
-    asArray(e.editions).forEach(function (ed, i) {
-      if (ed && ed.name) card.appendChild(linkLine("essay-edition", i === 0 ? "읽은 판본: " : "", ed.name, ed.url));
-    });
-    if (e.editionNote) card.appendChild(el("p", "essay-edition", e.editionNote));
-    return card;
+  function line(tag) {                           // 글자와 노드를 이어 한 줄로
+    var n = el(tag);
+    for (var i = 1; i < arguments.length; i++) if (arguments[i]) n.appendChild(typeof arguments[i] === "string" ? document.createTextNode(arguments[i]) : arguments[i]);
+    return n;
   }
-  function renderReadingList(e) {
-    var rl = asArray(e.readingList).filter(function (r) { return r && r.title; });
-    if (!rl.length) return null;
-    var ol = el("ol", "essay-points");
-    rl.forEach(function (r) {
-      var li = el("li");
-      var head = el("b", null, (r.step ? r.step + " · " : "") + r.title);
-      li.appendChild(head);
-      if (r.original) li.appendChild(document.createTextNode(" (" + r.original + ")"));
-      if (r.ko) li.appendChild(el("span", "essay-edition", " — " + r.ko));
-      if (r.why) { li.appendChild(el("br")); li.appendChild(document.createTextNode(r.why)); }
-      var u = safeUrl(r.url);
-      if (u) { li.appendChild(document.createTextNode(" ")); var a = el("a", null, "책 정보 ↗"); a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; li.appendChild(a); }
-      ol.appendChild(li);
-    });
-    return boxed("꼭 읽어 볼 소설", ol);
+  function renderByline(e, corner) {
+    var w = e.work || {}, s = e.subject || {}, p = e.writer || {}, sub = el("p", "rd-sub"), name, rest, lead = "";
+    if (corner === "drive") {
+      var t = textOf(s.title);
+      lead = e.field ? e.field + " " : "";
+      name = /[「『]/.test(t) || !/영화|애니메이션|만화|미술|음악/.test(e.field) ? t : /미술|음악/.test(e.field) ? "「" + t + "」" : "『" + t + "』";
+      rest = [s.by, s.when];
+    } else if (corner === "author") { name = textOf(p.name); rest = [p.nameOriginal, p.years]; }
+    else { name = workTitle(w); rest = [w.author, (String(w.published || "").match(/\d{4}/) || [""])[0]]; }
+    sub.appendChild(line("span", lead, el("b", null, name), " " + rest.filter(Boolean).join(", ")));
+    if (e.readUrl) sub.appendChild(line("span", out(w.side === "해외" ? "원문 전문 읽기 ↗" : "전문 읽기 ↗", e.readUrl)));
+    sub.appendChild(el("span", null, longDate(e.date)));
+    return sub;
   }
-  function renderSubjectCard(e) {
-    var s = e.subject || {}, card = el("div", "essay-work");
-    var t = el("p", "essay-work-title", s.title || "");
-    if (s.titleOriginal) t.appendChild(el("span", "essay-work-orig", s.titleOriginal));
-    card.appendChild(t);
-    var m = [e.field, s.by, s.when, s.where].filter(Boolean).join(" · ");
-    if (m) card.appendChild(el("p", "essay-work-meta", m));
-    return card;
+  function renderSeries(e, corner) {             // 장편: 이번이 몇째인지와 앞뒤 회로 가는 길
+    var s = e.series;
+    if (!s || !s.id) return null;
+    var of = s.of || (e.channel ? 5 : 3), unit = e.channel ? "회" : "부", box = el("div", "rd-series"), nav = el("nav");
+    box.appendChild(line("p", el("b", null, (s.title || "장편 연재") + " " + s.part + "/" + of), s.range ? " " + s.range : ""));
+    box.firstChild.style.margin = 0;
+    nav.setAttribute("aria-label", "연재의 다른 " + unit);
+    var parts = (e.channel ? nights : essays).filter(function (x) { return x && x.series === s.id; });
+    for (var k = 1; k <= of; k++) {
+      var hit = parts.filter(function (x) { return x.part === k; })[0], n;
+      if (hit && k !== s.part) { n = el("a", null, "제" + k + unit); n.href = "#" + CORNERS[corner].prefix + hit.date; }
+      else { n = el("span", null, "제" + k + unit); if (k === s.part) n.setAttribute("aria-current", "page"); else n.style.opacity = .5; }
+      nav.appendChild(n);
+    }
+    box.appendChild(nav);
+    return box;
   }
-  function renderEssay(e, corner) {
-    var C = CORNERS[corner || "space"] || CORNERS.space;
-    var main = $("sections");
+  function renderList(label, items) {
+    var sec = el("section", "rd-part rd-list"), ol = el("ol"), d = el("div");
+    sec.appendChild(el("h2", null, label));
+    items.forEach(function (x) { ol.appendChild(x); });
+    d.appendChild(ol); sec.appendChild(d);
+    return sec;
+  }
+  function renderEssay(e, entry) {
+    var corner = entry.corner || "space", main = $("sections"), c = coverOf(entry), open = el("header", "rd-open"), side = el("div", "rd-side"), lead = el("div", "rd-lead");
     main.replaceChildren();
-    var sec = el("section", "essay");
-    sec.setAttribute("aria-label", C.label);
-    var h = el("h2", "section-label");
-    h.appendChild(document.createTextNode(C.label));
-    if (e.no) h.appendChild(el("span", "special-tag", e.series ? (e.channel ? "장편 " : "연재 ") + e.series.part + "/" + (e.series.of || 3) : "제" + e.no + "회"));
-    sec.appendChild(h);
-    sec.appendChild(el("p", "section-note", C.note));
-    if (corner === "author") { sec.appendChild(renderAuthorCard(e)); return renderEssayRest(e, sec, corner); }
-    if (corner === "drive") { sec.appendChild(renderSubjectCard(e)); return renderEssayRest(e, sec, corner); }
-    var w = e.work || {};
-    var card = el("div", "essay-work");
-    var wt = el("p", "essay-work-title", (workTitle(w) + " " + (w.author || "")).trim());
-    var orig = [w.titleOriginal, w.authorOriginal].filter(Boolean).join(" · ");
-    if (orig) wt.appendChild(el("span", "essay-work-orig", orig));
-    card.appendChild(wt);
-    var meta = [corner === "night" && !e.series ? e.source : "", w.form, w.published, w.language].filter(Boolean).join(" · ");
-    if (meta) card.appendChild(el("p", "essay-work-meta", meta));
-    if (e.readUrl) card.appendChild(linkLine("essay-edition", "", w.side === "해외" ? "원문 전문 읽기" : "전문 읽기", e.readUrl));
-    var ed = e.edition || {};
-    if (ed.name) {
-      var ep = el("p", "essay-edition");
-      ep.appendChild(document.createTextNode("읽은 판본: "));
-      var eu = safeUrl(ed.url);
-      if (eu) { var ea = el("a", null, ed.name + " ↗"); ea.href = eu; ea.target = "_blank"; ea.rel = "noopener noreferrer"; ep.appendChild(ea); }
-      else ep.appendChild(document.createTextNode(ed.name));
-      card.appendChild(ep);
-    }
-    if (ed.note) card.appendChild(el("p", "essay-edition", ed.note));
-    if (e.series && e.series.id) {
-      var sp = el("p", "essay-series");
-      sp.appendChild(el("b", null, (e.series.title || "장편 연재") + " · " + (e.channel ? e.series.part + "일째(전 " + (e.series.of || 5) + "회)" : "제" + e.series.part + "부(전 " + (e.series.of || 3) + "부)")));
-      if (e.series.range) sp.appendChild(document.createTextNode(" · 이번 부: " + e.series.range));
-      card.appendChild(sp);
-      var PU = e.channel ? "회" : "부";
-      var parts = (e.channel ? nights : essays).filter(function (x) { return x && x.series === e.series.id; }).sort(function (a2, b2) { return (a2.part || 0) - (b2.part || 0); });
-      if (parts.length > 1 || (e.series.part || 1) < (e.series.of || 3)) {
-        var nav = el("p", "essay-series-nav");
-        for (var k = 1; k <= (e.series.of || 3); k++) {
-          var hit = parts.filter(function (x) { return x.part === k; })[0];
-          if (k === e.series.part) nav.appendChild(el("span", "chip", "제" + k + PU));
-          else if (hit) {
-            var a3 = el("a", "chip", "제" + k + PU);
-            a3.href = "#" + C.prefix + hit.date;
-            nav.appendChild(a3);
-          } else nav.appendChild(el("span", "chip pending", "제" + k + PU + " · 예정"));
-        }
-        card.appendChild(nav);
-      }
-    }
-    sec.appendChild(card);
-    return renderEssayRest(e, sec, corner);
-  }
-  function renderEssayRest(e, sec, corner) {
-    var main = $("sections");
-    if (e.channel && e.question) {
-      var q = el("p", "reading-q");
-      q.appendChild(el("small", null, e.series ? "오늘의 물음" : "물음"));
-      q.appendChild(document.createTextNode(e.question));
-      sec.appendChild(q);
-    }
-    if (e.audio && audioUrl(e.audio.url)) sec.appendChild(renderAudio(e));
+    var h1 = el("h1", null, e.title);
+    if (String(e.title).length > 30) h1.className = "long";
+    open.appendChild(h1);
+    side.appendChild(renderByline(e, corner));
+    var ser = renderSeries(e, corner);
+    if (ser) side.appendChild(ser);
+    if (e.audio && audioUrl(e.audio.url)) side.appendChild(renderAudio(e, entry));
     else if (e.readAloud) {
-      var fresh = e.generatedAt && (Date.now() - Date.parse(e.generatedAt)) < 3 * 3600 * 1000;
-      sec.appendChild(renderListen(e, fresh ? (e.channel ? "음성 파일(mp3)을 만드는 중입니다. 한두 시간 안에 올라오고, 그동안은 이 기기의 한국어 음성으로 읽어 줍니다." : "음성 파일(mp3)을 만드는 중입니다. 몇 분 뒤 새로 고치면 파일로 들을 수 있고, 그동안은 이 기기의 한국어 음성으로 읽어 줍니다.") : null));
+      var fresh = e.generatedAt && (Date.now() - Date.parse(e.generatedAt)) < 3 * 3600 * 1000, lb = el("div", "rd-listen");
+      lb.appendChild(renderListen(e, fresh ? "음성 파일(mp3)을 만드는 중입니다. " + (e.channel ? "한두 시간" : "몇 분") + " 안에 올라오고, 그동안은 이 기기의 한국어 음성으로 읽어 줍니다." : null));
+      side.appendChild(lb);
     }
-    var art = el("article", "essay-body");
-    asArray(e.body).forEach(function (s, si) {
-      if (!s) return;
-      if (s.heading) {
-        var h3 = el("h3", null, e.channel ? "" : s.heading);
-        if (e.channel) { h3.appendChild(el("span", "n", String(si + 1))); h3.appendChild(document.createTextNode(s.heading)); }
-        art.appendChild(h3);
+    if (e.question) lead.appendChild(el("p", "rd-q", e.question));
+    if (e.dek) lead.appendChild(el("p", "rd-dek", e.dek));
+    open.appendChild(side); open.appendChild(lead); main.appendChild(open);
+
+    var body = asArray(e.body).filter(Boolean), x0 = c && /^\d+%/.test(c.focus || "") ? c.focus.split(" ")[0] : "50%";
+    var img = c ? "url(covers/" + c.id + (window.innerWidth < 760 ? "-s" : "") + ".jpg)" : "";
+    body.forEach(function (s, i) {
+      var k = body.length > 1 ? i / (body.length - 1) : 0;
+      if (c) {                                   // 표지를 위에서 아래로 한 조각씩. Night는 갈수록 어두워지고 나머지는 밝아진다
+        var st = el("div", "rd-strip");
+        st.style.backgroundImage = img; st.style.backgroundPosition = x0 + " " + Math.round(10 + 80 * k) + "%";
+        st.style.setProperty("--b", (0.45 + 0.6 * (corner === "night" ? 1 - k : k)).toFixed(2));
+        st.setAttribute("aria-hidden", "true");
+        main.appendChild(st);
       }
+      var sec = el("section", "rd-part"), d = el("div");
+      sec.appendChild(line("h2", el("span", null, String(i + 1)), textOf(s.heading).replace(/^\d+\.\s*(?:[^—]{1,24}—\s*)?/, "")));
       asArray(s.blocks).forEach(function (b) {
         if (!b) return;
-        if (b.h) art.appendChild(el("h4", null, b.h));
-        else if (b.q) {
-          var bq = el("blockquote");
-          bq.appendChild(mixedText("span", null, b.q));
-          if (b.cite) bq.appendChild(el("cite", null, b.cite));
-          art.appendChild(bq);
-        } else if (b.p) art.appendChild(mixedText("p", null, b.p));
+        if (b.h) d.appendChild(el("h3", null, b.h));
+        else if (b.q) { var bq = el("blockquote"); bq.appendChild(mixedText("span", null, b.q)); if (b.cite) bq.appendChild(el("cite", null, b.cite)); d.appendChild(bq); }
+        else if (b.p) d.appendChild(mixedText("p", null, b.p));
       });
+      sec.appendChild(d); main.appendChild(sec);
     });
-    sec.appendChild(art);
-    var rlb = corner === "author" ? renderReadingList(e) : null;
-    if (rlb) sec.appendChild(rlb);
+
+    var books = asArray(e.readingList).filter(function (r) { return r && r.title; });
+    if (books.length) main.appendChild(renderList("꼭 읽어 볼 소설", books.map(function (r) {
+      var li = line("li", r.step ? el("small", null, r.step + "  ") : null, el("b", null, r.title), r.original ? " (" + r.original + ")" : "", r.ko ? el("small", null, "  " + r.ko) : null);
+      if (r.why) { li.appendChild(el("br")); li.appendChild(document.createTextNode(r.why)); }
+      if (safeUrl(r.url)) { li.appendChild(document.createTextNode(" ")); li.appendChild(out("책 정보 ↗", r.url)); }
+      return li;
+    })));
+    var pts = asArray(e.points).filter(Boolean);
+    if (pts.length) main.appendChild(renderList("핵심 논점", pts.map(function (x) { return el("li", null, x); })));
     var seeds = asArray(e.seeds).filter(Boolean);
     if (seeds.length) {
-      var sl = el("ul", "essay-points");
-      seeds.forEach(function (x) { sl.appendChild(el("li", null, x)); });
-      sec.appendChild(boxed("가져갈 만한 것", sl));
+      var sd = el("section", "rd-seeds");
+      sd.appendChild(el("h2", null, "가져갈 만한 것"));
+      seeds.forEach(function (x) { sd.appendChild(el("p", null, x)); });
+      main.appendChild(sd);
     }
-    var pts = asArray(e.points).filter(Boolean);
-    if (pts.length) {
-      var ol = el("ol", "essay-points");
-      pts.forEach(function (p) { ol.appendChild(el("li", null, p)); });
-      sec.appendChild(boxed("핵심 논점", ol));
-    }
+
     var refs = asArray(e.references).filter(function (r) { return r && r.text; });
     if (refs.length) {
-      var rb = el("div", "essay-refs");
-      rb.appendChild(el("h3", null, "참고문헌과 확인할 수 있는 출처"));
-      var rl = el("ul");
-      refs.forEach(function (r) {
-        var li = el("li");
-        if (r.kind) li.appendChild(el("span", "chip", r.kind));
-        li.appendChild(document.createTextNode(r.text + " "));
-        var ru = safeUrl(r.url);
-        if (ru) { var ra = el("a", null, "바로가기 ↗"); ra.href = ru; ra.target = "_blank"; ra.rel = "noopener noreferrer"; li.appendChild(ra); }
-        rl.appendChild(li);
-      });
-      rb.appendChild(rl);
-      sec.appendChild(rb);
+      var de = el("details", "rd-src"), ul = el("ul");
+      de.appendChild(el("summary", null, "참고한 자료 " + refs.length));
+      refs.forEach(function (r) { ul.appendChild(line("li", r.kind ? el("span", null, r.kind) : null, out(r.text, r.url))); });
+      de.appendChild(ul); main.appendChild(de);
     }
-    var tags = asArray(e.tags).filter(Boolean);
-    if (tags.length) {
-      var tm = el("div", "item-meta");
-      tags.forEach(function (t) { tm.appendChild(el("span", "chip", t)); });
-      sec.appendChild(tm);
-    }
-    main.appendChild(sec);
+    var note = el("div", "rd-note"), eds = e.edition && e.edition.name ? [e.edition] : asArray(e.editions).filter(function (x) { return x && x.name; });
+    eds.forEach(function (x, i) { note.appendChild(line("p", i ? "" : "읽은 판본  ", out(x.name, x.url))); });
+    var en = (e.edition && e.edition.note) || e.editionNote;
+    if (en) note.appendChild(el("p", null, en));
+    if (c) note.appendChild(line("p", "표지  ", out([c.title, c.by, c.year].filter(Boolean).join(", "), c.page)));
+    if (e.audio) note.appendChild(el("p", null, e.channel ? "목소리  라디오 앱 RADIODIO의 방송에서 이야기만 이은 것. 구글 제미나이 음성 합성" : "목소리  낭독용 원고를 " + (e.audio.engine === "gemini" ? "구글 제미나이 음성 합성" : "자동 음성 합성") + "으로 읽은 것"));
+    main.appendChild(note);
     if (firstRender) { main.classList.add("fresh"); firstRender = false; }
   }
 
@@ -2150,7 +2160,7 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       renderQuote(e);
       h.textContent = e.title || entry.headline || "";
       l.textContent = e.dek || "";
-      renderEssay(e, entry.corner);
+      renderEssay(e, entry);
     } else {
       $("quote").hidden = true;
       h.textContent = entry.headline || "";
@@ -2158,8 +2168,8 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
       var main = $("sections");
       main.replaceChildren();
       var em = el("div", "empty");
-      em.appendChild(el("strong", null, "이 글을 불러오지 못했습니다"));
-      em.appendChild(el("span", null, "잠시 후 페이지를 새로 고쳐 주세요."));
+      em.appendChild(el("strong", null, entry.headline || ""));
+      em.appendChild(el("span", null, "이 글을 불러오지 못했습니다. 잠시 후 페이지를 새로 고쳐 주세요."));
       main.appendChild(em);
     }
     h.hidden = !h.textContent;
@@ -2178,9 +2188,26 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
     var id = (entry.corner ? cornerOf(entry).prefix : "issue-") + entry.date;
     return covers.filter(function (c) { return c && c.w && c.id === id; })[0] || null;
   }
+  /* 표지의 빛깔로 지면을 물들인다. 글자와 단추에 쓰는 빛깔은 바탕에서 또렷이 읽힐 때까지(명암비 4.6) 어둡게 또는 밝게 한다 */
+  function tint(c) {
+    var st = document.body.style, ok = c && [c.light, c.dark, c.tone].every(function (x) { return /^#[0-9a-f]{6}$/i.test(x); });
+    document.body.classList.toggle("tint", !!ok);
+    if (!ok) return;
+    function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
+    function mix(a, b, k) { return a.map(function (v, i) { return v * k + b[i] * (1 - k); }); }
+    function lum(a) { var l = a.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; }
+    function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    function fit(from, to, bg) { for (var k = 0.88; k > 0.05; k -= 0.06) { var m = mix(from, to, k); if (ratio(m, bg) >= 4.6) return m; } return to; }
+    var L = rgb(c.light), D = rgb(c.dark), T = rgb(c.tone), css = function (a) { return "rgb(" + a.map(Math.round).join(" ") + ")"; };
+    st.setProperty("--c-light", c.light); st.setProperty("--c-dark", c.dark); st.setProperty("--c-tone", c.tone);
+    st.setProperty("--c-acc", css(fit(T, D, mix(L, [255, 255, 255], 0.42)))); st.setProperty("--c-acc-night", css(fit(T, L, mix(D, T, 0.86))));
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", c.dark);
+  }
   function renderCover(entry) {
     var box = $("cover"), img = $("cover-img"), cr = $("cover-credit"), c = coverOf(entry);
-    document.querySelector(".layout").classList.toggle("reading", entry.corner === "night" || entry.corner === "drive");
+    document.body.classList.toggle("rd", !!entry.corner);
+    tint(c);
     $("cover-no").textContent = !entry.corner ? (entry.issue ? "제" + entry.issue + "호" : "") : (entry.no ? "제" + entry.no + "회" : "");
     cr.hidden = img.hidden = !c;
     if (!c) { ["--light", "--dark", "--focus"].forEach(function (k) { box.style.removeProperty(k); }); return; }
@@ -2199,17 +2226,19 @@ main .essay [lang="en"] { -webkit-hyphens: auto; hyphens: auto; }
   function renderCornerNav() {
     var nav = $("corner-nav");
     nav.replaceChildren();
-    [["issue", "조간"], ["night", "Night"], ["drive", "Drive"], ["space", "공간"], ["author", "작가"]].forEach(function (c) {
+    [["issue", "Morning"], ["night", "Night"], ["drive", "Drive"], ["space", "Space"], ["author", "Writer"]].forEach(function (c) {
       var t = timeline.filter(function (x) { return c[0] === "issue" ? x.kind === "issue" : x.corner === c[0]; })[0];
-      if (!t) return;
-      var b = el("button", "more-btn", c[1]);
-      b.type = "button";
-      b.appendChild(el("small", null, Number(t.date.slice(5, 7)) + "/" + Number(t.date.slice(8))));
-      b.setAttribute("aria-pressed", t.id === currentId ? "true" : "false");
-      b.addEventListener("click", function () { show(t.id, true); });
+      var b = el("button", null, c[1]), here = (timeline.filter(function (x) { return x.id === currentId; })[0] || {});
+      b.type = "button"; b.lang = "en";
+      if (!t) { b.disabled = true; b.title = "첫 글을 기다리고 있습니다"; }
+      else {
+        b.title = Number(t.date.slice(5, 7)) + "월 " + Number(t.date.slice(8)) + "일 글";
+        if (here.kind === (c[0] === "issue" ? "issue" : "essay") && (c[0] === "issue" || here.corner === c[0])) b.setAttribute("aria-current", "true");
+        b.addEventListener("click", function () { show(t.id, true); });
+      }
       nav.appendChild(b);
     });
-    nav.hidden = nav.children.length < 2;
+    nav.hidden = false;
   }
 
   function fetchJson(path) {

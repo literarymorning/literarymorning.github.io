@@ -15,7 +15,7 @@
    "light": "#f8ded9",
    "dark": "#060503",
    "focus": "42% 20%",
-   "tone": "#bc7466"
+   "tone": "#b86959"
   },
   {
    "id": "issue-2027-01-01",
@@ -23,14 +23,14 @@
    "title": "아타케 다리의 소나기",
    "by": "우타가와 히로시게",
    "year": "1857",
-   "w": 920,
-   "h": 1435,
+   "w": 855,
+   "h": 1354,
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Hiroshige_Atake_sous_une_averse_soudaine.jpg",
-   "light": "#eeede2",
-   "dark": "#1b1a18",
+   "light": "#ecede3",
+   "dark": "#1a1a19",
    "focus": "50% 55%",
-   "tone": "#a07f57"
+   "tone": "#ad8252"
   },
   {
    "id": "issue-2026-12-29",
@@ -41,9 +41,9 @@
    "focus": "45% 40%",
    "w": 1500,
    "h": 1901,
-   "light": "#e2eeed",
-   "dark": "#17191c",
-   "tone": "#577f7e",
+   "light": "#e2eeec",
+   "dark": "#171a1c",
+   "tone": "#54827e",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Steichen_flatiron.jpg"
   },
@@ -58,7 +58,7 @@
    "h": 1250,
    "light": "#efebe1",
    "dark": "#15191e",
-   "tone": "#748caa",
+   "tone": "#718cae",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:P.S._Kr%C3%B8yer_-_Summer_evening_on_Skagen%27s_Beach._Anna_Ancher_and_Marie_Kr%C3%B8yer_walking_together._-_Google_Art_Project.jpg"
   },
@@ -75,7 +75,7 @@
    "light": "#ebe7e6",
    "dark": "#19191a",
    "focus": "50% 40%",
-   "tone": "#6f6b67"
+   "tone": "#847160"
   },
   {
    "id": "issue-2026-12-25",
@@ -86,9 +86,9 @@
    "focus": "45% 50%",
    "w": 1336,
    "h": 1920,
-   "light": "#eeeee2",
-   "dark": "#191b18",
-   "tone": "#9ca087",
+   "light": "#eeefe1",
+   "dark": "#181b18",
+   "tone": "#96a583",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Alfred_Stieglitz_Winter_Fifth_Avenue_1892.jpg"
   },
@@ -105,7 +105,7 @@
    "light": "#efece1",
    "dark": "#211a12",
    "focus": "70% 60%",
-   "tone": "#907f56"
+   "tone": "#8f7a4f"
   },
   {
    "id": "essay-2026-12-22",
@@ -116,9 +116,9 @@
    "focus": "45% 70%",
    "w": 1482,
    "h": 1920,
-   "light": "#e8eae6",
-   "dark": "#191a17",
-   "tone": "#57757f",
+   "light": "#e8ebe5",
+   "dark": "#1a1916",
+   "tone": "#547982",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Henri-Julien-F%C3%A9lix_Rousseau,_French_-_Carnival_Evening_-_Google_Art_Project.jpg"
   },
@@ -135,7 +135,7 @@
    "light": "#f0f2de",
    "dark": "#101f17",
    "focus": "50% 60%",
-   "tone": "#878b4b"
+   "tone": "#97913f"
   },
   {
    "id": "author-2026-12-20",
@@ -147,8 +147,8 @@
    "w": 1800,
    "h": 1833,
    "light": "#e5e8eb",
-   "dark": "#15171e",
-   "tone": "#5f7492",
+   "dark": "#15181e",
+   "tone": "#48678f",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1926_-_Several_Circles,_Gugg_0910_25.jpg"
   },
@@ -164,7 +164,7 @@
    "h": 824,
    "light": "#faecd7",
    "dark": "#1e1a15",
-   "tone": "#b59a73",
+   "tone": "#bc9b6c",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Hasegawa_Tohaku_-_Pine_Trees_(Sh%C5%8Drin-zu_by%C5%8Dbu)_-_left_hand_screen.jpg"
   },
@@ -177,9 +177,9 @@
    "focus": "40% 18%",
    "w": 1364,
    "h": 1920,
-   "light": "#e7e5eb",
+   "light": "#e6e6ea",
    "dark": "#18181b",
-   "tone": "#676675",
+   "tone": "#5d5e81",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Kawanabe_kyosai_karasu.JPG"
   },
@@ -225,8 +225,8 @@
    "w": 1292,
    "h": 1920,
    "light": "#faead6",
-   "dark": "#1a1b18",
-   "tone": "#c89060",
+   "dark": "#1b1b18",
+   "tone": "#cc925c",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Plum_garden_at_Kameido_(Kameido_umeyashiki)_(CBL_J_2693).jpg"
   },
@@ -241,24 +241,9 @@
    "h": 1920,
    "light": "#f6e7da",
    "dark": "#1e1915",
-   "tone": "#b98d64",
+   "tone": "#b68c65",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Geumgangjeondo.jpg"
-  },
-  {
-   "id": "essay-2026-12-12",
-   "file": "MarsSunset.jpg",
-   "title": "화성의 해넘이",
-   "by": "스피릿 탐사차",
-   "year": "2005",
-   "focus": "57% 80%",
-   "w": 1920,
-   "h": 1478,
-   "light": "#e2e6ee",
-   "dark": "#1e1411",
-   "tone": "#8f9199",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:MarsSunset.jpg"
   },
   {
    "id": "issue-2026-12-11",
@@ -269,9 +254,9 @@
    "focus": "75% 45%",
    "w": 1920,
    "h": 1862,
-   "light": "#deebf2",
+   "light": "#deecf2",
    "dark": "#15161e",
-   "tone": "#3075a6",
+   "tone": "#3076a6",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Starry_Night_(1893_Getty).jpg"
   },
@@ -284,9 +269,9 @@
    "focus": "50% 25%",
    "w": 1314,
    "h": 1920,
-   "light": "#faebd6",
-   "dark": "#251b0e",
-   "tone": "#9f7337",
+   "light": "#faecd6",
+   "dark": "#251c0e",
+   "tone": "#a67630",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Guo_Xi_-_Early_Spring,_upscaled.jpg"
   },
@@ -299,9 +284,9 @@
    "focus": "50% 45%",
    "w": 1920,
    "h": 1920,
-   "light": "#e1e5ef",
+   "light": "#e1e6ef",
    "dark": "#000000",
-   "tone": "#4c628a",
+   "tone": "#4a638c",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble,_AS17-148-22727.jpg"
   },
@@ -316,7 +301,7 @@
    "h": 1476,
    "light": "#e3eded",
    "dark": "#191314",
-   "tone": "#7e6c58",
+   "tone": "#8a694c",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Louvre-peinture-francaise-p1020324.jpg"
   },
@@ -329,9 +314,9 @@
    "focus": "45% 45%",
    "w": 1602,
    "h": 1920,
-   "light": "#f2eedf",
-   "dark": "#1b1b18",
-   "tone": "#9c9578",
+   "light": "#f2efdf",
+   "dark": "#1b1c17",
+   "tone": "#9f9a7a",
    "license": "PDM-owner",
    "page": "https://commons.wikimedia.org/wiki/File:Interior._Strandgade_30_(SM_2402).png"
   },
@@ -345,9 +330,9 @@
    "focus": "45% 42%",
    "w": 1354,
    "h": 1920,
-   "light": "#ebe6e5",
+   "light": "#ebe7e5",
    "dark": "#1a1b18",
-   "tone": "#ab9268",
+   "tone": "#b29564",
    "license": "CC0",
    "page": "https://commons.wikimedia.org/wiki/File:%22The_Concourse_of_the_Birds%22,_Folio_11r_from_a_Mantiq_al-tair_(Language_of_the_Birds)_MET_DT227734.jpg"
   },
@@ -362,7 +347,7 @@
    "h": 1376,
    "light": "#f3f0dd",
    "dark": "#1c1e15",
-   "tone": "#7d836d",
+   "tone": "#a5a383",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Levitan_nad_vech_pok28.jpg"
   },
@@ -375,9 +360,9 @@
    "focus": "40% 40%",
    "w": 1920,
    "h": 1920,
-   "light": "#edebe3",
+   "light": "#edece3",
    "dark": "#1b1c17",
-   "tone": "#94744b",
+   "tone": "#987646",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Gustav_klimt_birch_forest100550).jpg"
   },
@@ -392,7 +377,7 @@
    "h": 1920,
    "light": "#e4ece6",
    "dark": "#1e1915",
-   "tone": "#9c7e54",
+   "tone": "#9e7e4d",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Odilon_Redon_-_Le_Cyclope.jpeg"
   },
@@ -407,7 +392,7 @@
    "h": 1052,
    "light": "#f0e8e0",
    "dark": "#15191e",
-   "tone": "#7a7d8b",
+   "tone": "#456b9e",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:1890_Vrubel_Daemon_sitzend_anagoria.JPG"
   },
@@ -420,9 +405,9 @@
    "focus": "55% 25%",
    "w": 1398,
    "h": 1920,
-   "light": "#faf5d6",
+   "light": "#faf6d6",
    "dark": "#26140d",
-   "tone": "#b6853c",
+   "tone": "#bfab52",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Maria_Sibylla_Merian_Banana_Flower_and_Fruit,_from_Metamorphosis_insectorum_Surinamensium_1705.jpg"
   },
@@ -436,8 +421,8 @@
    "w": 1388,
    "h": 1920,
    "light": "#f2edde",
-   "dark": "#201713",
-   "tone": "#ac845c",
+   "dark": "#211812",
+   "tone": "#926844",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Guiseppe_Arcimboldo,_copy%3F,_after%3F_-_The_Librarian_-_Google_Art_Project.jpg"
   },
@@ -453,7 +438,7 @@
    "h": 1402,
    "light": "#f0ebe0",
    "dark": "#1d1b16",
-   "tone": "#a59981",
+   "tone": "#9a8d74",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Alfred_Stieglitz_-_The_Terminal_-_2015.218_-_Cleveland_Museum_of_Art.tif"
   },
@@ -468,7 +453,7 @@
    "h": 1516,
    "light": "#f4eadc",
    "dark": "#1c1a17",
-   "tone": "#a79481",
+   "tone": "#ab967d",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Ju_Lian_-_Bird_on_A_Rock_after_Bada_Shanren_(undated).jpg"
   },
@@ -481,9 +466,9 @@
    "focus": "52% 28%",
    "w": 1454,
    "h": 1920,
-   "light": "#f7e7d9",
-   "dark": "#1c1917",
-   "tone": "#a59483",
+   "light": "#f7e9d9",
+   "dark": "#1d1a16",
+   "tone": "#a89580",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Redon_-_The_Eye,_Like_a_Strange_Balloon_Moves_Towards_Infinity,_plate_one_from_To_Edgar_Poe,_1920.1570.jpg"
   },
@@ -496,9 +481,9 @@
    "focus": "35% 55%",
    "w": 1920,
    "h": 1552,
-   "light": "#f2ecde",
+   "light": "#f2edde",
    "dark": "#000000",
-   "tone": "#978858",
+   "tone": "#8f7c54",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:S%C3%A1nchez_Cot%C3%A1n_(Bodeg%C3%B3n_con_membrillo,_repollo,_mel%C3%B3n_y_pepino).jpg"
   },
@@ -514,7 +499,7 @@
    "h": 1356,
    "light": "#f9f0d7",
    "dark": "#26230d",
-   "tone": "#bc985e",
+   "tone": "#c19a58",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Melies_color_Voyage_dans_la_lune.jpg"
   },
@@ -527,9 +512,9 @@
    "focus": "50% 50%",
    "w": 1920,
    "h": 1752,
-   "light": "#ebe9e5",
-   "dark": "#0e0d0d",
-   "tone": "#796e5e",
+   "light": "#ebeae5",
+   "dark": "#0d0e0c",
+   "tone": "#847052",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:NASA-HS201427a-HubbleUltraDeepField2014-20140603.jpg"
   },
@@ -544,7 +529,7 @@
    "h": 1920,
    "light": "#f9e8d7",
    "dark": "#211a12",
-   "tone": "#9f6938",
+   "tone": "#a66930",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Antonello_da_Messina_-_St_Jerome_in_his_study_-_National_Gallery_London.jpg"
   },
@@ -559,7 +544,7 @@
    "h": 1304,
    "light": "#faf4d6",
    "dark": "#141c1f",
-   "tone": "#6b7a7f",
+   "tone": "#6c989d",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Ejiri_in_the_Suruga_province.jpg"
   },
@@ -572,9 +557,9 @@
    "focus": "50% 40%",
    "w": 1510,
    "h": 1920,
-   "light": "#f7eed9",
-   "dark": "#201a13",
-   "tone": "#ad9769",
+   "light": "#f6efda",
+   "dark": "#201b13",
+   "tone": "#b69f6b",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Louis-Emile_Durandelle,_The_Eiffel_Tower_-_State_of_the_Construction,_1888.jpg"
   },
@@ -587,9 +572,9 @@
    "focus": "50% 40%",
    "w": 1402,
    "h": 1920,
-   "light": "#f0e7e0",
+   "light": "#f0e8e0",
    "dark": "#1c1917",
-   "tone": "#9a8c7f",
+   "tone": "#a2917f",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Giovanni_Battista_Piranesi_-_The_Drawbridge_-_Google_Art_Project.jpg"
   },
@@ -603,8 +588,8 @@
    "w": 1054,
    "h": 1920,
    "light": "#f7e8d9",
-   "dark": "#200d0c",
-   "tone": "#996a3e",
+   "dark": "#1f0d0b",
+   "tone": "#a16a36",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:The_Bookworm_-_Grohmann_Museum.jpg"
   },
@@ -619,7 +604,7 @@
    "h": 1186,
    "light": "#f7edd9",
    "dark": "#1c1717",
-   "tone": "#b49f74",
+   "tone": "#b19c77",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:The_Abbey_in_the_Oakwood_by_Caspar_David_Friedrich.jpg"
   },
@@ -634,7 +619,7 @@
    "h": 1326,
    "light": "#f6e6da",
    "dark": "#1d1617",
-   "tone": "#bc885d",
+   "tone": "#bb8356",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte-Floor-scrapers_(1876).jpg"
   },
@@ -648,9 +633,9 @@
    "focus": "55% 45%",
    "w": 1766,
    "h": 1782,
-   "light": "#f7e6da",
-   "dark": "#0c0904",
-   "tone": "#956541",
+   "light": "#f7e7d9",
+   "dark": "#0b0904",
+   "tone": "#9b673b",
    "license": "CC0",
    "page": "https://commons.wikimedia.org/wiki/File:Soap_Bubbles_MET_DP356133.jpg"
   },
@@ -664,9 +649,9 @@
    "focus": "45% 35%",
    "w": 1158,
    "h": 1920,
-   "light": "#efe9e1",
-   "dark": "#1b1a18",
-   "tone": "#806e56",
+   "light": "#efeae1",
+   "dark": "#1b1b18",
+   "tone": "#827054",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Cheonsang-yeolcha-bunya-jido_(woodcut_version).png"
   },
@@ -680,25 +665,10 @@
    "w": 1920,
    "h": 1698,
    "light": "#d6e7fa",
-   "dark": "#0d1326",
-   "tone": "#3571b7",
+   "dark": "#0d1426",
+   "tone": "#3166aa",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Harald_Sohlberg_-_Winter_Night_in_the_Mountains_-_NG.M.01185_-_National_Museum_of_Art,_Architecture_and_Design.jpg"
-  },
-  {
-   "id": "issue-2026-10-31",
-   "file": "Goya Dog.jpg",
-   "title": "개",
-   "by": "프란시스코 고야",
-   "year": "1823년 무렵",
-   "focus": "40% 82%",
-   "w": 1130,
-   "h": 1920,
-   "light": "#f6edda",
-   "dark": "#26190d",
-   "tone": "#a38954",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:Goya_Dog.jpg"
   },
   {
    "id": "issue-2026-10-30",
@@ -711,7 +681,7 @@
    "h": 924,
    "light": "#dfe5f1",
    "dark": "#000000",
-   "tone": "#536383",
+   "tone": "#4b648b",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Neptune_and_Triton_-_Voyager_2_(43406970055).png"
   },
@@ -726,7 +696,7 @@
    "h": 1302,
    "light": "#e5ebe6",
    "dark": "#191a1a",
-   "tone": "#8592a3",
+   "tone": "#8090a8",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_The_Magpie_-_Google_Art_Project.jpg"
   },
@@ -739,9 +709,9 @@
    "focus": "60% 30%",
    "w": 1482,
    "h": 1920,
-   "light": "#f0e5e0",
-   "dark": "#25130e",
-   "tone": "#8e6f5f",
+   "light": "#f0e6e0",
+   "dark": "#25140e",
+   "tone": "#886654",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Atget_-_Magasin,_Avenue_des_Gobelins_-_Google_Art_Project.jpg"
   },
@@ -757,7 +727,7 @@
    "h": 1292,
    "light": "#ede5e3",
    "dark": "#221311",
-   "tone": "#7e6558",
+   "tone": "#805e56",
    "license": "CC0",
    "page": "https://commons.wikimedia.org/wiki/File:Loie_Fuller_Dancing_MET_DP267664.jpg"
   },
@@ -772,7 +742,7 @@
    "h": 1300,
    "light": "#e8ebe5",
    "dark": "#0d1d26",
-   "tone": "#ac6352",
+   "tone": "#b35e49",
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai,_published_by_Nishimuraya_Yohachi_(Eijud%C5%8D)_-_Fine_Wind,_Clear_Weather_(Gaif%C5%AB_kaisei),_also_known_as_Red_Fuji,_from_the_series_Thirty-six_Views_o..._-_Google_Art_Project_-_Cropped.jpg"
   }

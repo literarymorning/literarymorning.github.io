@@ -76,6 +76,7 @@ if 'drive' in todo:
     order = sorted(FIELDS, key=lambda f: (last[f], FIELDS.index(f)))
     print('>>> 갈래의 차례:', ' → '.join(f"{f}({last[f] or '아직'})" for f in order))
     print('    앞 갈래에서 마땅한 대상을 못 찾으면 다음 갈래로')
+    if order[0] == '사건사고': print('    사건사고의 날: 오랫동안 후속 보도가 이어진 사건을 고르고, 사회적 배경과 심리학으로 깊이 들어간다. 피해자를 구경거리로 만들지 않는다(지침 5장)')
     print('-- 지금까지 다룬 대상:')
     for e in V[:40]: print(f"    {e['date']} [{e.get('field')}] {e.get('subject')} — {e.get('by')} | {e.get('question')}")
 print('\n두 글의 물음과 소재가 서로 겹치지 않게 한다.')

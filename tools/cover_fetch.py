@@ -42,9 +42,13 @@ def tones(f):
     hexa = lambda h, l, s: '#' + ''.join(f'{round(v * 255):02x}' for v in colorsys.hls_to_rgb(h, l, s))
     h, l, s = colorsys.rgb_to_hls(*mean(px[-(len(px) // 8):])); light = hexa(h, .91, min(s * 1.6 + .04, .8))
     h, l, s = colorsys.rgb_to_hls(*mean(px[:len(px) // 8])); dark = hexa(h, min(l, .1), min(s, .5))
-    # 빛깔: 색이 가장 또렷한 쪽 여덟에 하나의 평균. 흑백 그림이면 거의 회색이 된다
-    vivid = lambda c: (max(c) - min(c)) * (1 - abs(sum(c) / 765 - .5))
-    h, l, s = colorsys.rgb_to_hls(*mean(sorted(px, key=vivid)[-(len(px) // 8):])); tone = hexa(h, min(max(l, .42), .58), min(s, .55))
+    # 빛깔: 색상환을 열둘로 나눠 그림에서 가장 힘센 색 하나를 고른다. 흑백 그림이면 회색으로 둔다
+    bins = [[] for _ in range(12)]
+    for c in px:
+        h, l, s = colorsys.rgb_to_hls(*(v / 255 for v in c)); bins[int(h * 12 + .5) % 12].append(((max(c) - min(c)) * (1 - abs(2 * l - 1) ** 2), c))
+    top = sorted(max(bins, key=lambda b: sum(w * w for w, _ in b)), reverse=True)
+    h, l, s = colorsys.rgb_to_hls(*mean([c for _, c in top[:max(1, len(top) // 3)]]))
+    tone = hexa(h, min(max(l, .42), .58), 0 if s < .04 else min(max(s * 1.15, .16), .55))
     return light, dark, tone
 
 
