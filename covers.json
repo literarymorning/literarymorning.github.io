@@ -1,0 +1,109 @@
+{
+ "about": "표지 그림. id가 drive-날짜·night-날짜면 그 글의 표지, pool이 true면 짝이 없는 날에 돌려 쓴다. 저작권이 끝난 것만.",
+ "covers": [
+  {
+   "id": "daguerre",
+   "pool": true,
+   "file": "Boulevard du Temple by Daguerre.jpg",
+   "title": "탕플 대로",
+   "by": "루이 다게르",
+   "year": "1838"
+  },
+  {
+   "id": "inwang",
+   "pool": true,
+   "file": "Inwangjesaekdo.jpg",
+   "title": "인왕제색도",
+   "by": "정선",
+   "year": "1751"
+  },
+  {
+   "id": "monk",
+   "pool": true,
+   "file": "Caspar David Friedrich - Der Mönch am Meer - Google Art Project.jpg",
+   "title": "바닷가의 수도사",
+   "by": "카스파르 다비트 프리드리히",
+   "year": "1808~1810"
+  },
+  {
+   "id": "motes",
+   "pool": true,
+   "file": "Hammershøi Dust motes dancing.jpg",
+   "title": "햇살 속에 춤추는 먼지",
+   "by": "빌헬름 하메르스회",
+   "year": "1900"
+  },
+  {
+   "id": "marey",
+   "pool": true,
+   "file": "Marey - birds.jpg",
+   "title": "새의 날갯짓",
+   "by": "에티엔쥘 마레",
+   "year": "1882년 무렵"
+  },
+  {
+   "id": "turner",
+   "pool": true,
+   "file": "Turner - Rain, Steam and Speed - National Gallery file.jpg",
+   "title": "비, 증기, 속도",
+   "by": "윌리엄 터너",
+   "year": "1844"
+  },
+  {
+   "id": "earthrise",
+   "pool": true,
+   "file": "NASA-Apollo8-Dec24-Earthrise.jpg",
+   "title": "지구돋이",
+   "by": "빌 앤더스(아폴로 8호)",
+   "year": "1968"
+  },
+  {
+   "id": "crows",
+   "pool": true,
+   "file": "Vincent van Gogh - Wheatfield with crows - Google Art Project.jpg",
+   "title": "까마귀 나는 밀밭",
+   "by": "빈센트 반 고흐",
+   "year": "1890"
+  },
+  {
+   "id": "monet",
+   "pool": true,
+   "file": "Claude Monet, Impression, soleil levant.jpg",
+   "title": "인상, 해돋이",
+   "by": "클로드 모네",
+   "year": "1872"
+  },
+  {
+   "id": "whistler",
+   "pool": true,
+   "file": "Whistler-Nocturne in black and gold.jpg",
+   "title": "검정과 금빛의 야상곡",
+   "by": "제임스 휘슬러",
+   "year": "1875"
+  },
+  {
+   "id": "horse",
+   "pool": true,
+   "file": "The Horse in Motion high res.jpg",
+   "title": "움직이는 말",
+   "by": "에드워드 머이브리지",
+   "year": "1878"
+  },
+  {
+   "id": "atake",
+   "pool": true,
+   "file": "Hiroshige Atake sous une averse soudaine.jpg",
+   "title": "아타케 다리의 소나기",
+   "by": "우타가와 히로시게",
+   "year": "1857"
+  },
+  {
+   "id": "legras",
+   "pool": true,
+   "file": "View from the Window at Le Gras, Joseph Nicéphore Niépce.jpg",
+   "title": "르 그라 창밖 풍경",
+   "by": "니세포르 니엡스",
+   "year": "1826~1827"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+name: 장면 찾기
+on:
+  push:
+    branches: [cover-draft]
+    paths: ['.github/workflows/sheet.yml']
+permissions: {contents: write}
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          U='https://upload.wikimedia.org/wikipedia/commons/7/78/Nosferatu_%281922%29.webm'
+          mkdir f; for t in $(seq 4560 12 5400); do ffmpeg -nostdin -loglevel error -user_agent 'TheLiteraryMorning/1.0 (https://literarymorning.github.io)' -ss $t -i "$U" -frames:v 1 -vf "scale=240:-2,drawtext=text=$t:fontsize=22:fontcolor=yellow:x=4:y=4" f/$t.jpg || true; done
+          ffmpeg -loglevel error -pattern_type glob -i 'f/*.jpg' -vf tile=9x8 -frames:v 1 sheet.jpg
+      - uses: actions/checkout@v4
+        with: {ref: cover-draft, path: r, sparse-checkout: tools}
+      - run: |
+          cd r; cp ../sheet.jpg .; git config user.name b; git config user.email b@users.noreply.github.com
+          git add --sparse sheet.jpg; git commit -qm sheet; for i in 1 2 3; do git pull -q --rebase origin cover-draft && git push -q origin HEAD:cover-draft && break; sleep 5; done
