@@ -2,17 +2,22 @@ name: 그림 찾기
 on:
   push:
     branches: [cover-draft]
-    paths: ['scout/**', '.github/workflows/scout.yml']
+    paths: ['scout/scout.py', 'scout/q*.txt', '.github/workflows/scout.yml']
 permissions:
   contents: write
 jobs:
   scout:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        s: ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11']
     steps:
       - uses: actions/checkout@v4
         with: {ref: cover-draft}
-      - run: pip install -q pillow && python3 scout/scout.py
+      - run: pip install -q pillow && python3 scout/scout.py ${{ matrix.s }}
       - run: |
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          rm -rf scout/t; git add scout; git commit -q -m sheets; git push -q origin HEAD:cover-draft
+          rm -rf scout/t; git add scout/list${{ matrix.s }}.json scout/s${{ matrix.s }}.jpg; git commit -q -m "${{ matrix.s }}"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin cover-draft && git push -q origin HEAD:cover-draft && exit 0; sleep $((RANDOM % 8 + 2)); done; exit 1
