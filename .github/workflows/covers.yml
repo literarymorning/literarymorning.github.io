@@ -26,7 +26,13 @@ jobs:
             tools
             covers
       - name: 도구 설치
-        run: command -v ffmpeg || (sudo timeout -k 10 180 apt-get update -qq && sudo timeout -k 10 240 apt-get install -y -qq ffmpeg)
+        run: |
+          for i in 1 2 3 4; do
+            command -v ffmpeg && command -v ffprobe && exit 0
+            sudo timeout -k 10 120 apt-get update -qq && sudo timeout -k 10 180 apt-get install -y -qq ffmpeg && exit 0
+            sudo dpkg --configure -a || true; sleep 5
+          done
+          exit 1
       - name: 그림 받기
         run: python3 tools/cover_fetch.py
       - name: 올리기
