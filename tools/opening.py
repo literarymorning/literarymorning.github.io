@@ -36,6 +36,26 @@ def check(guide, text, span=900):
     return errs, warns
 
 
+
+def body(secs):
+    """사이트에 글로 실리는 본문(공간, 작가론). 지침 tools/opening-guide.md 4-1장. (고칠 것, 참고)"""
+    errs, warns = [], []
+    see = '— tools/opening-guide.md 4-1장'
+    ps = [[b['p'] for b in s['blocks'] if b.get('p')] for s in secs]
+    if not ps or not ps[0]: return errs, warns
+    first, head = ps[0][0], ' '.join(ps[0])[:1000]
+    years = re.findall(r'1\d{3}년|20\d{2}년', first)
+    if years: errs.append(f'본문 첫 문단에 연도가 있음({", ".join(years[:5])}) — 작가 이력과 발표 사항은 길잡이 뒤 한 문단으로 {see}')
+    if not CONFLICT.search(head): errs.append(f'본문 앞 1,000자 안에 가장 큰 갈등을 말하는 문장이 없음 {see}')
+    if not (TASK.search(head) or '?' in head or re.search(r'는가\.|까\.|물음', head)): errs.append(f'본문 앞 1,000자 안에 풀어야 할 과제(물음)가 없음 {see}')
+    every = [p for s in ps for p in s]
+    long = sorted((len(p), p[:18]) for p in every if len(p) > 450)[::-1]
+    if long: warns.append(f'450자가 넘는 문단 {len(long)}개 — 나눌 것: ' + ' / '.join(f'{t}…({n}자)' for n, t in long[:4]))
+    n = sum(p.count('원문은') for p in every)
+    if n > 6: warns.append(f'"원문은"이 {n}번 — 다섯 번 안팎으로. 장면은 그대로 서술할 것')
+    return errs, warns
+
+
 if __name__ == '__main__':
     e, w = check({k: f'{k}____' for k in KEYS}, open(sys.argv[1], encoding='utf-8').read().strip())
     [print('고칠 것:', x) for x in e]; [print('참고:', x) for x in w]

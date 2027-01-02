@@ -91,6 +91,9 @@ lat = [m for s in body for b in s['blocks'] for m in re.findall(r"[A-Za-z][A-Za-
 if lat: warns.append('본문 문단에 원어 구절 ' + str(len(lat)) + '곳 — 원제·원어 표기는 작품 정보 상자로 빼고 꼭 필요한 낱말만 남길 것: ' + ' / '.join(lat[:4]))
 if body and nq > nbody * 0.12: warns.append(f'인용 {nq}자가 본문의 {round(nq * 100 / nbody)}% — 열에 하나를 넘지 않게')
 
+e2, w2 = opening.body(body)          # 본문도 길잡이로 시작(tools/opening-guide.md 4-1장)
+errs += e2; warns += w2
+
 # 낭독용 원고: 한글, 숫자, 공백, 마침표·쉼표·물음표·느낌표만
 ra = open(f'{T}/read-aloud.txt', encoding='utf-8').read().replace('\r\n', '\n').strip() if os.path.exists(f'{T}/read-aloud.txt') else ''
 need(ra, 'read-aloud.txt가 없거나 비어 있음')
