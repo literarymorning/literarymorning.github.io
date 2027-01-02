@@ -2,7 +2,7 @@
 # 쓰기: python3 tools/reading_publish.py night|drive     (환경 변수 R 사이트 저장소, RADIO 라디오 저장소, W 작업 폴더)
 import datetime, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import covers
+import covers, opening
 CH = sys.argv[1]
 assert CH in ('night', 'drive')
 R = os.environ.get('R', '/home/claude/site'); RADIO = os.environ.get('RADIO', '/home/claude/radio')
@@ -102,6 +102,9 @@ else:
     for k in ('title', 'by'):
         if not (meta.get('subject') or {}).get(k): err(f'meta.subject.{k}이 없음')
 
+# 도입부의 길잡이(tools/opening-guide.md): 첫 꼭지의 첫 문단들에서 어떤 이야기인지, 갈등과 과제를 먼저 말한다
+e2, w2 = opening.check(meta.get('guide'), say(talks[0]['paras']), 650)
+errs += e2; warns += w2
 # 표지 그림: 글에 "cover"로 남기면 GitHub Actions(covers.yml)가 커먼즈에서 받아 온다
 cover = meta.get('cover')
 e2, w2 = covers.check(cover, R, f'{CH}-{date}')

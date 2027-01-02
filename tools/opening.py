@@ -1,0 +1,40 @@
+# 도입부의 길잡이 검사(지침 tools/opening-guide.md). essay_publish.py, author_publish.py, reading_publish.py가 쓴다.
+# 혼자 돌려 보기: python3 tools/opening.py 원고.txt   (앞 900자만 본다)
+import re, sys
+
+KEYS = {'what': '어떤 이야기인가', 'from': '출발', 'to': '도착', 'conflict': '가장 큰 갈등', 'overcome': '넘어야 할 것', 'task': '풀어야 할 과제'}
+CONFLICT = re.compile(r'갈등|쟁점|다투는 점|맞서|맞선|맞부딪|부딪히|부딪힙|부딪칩')
+TASK = re.compile(r'넘어야|풀어야|과제|이겨 내야')
+SEE = '— tools/opening-guide.md를 처음부터 끝까지 읽고 도입부를 길잡이로 고칠 것'
+
+
+def check(guide, text, span=900):
+    """meta의 guide와 도입부 글을 본다. (고칠 것, 참고)"""
+    errs, warns = [], []
+    if not isinstance(guide, dict): errs.append(f'meta.guide(길잡이 여섯 칸)가 없음 {SEE}')
+    else:
+        for k, name in KEYS.items():
+            v = str(guide.get(k) or '').strip()
+            if len(v) < 4: errs.append(f'meta.guide.{k}({name})가 비어 있음 {SEE}')
+            elif len(v) > 140: warns.append(f'meta.guide.{k}({name}) {len(v)}자 — 한 문장으로 줄일 것')
+        vals = [re.sub(r'\W', '', str(guide.get(k) or '')) for k in KEYS]
+        if len({v for v in vals if v}) < len([v for v in vals if v]): errs.append('meta.guide에 같은 말이 되풀이됨 — 갈등, 넘어야 할 것, 과제를 저마다 다르게')
+    head = text[:span]
+    if not text.strip(): return errs, warns
+    if not CONFLICT.search(head): errs.append(f'도입부 {span}자 안에 가장 큰 갈등을 말하는 문장이 없음("가장 큰 갈등은 …", 사건사고는 쟁점) {SEE}')
+    if not TASK.search(head): errs.append(f'도입부 {span}자 안에 넘어야 할 것·풀어야 할 과제를 말하는 문장이 없음 {SEE}')
+    # 길잡이가 끝나는 자리까지: 갈등과 과제가 처음 나온 곳 가운데 뒤쪽
+    ends = [m.end() for m in (CONFLICT.search(head), TASK.search(head)) if m]
+    upto = head[:max(ends)] if len(ends) == 2 else head[:600]
+    years = re.findall(r'1\d{3}년|20\d{2}년', upto)
+    if len(years) > 1: warns.append(f'길잡이가 끝나기 전에 연도가 {len(years)}번 나옴({", ".join(years[:5])}) — 하나까지')
+    bio = re.findall(r'태어나|태어났|출판사|번역본|옮긴 |옮긴이|판본|단편집에 실|잡지에 실|상을 받', upto)
+    if bio: warns.append(f'길잡이보다 앞에 작가 이력·판본 이야기가 있음({", ".join(dict.fromkeys(bio))}) — 길잡이 뒤로 옮길 것')
+    if len(ends) == 2 and max(ends) > 750: warns.append(f'갈등과 과제가 {max(ends)}자에서야 다 나옴 — 더 앞으로')
+    return errs, warns
+
+
+if __name__ == '__main__':
+    e, w = check({k: f'{k}____' for k in KEYS}, open(sys.argv[1], encoding='utf-8').read().strip())
+    [print('고칠 것:', x) for x in e]; [print('참고:', x) for x in w]
+    print('도입부 통과' if not e else '도입부를 고칠 것'); sys.exit(1 if e else 0)

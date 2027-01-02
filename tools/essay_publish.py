@@ -2,7 +2,7 @@
 # essays/YYYY-MM-DD.json 을 만들고 essays.json 목록 맨 앞에 넣는다. 형식이 어긋나면 고칠 곳을 알려 주고 아무것도 쓰지 않는다.
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import covers
+import covers, opening
 R = os.environ.get('R', '/home/claude/site'); T = os.environ.get('T', '/home/claude/essay')
 errs, warns = [], []
 def need(ok, msg):
@@ -105,6 +105,8 @@ longs = [x for x in sents if len(x) > 90]
 if [x for x in longs if len(x) > 150]: errs.append('낭독용 원고에 150자가 넘는 문장: ' + [x for x in longs if len(x) > 150][0][:40] + '…')
 elif longs: warns.append(f'낭독용 원고에 90자가 넘는 문장 {len(longs)}개: ' + longs[0][:30] + '…')
 need(ra.startswith('공간으로 읽는 소설.'), '낭독용 원고 첫 문장은 "공간으로 읽는 소설."로 시작')
+e2, w2 = opening.check(meta.get('guide'), ra)          # 도입부의 길잡이(tools/opening-guide.md)
+errs += e2; warns += w2
 chunks = [len(re.findall(r'[가-힣0-9]', c)) for c in re.split(r'[,.?!\n]', ra) if c.strip()]
 if chunks and sum(1 for c in chunks if c > 22) > len(chunks) * 0.2:
     warns.append(f'낭독용 원고의 호흡이 김 — 쉼표와 쉼표 사이가 22음절을 넘는 곳이 {sum(1 for c in chunks if c > 22)}곳. 쉼표로 10~15음절씩 호흡을 나눌 것(지침 9장)')

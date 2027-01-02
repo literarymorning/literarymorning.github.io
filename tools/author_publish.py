@@ -84,6 +84,9 @@ errs += e2; warns += w2
 rp = f'{T}/read-aloud.txt'
 ra, e2, w2 = check_read(open(rp, encoding='utf-8').read() if os.path.exists(rp) else '', '이 작가가 궁금하다.')
 errs += e2; warns += w2
+import opening
+e2, w2 = opening.check(meta.get('guide'), ra)          # 도입부의 길잡이(tools/opening-guide.md)
+errs += e2; warns += w2
 nar = meta.get('narrator')
 need(nar in ('남성', '여성'), "meta.json에 narrator('남성' 또는 '여성')가 있어야 함 — 작가의 성별로 낭독 목소리를 고른다(지침 4-1장)")
 
