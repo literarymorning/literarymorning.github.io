@@ -23,6 +23,8 @@ def check(guide, text, span=900):
     if not text.strip(): return errs, warns
     if not CONFLICT.search(head): errs.append(f'도입부 {span}자 안에 가장 큰 갈등을 말하는 문장이 없음("가장 큰 갈등은 …", 사건사고는 쟁점) {SEE}')
     if not TASK.search(head): errs.append(f'도입부 {span}자 안에 넘어야 할 것·풀어야 할 과제를 말하는 문장이 없음 {SEE}')
+    m = re.search(r'결말까지 (?:이야기|말)|결말을 다룹|결말도 나오|결말에 가까운', head)
+    if m: errs.append(f'도입부에 결말을 말하겠다는 예고가 있음("{m.group(0)}") — 소설의 결말은 말하지 않고 맨 끝에 상상하게 하는 귀띔을 둔다(tools/opening-guide.md 2-1장)')
     # 길잡이가 끝나는 자리까지: 갈등과 과제가 처음 나온 곳 가운데 뒤쪽
     ends = [m.end() for m in (CONFLICT.search(head), TASK.search(head)) if m]
     upto = head[:max(ends)] if len(ends) == 2 else head[:600]
